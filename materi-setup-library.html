@@ -165,7 +165,6 @@
       <a href="#form">Form dan Zod</a>
       <a href="#chart">Recharts</a>
       <a href="#keputusan">Pilih State</a>
-      <a href="#troubleshooting">Troubleshooting</a>
     </nav>
   </div>
 
@@ -232,7 +231,7 @@
         <div class="time-step"><b>27 sampai 39 menit</b><span>Router, layout, guard</span></div>
         <div class="time-step"><b>39 sampai 51 menit</b><span>Form, Zod, resolver</span></div>
         <div class="time-step"><b>51 sampai 57 menit</b><span>Recharts Dashboard</span></div>
-        <div class="time-step"><b>57 sampai 60 menit</b><span>Checkpoint dan troubleshooting</span></div>
+        <div class="time-step"><b>57 sampai 60 menit</b><span>Checkpoint akhir</span></div>
       </div>
     </section>
 
@@ -251,6 +250,14 @@
           </a>
           <figcaption>
             <strong>Panduan visual Redux Toolkit.</strong> Klik gambar untuk membuka ukuran penuh. Nama package yang dipakai pada materi dan perintah install di bawah adalah <code>@reduxjs/toolkit</code>. Angka 70% pada gambar adalah ilustrasi pengurangan boilerplate, bukan patokan atau klaim yang perlu dihafalkan.
+          </figcaption>
+        </figure>
+        <figure class="redux-visual">
+          <a href="https://i.imageupload.app/306c9ae82ba56adc7493.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Buka infografik analogi Redux ukuran penuh">
+            <img src="https://i.imageupload.app/306c9ae82ba56adc7493.jpeg" width="1728" height="2304" loading="lazy" decoding="async" alt="Infografik analogi restoran untuk Redux: prop drilling dibandingkan dengan sistem POS atau global store terpusat, alur UI mengirim dispatch ke reducer lalu store dan dibaca lewat selector, serta pemetaan configureStore, createSlice, useDispatch, dan useSelector.">
+          </a>
+          <figcaption>
+            <strong>Analogi restoran untuk Redux.</strong> Klik gambar untuk membuka ukuran penuh. Pesanan tidak lagi diteruskan berantai seperti prop drilling, tetapi dicatat pada satu sistem POS terpusat yang menjadi global store.
           </figcaption>
         </figure>
         <div class="code-card">
@@ -869,60 +876,6 @@ export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
       </div>
     </section>
 
-    <section class="section" id="troubleshooting" aria-labelledby="troubleshooting-title">
-      <div class="section-head">
-        <h2 id="troubleshooting-title">Troubleshooting cepat</h2>
-        <p>Cek masalah yang paling sering muncul saat fondasi pertama kali dipasang.</p>
-      </div>
-      <div class="panel">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Gejala</th><th scope="col">Penyebab yang perlu dicek</th><th scope="col">Perbaikan</th></tr></thead>
-            <tbody>
-              <tr>
-                <td>Hook RTK Query tidak refetch atau cache tidak bekerja</td>
-                <td><code>baseApi.middleware</code> belum masuk store</td>
-                <td>Tambahkan middleware dengan <code>getDefaultMiddleware().concat(baseApi.middleware)</code>.</td>
-              </tr>
-              <tr>
-                <td>Reducer API tidak ditemukan</td>
-                <td>Key reducer tidak sama dengan <code>reducerPath</code></td>
-                <td>Gunakan computed key <code>[baseApi.reducerPath]: baseApi.reducer</code>.</td>
-              </tr>
-              <tr>
-                <td>Halaman route kosong</td>
-                <td>Layout atau guard tidak merender <code>Outlet</code></td>
-                <td>Pastikan AuthLayout, DashboardLayout, dan ProtectedRoute memiliki <code>&lt;Outlet /&gt;</code>.</td>
-              </tr>
-              <tr>
-                <td>Error form tidak muncul</td>
-                <td>Resolver belum terpasang atau nama field berbeda dari schema</td>
-                <td>Cek <code>zodResolver(registerSchema)</code> dan samakan nama <code>register</code> dengan key schema.</td>
-              </tr>
-              <tr>
-                <td>Tipe form tidak cocok</td>
-                <td>Tipe ditulis manual dan berbeda dari schema</td>
-                <td>Gunakan <code>z.infer&lt;typeof registerSchema&gt;</code> sebagai tipe form.</td>
-              </tr>
-              <tr>
-                <td>Grafik tidak terlihat</td>
-                <td>Parent <code>ResponsiveContainer</code> memiliki tinggi 0</td>
-                <td>Beri parent tinggi eksplisit, misalnya <code>height: 320</code>.</td>
-              </tr>
-              <tr>
-                <td>API selalu 401</td>
-                <td>Cookie tidak terkirim atau endpoint refresh tidak sesuai kontrak</td>
-                <td>Cek <code>credentials: 'include'</code>, CORS, cookie, dan URL refresh dari kontrak API.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="checkpoint warning">
-          <strong>Checkpoint akhir sesi 11:00 sampai 12:00</strong>
-          <p>Dependency terpasang, store dan baseApi aktif, rute publik dan privat terpisah, schema Register dapat memvalidasi form, dan grafik Dashboard memiliki wadah responsif. Fondasi ini langsung dipakai pada Register, Login, Dashboard, dan Katalog setelah ISHOMA.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
