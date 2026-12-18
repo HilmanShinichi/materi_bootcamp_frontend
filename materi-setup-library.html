@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan install dan konfigurasi Redux Toolkit, RTK Query, React Router, React Hook Form, Zod, dan Recharts untuk Portal Telco Self-Care.">
+  <meta name="theme-color" content="#075985">
+  <title>Install dan Konfigurasi Library | Portal Telco Self-Care</title>
+  <style>
+    :root{
+      --bg:#f0f9ff;--surface:#fff;--surface-alt:#f8fbff;--border:#bae6fd;--border-strong:#7dd3fc;
+      --text:#111827;--secondary:#475569;--muted:#526173;--primary:#0369a1;--primary-hover:#075985;
+      --primary-soft:#e0f2fe;--teal:#0f766e;--teal-soft:#ccfbf1;--amber:#92400e;--amber-soft:#fef3c7;
+      --rose:#be123c;--rose-soft:#ffe4e6;--code:#111827;--code-text:#f8fafc;
+      --shadow:0 18px 45px rgba(7,89,133,.13);--shadow-sm:0 2px 10px rgba(7,89,133,.07);
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+    }
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#0b1120;--surface:#111827;--surface-alt:#172033;--border:#1e3a5f;--border-strong:#075985;
+      --text:#f8fafc;--secondary:#cbd5e1;--muted:#b6c2d2;--primary:#7dd3fc;--primary-hover:#bae6fd;
+      --primary-soft:rgba(14,165,233,.22);--teal:#5eead4;--teal-soft:rgba(20,184,166,.18);
+      --amber:#fcd34d;--amber-soft:rgba(245,158,11,.18);--rose:#fda4af;--rose-soft:rgba(244,63,94,.18);
+      --code:#030712;--shadow:0 18px 45px rgba(0,0,0,.38);--shadow-sm:0 2px 12px rgba(0,0,0,.28)}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;overflow-x:hidden}
+    a{color:var(--primary);font-weight:700}
+    a:hover{color:var(--primary-hover)}
+    button,a,summary{cursor:pointer}
+    :focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:6px}
+    .container{width:min(1180px,100%);margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
+    .skip-link{position:fixed;left:16px;top:-80px;z-index:100;background:#111827;color:#fff;padding:12px 18px;border-radius:999px}
+    .skip-link:focus{top:16px;color:#fff}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#082f49 0%,#075985 52%,#0f766e 100%);color:#fff;padding:clamp(34px,6vw,64px) 0 clamp(42px,6vw,72px);border-radius:0 0 clamp(32px,6vw,64px) clamp(32px,6vw,64px)}
+    .hero::after{content:"";position:absolute;width:520px;height:520px;right:-190px;top:-300px;border:64px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
+    .hero .container{position:relative;z-index:1}
+    .back-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .back-link{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(8,47,73,.35);color:#fff;text-decoration:none}
+    .back-link:hover{background:#fff;color:#075985}
+    .session-label{display:inline-block;margin:0 0 14px;padding:7px 13px;border-radius:999px;background:#fff;color:#075985;font-size:13px;font-weight:800}
+    h1{max-width:920px;margin:0;font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.035em}
+    .hero-lead{max-width:850px;margin:18px 0 0;color:#fff;font-size:clamp(16px,2vw,19px)}
+    .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
+    .hero-stat{padding:18px;border:1px solid rgba(255,255,255,.34);border-radius:22px;background:rgba(8,47,73,.38)}
+    .hero-stat strong{display:block;font-size:clamp(21px,3vw,28px);line-height:1.2}
+    .hero-stat span{color:#e0f2fe}
+    .sticky-nav{position:sticky;top:12px;z-index:50;margin-top:18px}
+    .sticky-nav-inner{display:flex;gap:6px;overflow-x:auto;padding:7px;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:var(--shadow);scrollbar-width:thin}
+    .sticky-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;color:var(--secondary);text-decoration:none}
+    .sticky-nav a:hover{background:var(--primary-soft);color:var(--text)}
+    main{padding:clamp(28px,4vw,48px) 0 64px}
+    section{scroll-margin-top:92px}
+    .section{margin-top:clamp(34px,5vw,58px)}
+    .section:first-child{margin-top:0}
+    .section-head{max-width:880px;margin-bottom:22px}
+    .section-head h2{margin:0 0 8px;font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--secondary);font-size:17px}
+    .panel{padding:clamp(18px,3vw,30px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-sm)}
+    .panel + .panel{margin-top:18px}
+    .callout{border-color:var(--border-strong);background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 100%)}
+    .callout h2,.panel h3{margin-top:0}
+    .muted{color:var(--secondary)}
+    .code-card{overflow:hidden;margin:16px 0;border-radius:20px;background:var(--code);color:var(--code-text);box-shadow:var(--shadow-sm)}
+    .code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.16);font-size:13px}
+    .code-head span{min-width:0;overflow-wrap:anywhere}
+    .copy-btn{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800}
+    .copy-btn:hover{background:#fff;color:#075985}
+    pre{margin:0;padding:18px;overflow:auto;max-width:100%}
+    code{font-family:var(--mono);font-size:.92em}
+    pre code{font-size:14px;line-height:1.65;white-space:pre}
+    p code,li code,td code{padding:1px 5px;border-radius:6px;background:var(--primary-soft);color:var(--text);overflow-wrap:anywhere}
+    .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;align-items:stretch;margin:22px 0}
+    .flow-node{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:132px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface-alt);text-align:center}
+    .flow-node svg{width:34px;height:34px;margin:0 auto 8px;color:var(--primary)}
+    .flow-node strong{display:block;line-height:1.3}
+    .flow-node span{display:block;margin-top:5px;color:var(--secondary);font-size:13px;line-height:1.45}
+    .flow-node:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-24px;transform:translateY(-50%);color:var(--primary);font-size:22px;font-weight:900}
+    .flow-branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+    .branch{padding:18px;border-radius:20px;background:var(--primary-soft)}
+    .branch.teal{background:var(--teal-soft)}
+    .branch strong{display:block;margin-bottom:5px}
+    .branch p{margin:0;color:var(--secondary)}
+    .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:20px 0}
+    .time-step{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-alt)}
+    .time-step b{display:block;color:var(--primary)}
+    .time-step span{color:var(--secondary);font-size:14px}
+    .library-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px}
+    .library-head h2{margin:0;font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.03em}
+    .minute{padding:8px 13px;border-radius:999px;background:var(--primary-soft);color:var(--text);font-weight:800;white-space:nowrap}
+    .decision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}
+    .decision{padding:18px;border-radius:20px;background:var(--surface-alt)}
+    .decision h3{margin:0 0 8px;font-size:17px}
+    .decision p,.decision ul{margin:0;color:var(--secondary)}
+    .decision ul{padding-left:20px}
+    .checkpoint{margin-top:18px;padding:18px;border-radius:20px;background:var(--teal-soft)}
+    .checkpoint strong{display:block;margin-bottom:5px}
+    .checkpoint p{margin:0;color:var(--secondary)}
+    .warning{background:var(--amber-soft)}
+    .table-wrap{overflow:auto;max-width:100%;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
+    table{width:100%;min-width:760px;border-collapse:collapse}
+    th,td{padding:13px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+    th{background:var(--surface-alt)}
+    tr:last-child td{border-bottom:0}
+    details{margin-top:16px;padding:16px 18px;border:1px solid var(--border);border-radius:18px;background:var(--surface-alt)}
+    summary{min-height:44px;font-weight:800}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    footer{padding:28px 0 44px;color:var(--secondary)}
+    @media (max-width:1024px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-node:nth-child(3)::after{display:none}}
+    @media (max-width:768px){
+      html{scroll-padding-top:82px}body{font-size:15.5px}.container{padding-inline:16px}
+      .sticky-nav{top:8px}.sticky-nav-inner{border-radius:24px}
+      .flow{grid-template-columns:1fr;gap:34px}.flow-node{min-height:auto}
+      .flow-node::after{top:auto!important;right:50%!important;bottom:-31px;transform:translateX(50%) rotate(90deg)!important}
+      .flow-node:nth-child(3)::after{display:block}.flow-node:last-child::after{display:none}
+      .panel{padding:19px;border-radius:22px}table{min-width:680px}
+    }
+    @media (max-width:480px){.hero-grid{grid-template-columns:1fr}.panel{padding:17px}.code-head{align-items:flex-start}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media print{
+      body{background:#fff;color:#111}.hero{background:#fff;color:#111;border-radius:0;padding:20px 0}
+      .hero-lead,.hero-stat span{color:#111}.hero-stat{background:#fff;border-color:#999}
+      .back-row,.sticky-nav,.copy-btn,.skip-link{display:none!important}
+      .panel,.table-wrap{box-shadow:none;break-inside:avoid}.section{break-before:page}.section:first-child{break-before:auto}
+      .code-card{border:1px solid #999;background:#fff;color:#111}.code-head{border-color:#999}
+      a{color:#111;text-decoration:none}main{padding-top:12px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke materi utama</a>
+  <header class="hero">
+    <div class="container">
+      <nav class="back-row" aria-label="Kembali ke materi utama">
+        <a class="back-link" href="index.html#rundown">Kembali ke Rundown</a>
+        <a class="back-link" href="index.html#stack">Kembali ke Tech Stack</a>
+      </nav>
+      <p class="session-label">Hari 1, 11:00 sampai 12:00 WIB</p>
+      <h1>Install dan Konfigurasi RTK, RTK Query, Router, Form, dan Chart</h1>
+      <p class="hero-lead">Panduan ini dipakai saat membangun fondasi Portal Telco Self-Care. Setiap library dijelaskan dari perintah install, file konfigurasi, alasan pemakaian, contoh fitur, sampai kondisi ketika library tersebut belum perlu dipakai.</p>
+      <div class="hero-grid" aria-label="Ringkasan sesi">
+        <div class="hero-stat"><strong>60 menit</strong><span>Estimasi pengerjaan terbimbing</span></div>
+        <div class="hero-stat"><strong>5 bagian</strong><span>RTK, RTK Query, Router, Form, Chart</span></div>
+        <div class="hero-stat"><strong>1 fondasi</strong><span>Store, API, rute, form, dan grafik siap dipakai</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container sticky-nav">
+    <nav class="sticky-nav-inner" aria-label="Daftar isi materi setup library">
+      <a href="#peta">Peta Alur</a>
+      <a href="#install-semua">Install Semua</a>
+      <a href="#rtk">RTK</a>
+      <a href="#rtk-query">RTK Query</a>
+      <a href="#router">Router</a>
+      <a href="#form">Form dan Zod</a>
+      <a href="#chart">Recharts</a>
+      <a href="#keputusan">Pilih State</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+    </nav>
+  </div>
+
+  <main id="main-content" class="container">
+    <section class="section" id="peta" aria-labelledby="peta-title">
+      <div class="section-head">
+        <h2 id="peta-title">Peta alur library di Portal Telco</h2>
+        <p>Library tidak berdiri sendiri. Router menentukan halaman, form mengumpulkan input, RTK Query berbicara dengan API, RTK menyimpan state client lintas halaman, dan Recharts mengubah data dashboard menjadi grafik.</p>
+      </div>
+      <div class="panel">
+        <div class="flow" role="list" aria-label="Alur data dari pengguna sampai API">
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <strong>Browser dan User</strong><span>Memasukkan nomor, OTP, pilihan paket, atau alamat.</span>
+          </div>
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5 15.5 16M18 5v4h-4"/></svg>
+            <strong>React Router</strong><span>Menentukan URL, layout, dan halaman yang boleh dibuka.</span>
+          </div>
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <strong>Page dan Feature</strong><span>Register, Dashboard, Katalog, Profile, dan Beli Kartu.</span>
+          </div>
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            <strong>React Hook Form + Zod</strong><span>Mengelola input dan memvalidasi aturan sebelum submit.</span>
+          </div>
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
+            <strong>RTK Query</strong><span>Query, mutation, cache, loading, error, dan invalidasi data.</span>
+          </div>
+          <div class="flow-node" role="listitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+            <strong>API Portal Telco</strong><span>Auth, kuota, saldo, paket, transaksi, keluarga, dan SIM.</span>
+          </div>
+        </div>
+        <div class="flow-branch">
+          <div class="branch">
+            <strong>RTK untuk client state</strong>
+            <p>Status login dan nomor aktif dipakai banyak halaman. Daftar paket yang dibandingkan juga perlu bertahan saat user berpindah tampilan katalog.</p>
+          </div>
+          <div class="branch teal">
+            <strong>Data Dashboard menjadi Recharts</strong>
+            <p>RTK Query mengambil pemakaian 7 hari. Komponen Dashboard meneruskan array data ke Recharts untuk ditampilkan sebagai grafik batang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install-semua" aria-labelledby="install-title">
+      <div class="panel callout">
+        <h2 id="install-title">Install semua dependency dalam satu perintah</h2>
+        <p>Jalankan dari root project <code>portal-telco-self-care</code>. Perintah gabungan ini opsional untuk menghemat waktu. Penjelasan dan konfigurasi tetap dilakukan per bagian agar student tahu fungsi setiap package.</p>
+        <div class="code-card">
+          <div class="code-head"><span>Terminal, root project</span><button class="copy-btn" type="button" data-copy-target="code-install-all">Copy perintah</button></div>
+          <pre><code id="code-install-all">npm install @reduxjs/toolkit react-redux react-router-dom react-hook-form zod @hookform/resolvers recharts</code></pre>
+        </div>
+        <p class="muted">RTK Query tidak muncul sebagai package terpisah karena sudah termasuk Redux Toolkit. Import-nya berasal dari <code>@reduxjs/toolkit/query/react</code>.</p>
+      </div>
+      <div class="timeline" aria-label="Estimasi waktu sesi 60 menit">
+        <div class="time-step"><b>0 sampai 5 menit</b><span>Install gabungan dan cek package.json</span></div>
+        <div class="time-step"><b>5 sampai 15 menit</b><span>RTK dan store</span></div>
+        <div class="time-step"><b>15 sampai 27 menit</b><span>RTK Query dan baseApi</span></div>
+        <div class="time-step"><b>27 sampai 39 menit</b><span>Router, layout, guard</span></div>
+        <div class="time-step"><b>39 sampai 51 menit</b><span>Form, Zod, resolver</span></div>
+        <div class="time-step"><b>51 sampai 57 menit</b><span>Recharts Dashboard</span></div>
+        <div class="time-step"><b>57 sampai 60 menit</b><span>Checkpoint dan troubleshooting</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="rtk" aria-labelledby="rtk-title">
+      <div class="panel">
+        <div class="library-head">
+          <div>
+            <h2 id="rtk-title">1. Redux Toolkit untuk client state</h2>
+            <p class="muted">Package: <code>@reduxjs/toolkit</code> dan <code>react-redux</code></p>
+          </div>
+          <span class="minute">Estimasi 10 menit</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>CLI install RTK</span><button class="copy-btn" type="button" data-copy-target="code-rtk-install">Copy perintah</button></div>
+          <pre><code id="code-rtk-install">npm install @reduxjs/toolkit react-redux</code></pre>
+        </div>
+        <h3>File yang dibuat</h3>
+        <ul>
+          <li><code>src/features/auth/slices/authSlice.ts</code> untuk status login dan MSISDN aktif.</li>
+          <li><code>src/features/packages/slices/compareSlice.ts</code> untuk maksimal 3 paket yang dibandingkan.</li>
+          <li><code>src/app/store.ts</code> untuk menggabungkan reducer dan middleware.</li>
+          <li><code>src/app/hooks.ts</code> untuk hook dispatch dan selector yang typed.</li>
+          <li><code>src/main.tsx</code> untuk membungkus aplikasi dengan <code>Provider</code>.</li>
+        </ul>
+        <div class="code-card">
+          <div class="code-head"><span>src/features/auth/slices/authSlice.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-slice">Copy kode</button></div>
+          <pre><code id="code-auth-slice">import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+type AuthState = {
+  isAuthenticated: boolean;
+  activeMsisdn: string | null;
+};
+
+const initialState: AuthState = {
+  isAuthenticated: false,
+  activeMsisdn: null,
+};
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    loginSucceeded(state, action: PayloadAction&lt;string&gt;) {
+      state.isAuthenticated = true;
+      state.activeMsisdn = action.payload;
+    },
+    activeMsisdnChanged(state, action: PayloadAction&lt;string&gt;) {
+      state.activeMsisdn = action.payload;
+    },
+    loggedOut(state) {
+      state.isAuthenticated = false;
+      state.activeMsisdn = null;
+    },
+  },
+});
+
+export const { loginSucceeded, activeMsisdnChanged, loggedOut } = authSlice.actions;
+export default authSlice.reducer;
+
+// src/features/packages/slices/compareSlice.ts
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+type CompareState = { packageIds: string[] };
+const compareInitialState: CompareState = { packageIds: [] };
+
+const compareSlice = createSlice({
+  name: 'compare',
+  initialState: compareInitialState,
+  reducers: {
+    compareToggled(state, action: PayloadAction&lt;string&gt;) {
+      const packageId = action.payload;
+      if (state.packageIds.includes(packageId)) {
+        state.packageIds = state.packageIds.filter((id) =&gt; id !== packageId);
+      } else if (state.packageIds.length &lt; 3) {
+        state.packageIds.push(packageId);
+      }
+    },
+  },
+});
+
+export const { compareToggled } = compareSlice.actions;
+export default compareSlice.reducer;</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>src/app/store.ts dan src/app/hooks.ts</span><button class="copy-btn" type="button" data-copy-target="code-store">Copy kode</button></div>
+          <pre><code id="code-store">// src/app/store.ts
+import { configureStore } from '@reduxjs/toolkit';
+import authReducer from '@/features/auth/slices/authSlice';
+import compareReducer from '@/features/packages/slices/compareSlice';
+import { baseApi } from './baseApi';
+
+export const store = configureStore({
+  reducer: {
+    auth: authReducer,
+    compare: compareReducer,
+    [baseApi.reducerPath]: baseApi.reducer,
+  },
+  middleware: (getDefaultMiddleware) =&gt;
+    getDefaultMiddleware().concat(baseApi.middleware),
+});
+
+export type RootState = ReturnType&lt;typeof store.getState&gt;;
+export type AppDispatch = typeof store.dispatch;
+
+// src/app/hooks.ts
+import { useDispatch, useSelector } from 'react-redux';
+import type { AppDispatch, RootState } from './store';
+
+export const useAppDispatch = useDispatch.withTypes&lt;AppDispatch&gt;();
+export const useAppSelector = useSelector.withTypes&lt;RootState&gt;();</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>src/main.tsx, bagian Provider</span><button class="copy-btn" type="button" data-copy-target="code-provider">Copy kode</button></div>
+          <pre><code id="code-provider">import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router-dom';
+import { store } from './app/store';
+import App from './App';
+import './index.css';
+
+createRoot(document.getElementById('root')!).render(
+  &lt;StrictMode&gt;
+    &lt;Provider store={store}&gt;
+      &lt;BrowserRouter&gt;
+        &lt;App /&gt;
+      &lt;/BrowserRouter&gt;
+    &lt;/Provider&gt;
+  &lt;/StrictMode&gt;,
+);</code></pre>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>Kenapa dipakai?</h3>
+            <p>State yang dibutuhkan banyak halaman tidak perlu diteruskan lewat props berlapis. Perubahan state juga tercatat sebagai action yang jelas, misalnya <code>activeMsisdnChanged</code>.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan dipakai di Portal Telco?</h3>
+            <ul>
+              <li>Status login untuk <code>ProtectedRoute</code>.</li>
+              <li>MSISDN aktif untuk Dashboard, Katalog, Wallet, dan Profile.</li>
+              <li>Daftar compare paket pada sesi Katalog Hari 1.</li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>Kapan tidak perlu?</h3>
+            <p>Modal terbuka, tab aktif, dan isi input sementara cukup memakai <code>useState</code>. Data dari API jangan disalin manual ke slice karena cache-nya dikelola RTK Query.</p>
+          </article>
+        </div>
+        <div class="checkpoint">
+          <strong>Checkpoint RTK</strong>
+          <p>Aplikasi tetap jalan, <code>Provider</code> terpasang, dan selector <code>state.auth.activeMsisdn</code> dapat dibaca dari komponen. Password, OTP, NIK, dan data kartu tidak masuk Redux.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rtk-query" aria-labelledby="rtk-query-title">
+      <div class="panel">
+        <div class="library-head">
+          <div>
+            <h2 id="rtk-query-title">2. RTK Query untuk data API</h2>
+            <p class="muted">Sudah termasuk Redux Toolkit, tidak ada package install terpisah.</p>
+          </div>
+          <span class="minute">Estimasi 12 menit</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>CLI RTK Query</span><button class="copy-btn" type="button" data-copy-target="code-rtk-query-install">Copy perintah</button></div>
+          <pre><code id="code-rtk-query-install"># Tidak perlu install package RTK Query terpisah.
+# Pastikan Redux Toolkit sudah terpasang:
+npm install @reduxjs/toolkit react-redux</code></pre>
+        </div>
+        <h3>Konfigurasi baseApi</h3>
+        <p>Buat <code>src/app/baseApi.ts</code>. File ini menjadi pintu tunggal untuk base URL, cookie sesi, tag cache, endpoint per fitur, dan percobaan refresh sesi saat API mengembalikan 401.</p>
+        <div class="code-card">
+          <div class="code-head"><span>src/app/baseApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-base-api">Copy kode</button></div>
+          <pre><code id="code-base-api">import {
+  createApi,
+  fetchBaseQuery,
+  type BaseQueryFn,
+  type FetchArgs,
+  type FetchBaseQueryError,
+} from '@reduxjs/toolkit/query/react';
+
+const rawBaseQuery = fetchBaseQuery({
+  baseUrl: import.meta.env.VITE_API_BASE_URL,
+  credentials: 'include',
+});
+
+const baseQueryWithReauth: BaseQueryFn&lt;
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+&gt; = async (args, api, extraOptions) =&gt; {
+  let result = await rawBaseQuery(args, api, extraOptions);
+
+  if (result.error?.status === 401) {
+    const refresh = await rawBaseQuery(
+      { url: '/auth/refresh', method: 'POST' },
+      api,
+      extraOptions,
+    );
+
+    if (!refresh.error) {
+      result = await rawBaseQuery(args, api, extraOptions);
+    }
+  }
+
+  return result;
+};
+
+export const baseApi = createApi({
+  reducerPath: 'api',
+  baseQuery: baseQueryWithReauth,
+  tagTypes: [
+    'Profile',
+    'Quota',
+    'Balance',
+    'Packages',
+    'Transactions',
+    'FamilyMembers',
+    'SimOrder',
+  ],
+  endpoints: () =&gt; ({}),
+});</code></pre>
+        </div>
+        <p class="muted">Contoh refresh di atas mengasumsikan kontrak API menyediakan <code>POST /auth/refresh</code> dengan HttpOnly cookie. Jika kontrak bootcamp memakai endpoint lain, sesuaikan URL-nya dan jangan menyimpan refresh token di browser storage.</p>
+        <h3>Tambahkan endpoint per fitur dengan injectEndpoints</h3>
+        <div class="code-card">
+          <div class="code-head"><span>src/features/auth/api/authApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-api">Copy kode</button></div>
+          <pre><code id="code-auth-api">import { baseApi } from '@/app/baseApi';
+
+type RequestOtpBody = { msisdn: string };
+type VerifyOtpBody = { msisdn: string; otp: string };
+
+export const authApi = baseApi.injectEndpoints({
+  endpoints: (builder) =&gt; ({
+    requestOtp: builder.mutation&lt;{ message: string }, RequestOtpBody&gt;({
+      query: (body) =&gt; ({
+        url: '/auth/register/request-otp',
+        method: 'POST',
+        body,
+      }),
+    }),
+    verifyOtp: builder.mutation&lt;{ message: string }, VerifyOtpBody&gt;({
+      query: (body) =&gt; ({
+        url: '/auth/register/verify-otp',
+        method: 'POST',
+        body,
+      }),
+      invalidatesTags: ['Profile'],
+    }),
+  }),
+});
+
+export const { useRequestOtpMutation, useVerifyOtpMutation } = authApi;</code></pre>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>Kenapa dipakai?</h3>
+            <p>RTK Query menangani request, cache, status loading, error, refetch, dan invalidasi. Komponen tidak perlu menulis <code>useEffect</code> dan state server berulang di setiap halaman.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan dipakai di Portal Telco?</h3>
+            <ul>
+              <li>Register dan Login memakai mutation.</li>
+              <li>Dashboard memakai query kuota, saldo, dan pemakaian.</li>
+              <li>Redeem voucher menginvalidasi <code>Balance</code>, <code>Quota</code>, dan <code>Transactions</code>.</li>
+              <li>Katalog memakai optimistic update untuk favorit paket.</li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>Kapan tidak perlu?</h3>
+            <p>State lokal seperti modal, tab, dan pilihan compare bukan data server. Untuk satu request sederhana yang tidak butuh cache, <code>fetch</code> biasa bisa cukup, tetapi Portal Telco memiliki banyak data yang saling memperbarui.</p>
+          </article>
+        </div>
+        <div class="checkpoint">
+          <strong>Checkpoint RTK Query</strong>
+          <p>Store memiliki reducer <code>[baseApi.reducerPath]</code> dan <code>baseApi.middleware</code>. Satu endpoint contoh dapat di-import sebagai hook tanpa error TypeScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="router" aria-labelledby="router-title">
+      <div class="panel">
+        <div class="library-head">
+          <div>
+            <h2 id="router-title">3. React Router untuk halaman dan guard</h2>
+            <p class="muted">Package: <code>react-router-dom</code></p>
+          </div>
+          <span class="minute">Estimasi 12 menit</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>CLI install React Router</span><button class="copy-btn" type="button" data-copy-target="code-router-install">Copy perintah</button></div>
+          <pre><code id="code-router-install">npm install react-router-dom</code></pre>
+        </div>
+        <p>Materi ini memakai <code>BrowserRouter</code> dan komponen <code>Routes</code>, konsisten dengan <code>ProtectedRoute</code> yang memakai <code>Navigate</code> dan <code>Outlet</code>. Jangan mencampur pola ini dengan <code>createBrowserRouter</code> dalam project yang sama kecuali tim memang memutuskan migrasi.</p>
+        <p>Sebelum menjalankan contoh rute, buat placeholder <code>AuthLayout</code>, <code>DashboardLayout</code>, <code>ErrorBoundary</code>, dan page yang diimpor. Kedua layout wajib merender <code>&lt;Outlet /&gt;</code> agar rute anak tampil.</p>
+        <div class="code-card">
+          <div class="code-head"><span>src/routes/ProtectedRoute.tsx</span><button class="copy-btn" type="button" data-copy-target="code-protected-route">Copy kode</button></div>
+          <pre><code id="code-protected-route">import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useAppSelector } from '@/app/hooks';
+
+export function ProtectedRoute() {
+  const isAuthenticated = useAppSelector(
+    (state) =&gt; state.auth.isAuthenticated,
+  );
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return &lt;Navigate to="/login" state={{ from: location }} replace /&gt;;
+  }
+
+  return &lt;Outlet /&gt;;
+}</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>src/App.tsx, struktur rute ringkas</span><button class="copy-btn" type="button" data-copy-target="code-routes">Copy kode</button></div>
+          <pre><code id="code-routes">import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuthLayout } from '@/components/templates/AuthLayout';
+import { DashboardLayout } from '@/components/templates/DashboardLayout';
+import { ErrorBoundary } from '@/components/templates/ErrorBoundary';
+import { ProtectedRoute } from '@/routes/ProtectedRoute';
+import { RegisterPage } from '@/features/auth/pages/RegisterPage';
+import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
+import { PackageCatalogPage } from '@/features/packages/pages/PackageCatalogPage';
+import { ProfilePage } from '@/features/profile/pages/ProfilePage';
+import { BuySimWizardPage } from '@/features/sim/pages/BuySimWizardPage';
+
+export default function App() {
+  return (
+    &lt;ErrorBoundary&gt;
+      &lt;Routes&gt;
+        &lt;Route element={&lt;AuthLayout /&gt;}&gt;
+          &lt;Route path="/register" element={&lt;RegisterPage /&gt;} /&gt;
+          &lt;Route path="/login" element={&lt;LoginPage /&gt;} /&gt;
+        &lt;/Route&gt;
+
+        &lt;Route element={&lt;ProtectedRoute /&gt;}&gt;
+          &lt;Route element={&lt;DashboardLayout /&gt;}&gt;
+            &lt;Route path="/dashboard" element={&lt;DashboardPage /&gt;} /&gt;
+            &lt;Route path="/packages" element={&lt;PackageCatalogPage /&gt;} /&gt;
+            &lt;Route path="/profile" element={&lt;ProfilePage /&gt;} /&gt;
+            &lt;Route path="/buy-sim" element={&lt;BuySimWizardPage /&gt;} /&gt;
+          &lt;/Route&gt;
+        &lt;/Route&gt;
+
+        &lt;Route path="/" element={&lt;Navigate to="/dashboard" replace /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;Navigate to="/dashboard" replace /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/ErrorBoundary&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>Kenapa dipakai?</h3>
+            <p>URL menjadi alamat halaman yang dapat dibagikan, tombol Back browser bekerja, layout dapat dipakai ulang, dan halaman privat dapat dijaga sebelum dirender.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan dipakai di Portal Telco?</h3>
+            <ul>
+              <li><code>/register</code> dan <code>/login</code> memakai AuthLayout.</li>
+              <li><code>/dashboard</code>, <code>/packages</code>, <code>/profile</code>, dan <code>/buy-sim</code> memakai DashboardLayout.</li>
+              <li>Filter katalog dapat disimpan di URL dengan <code>useSearchParams</code>.</li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>Kapan tidak perlu?</h3>
+            <p>Tab di dalam satu halaman, modal, dan langkah wizard yang tidak perlu alamat sendiri dapat memakai state lokal. Router bukan pengganti validasi backend atau otorisasi API.</p>
+          </article>
+        </div>
+        <div class="checkpoint">
+          <strong>Checkpoint Router</strong>
+          <p>Membuka <code>/dashboard</code> saat belum login mengarah ke <code>/login</code>. Setelah status auth aktif, DashboardLayout dan halaman tujuan tampil melalui <code>Outlet</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="form" aria-labelledby="form-title">
+      <div class="panel">
+        <div class="library-head">
+          <div>
+            <h2 id="form-title">4. React Hook Form, Zod, dan resolver</h2>
+            <p class="muted">Package: <code>react-hook-form</code>, <code>zod</code>, dan <code>@hookform/resolvers</code></p>
+          </div>
+          <span class="minute">Estimasi 12 menit</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>CLI install form dan validasi</span><button class="copy-btn" type="button" data-copy-target="code-form-install">Copy perintah</button></div>
+          <pre><code id="code-form-install">npm install react-hook-form zod @hookform/resolvers</code></pre>
+        </div>
+        <h3>Peran masing-masing</h3>
+        <ul>
+          <li><strong>React Hook Form</strong> mengelola nilai input, touched, error, dan submit.</li>
+          <li><strong>Zod</strong> menulis aturan validasi sebagai schema dan menghasilkan tipe TypeScript.</li>
+          <li><strong>@hookform/resolvers</strong> menghubungkan schema Zod ke React Hook Form melalui <code>zodResolver</code>.</li>
+        </ul>
+        <div class="code-card">
+          <div class="code-head"><span>src/features/auth/schemas/authSchema.ts</span><button class="copy-btn" type="button" data-copy-target="code-register-schema">Copy kode</button></div>
+          <pre><code id="code-register-schema">import { z } from 'zod';
+
+export const registerSchema = z.object({
+  msisdn: z
+    .string()
+    .regex(/^08\d{8,12}$/, 'Nomor HP Indonesia tidak valid'),
+  password: z
+    .string()
+    .min(8, 'Minimal 8 karakter')
+    .regex(/[A-Z]/, 'Wajib mengandung huruf besar')
+    .regex(/[0-9]/, 'Wajib mengandung angka')
+    .regex(/[^A-Za-z0-9]/, 'Wajib mengandung simbol'),
+  consent: z.boolean().refine((value) =&gt; value === true, {
+    message: 'Persetujuan wajib dicentang',
+  }),
+});
+
+export type RegisterFormValues = z.infer&lt;typeof registerSchema&gt;;</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>RegisterForm ringkas dengan zodResolver</span><button class="copy-btn" type="button" data-copy-target="code-register-form">Copy kode</button></div>
+          <pre><code id="code-register-form">import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  registerSchema,
+  type RegisterFormValues,
+} from '../schemas/authSchema';
+
+type RegisterFormProps = {
+  onSubmit: (values: RegisterFormValues) =&gt; Promise&lt;void&gt;;
+};
+
+export function RegisterForm({ onSubmit }: RegisterFormProps) {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm&lt;RegisterFormValues&gt;({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { msisdn: '', password: '', consent: false },
+  });
+
+  return (
+    &lt;form onSubmit={handleSubmit(onSubmit)} noValidate&gt;
+      &lt;label htmlFor="msisdn"&gt;Nomor HP&lt;/label&gt;
+      &lt;input
+        id="msisdn"
+        inputMode="tel"
+        autoComplete="tel"
+        aria-invalid={Boolean(errors.msisdn)}
+        {...register('msisdn')}
+      /&gt;
+      {errors.msisdn &amp;&amp; &lt;p role="alert"&gt;{errors.msisdn.message}&lt;/p&gt;}
+
+      &lt;label htmlFor="password"&gt;Password&lt;/label&gt;
+      &lt;input
+        id="password"
+        type="password"
+        autoComplete="new-password"
+        aria-invalid={Boolean(errors.password)}
+        {...register('password')}
+      /&gt;
+      {errors.password &amp;&amp; &lt;p role="alert"&gt;{errors.password.message}&lt;/p&gt;}
+
+      &lt;label&gt;
+        &lt;input type="checkbox" {...register('consent')} /&gt;
+        Saya menyetujui syarat penggunaan
+      &lt;/label&gt;
+      {errors.consent &amp;&amp; &lt;p role="alert"&gt;{errors.consent.message}&lt;/p&gt;}
+
+      &lt;button type="submit" disabled={isSubmitting}&gt;
+        {isSubmitting ? 'Mengirim OTP...' : 'Kirim Kode OTP'}
+      &lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>Kenapa dipakai?</h3>
+            <p>Aturan validasi tidak tersebar di banyak komponen. Schema yang sama memberi pesan error dan tipe data, sedangkan form tetap ringan karena input tidak selalu memicu render seluruh halaman.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan dipakai di Portal Telco?</h3>
+            <ul>
+              <li>Register dan Login pada Hari 1.</li>
+              <li>Redeem voucher dan edit Profile pada Hari 2.</li>
+              <li>Alamat, checkout, dan aktivasi NIK/KK pada wizard Beli Kartu.</li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>Kapan tidak perlu?</h3>
+            <p>Satu input pencarian sederhana dapat memakai <code>useState</code>. Validasi frontend juga tidak menggantikan validasi backend, terutama untuk OTP, NIK, pembayaran, dan kepemilikan nomor.</p>
+          </article>
+        </div>
+        <div class="checkpoint">
+          <strong>Checkpoint Form</strong>
+          <p>Submit kosong menampilkan error di bawah field. Nomor dan password yang valid memanggil <code>onSubmit</code> satu kali. Password hanya hidup di state form selama proses submit dan tidak disimpan ke storage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="chart" aria-labelledby="chart-title">
+      <div class="panel">
+        <div class="library-head">
+          <div>
+            <h2 id="chart-title">5. Recharts untuk grafik Dashboard</h2>
+            <p class="muted">Package: <code>recharts</code></p>
+          </div>
+          <span class="minute">Estimasi 6 menit</span>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>CLI install Recharts</span><button class="copy-btn" type="button" data-copy-target="code-chart-install">Copy perintah</button></div>
+          <pre><code id="code-chart-install">npm install recharts</code></pre>
+        </div>
+        <p>Contoh berikut memakai data contoh pemakaian 7 hari. Pada aplikasi sebenarnya, array yang sama datang dari query Dashboard dan label contoh harus diganti status data dari API.</p>
+        <div class="code-card">
+          <div class="code-head"><span>src/features/dashboard/components/UsageChart.tsx</span><button class="copy-btn" type="button" data-copy-target="code-usage-chart">Copy kode</button></div>
+          <pre><code id="code-usage-chart">import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+
+type UsagePoint = {
+  day: string;
+  gb: number;
+};
+
+const exampleUsage: UsagePoint[] = [
+  { day: 'Sen', gb: 1.8 },
+  { day: 'Sel', gb: 2.1 },
+  { day: 'Rab', gb: 1.5 },
+  { day: 'Kam', gb: 2.4 },
+  { day: 'Jum', gb: 2.9 },
+  { day: 'Sab', gb: 3.6 },
+  { day: 'Min', gb: 3.2 },
+];
+
+export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
+  return (
+    &lt;figure aria-labelledby="usage-chart-title"&gt;
+      &lt;figcaption id="usage-chart-title"&gt;
+        Pemakaian data 7 hari terakhir dalam GB
+      &lt;/figcaption&gt;
+
+      {/* Parent wajib punya tinggi agar ResponsiveContainer tidak menjadi 0. */}
+      &lt;div style={{ width: '100%', height: 320 }}&gt;
+        &lt;ResponsiveContainer width="100%" height="100%"&gt;
+          &lt;BarChart data={data} margin={{ top: 16, right: 16, bottom: 8, left: 0 }}&gt;
+            &lt;CartesianGrid strokeDasharray="3 3" vertical={false} /&gt;
+            &lt;XAxis dataKey="day" /&gt;
+            &lt;YAxis unit=" GB" /&gt;
+            &lt;Tooltip formatter={(value) =&gt; [`${value} GB`, 'Pemakaian']} /&gt;
+            &lt;Bar dataKey="gb" name="Pemakaian" fill="#0369a1" radius={[8, 8, 0, 0]} /&gt;
+          &lt;/BarChart&gt;
+        &lt;/ResponsiveContainer&gt;
+      &lt;/div&gt;
+    &lt;/figure&gt;
+  );
+}</code></pre>
+        </div>
+        <details>
+          <summary>Ringkas data grafik dalam tabel untuk aksesibilitas</summary>
+          <p>Grafik visual tidak cukup untuk semua pengguna. Sediakan ringkasan teks atau tabel yang dapat dibaca screen reader, terutama bila nilai persisnya penting.</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Contoh pemakaian data tujuh hari dalam GB</caption>
+              <thead><tr><th scope="col">Hari</th><th scope="col">Pemakaian contoh</th></tr></thead>
+              <tbody>
+                <tr><td>Senin</td><td>1,8 GB</td></tr>
+                <tr><td>Selasa</td><td>2,1 GB</td></tr>
+                <tr><td>Rabu</td><td>1,5 GB</td></tr>
+                <tr><td>Kamis</td><td>2,4 GB</td></tr>
+                <tr><td>Jumat</td><td>2,9 GB</td></tr>
+                <tr><td>Sabtu</td><td>3,6 GB</td></tr>
+                <tr><td>Minggu</td><td>3,2 GB</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="decision-grid">
+          <article class="decision">
+            <h3>Kenapa dipakai?</h3>
+            <p>Recharts menyediakan sumbu, tooltip, grid, dan responsivitas tanpa menggambar SVG manual. Komponen grafik tetap menerima data biasa dari RTK Query.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan dipakai di Portal Telco?</h3>
+            <p>Grafik pemakaian data 7 hari di Dashboard dan, bila datanya tersedia, ringkasan pemakaian anggota Kuota Keluarga.</p>
+          </article>
+          <article class="decision">
+            <h3>Kapan tidak perlu?</h3>
+            <p>Satu angka sisa kuota lebih jelas sebagai teks dan progress bar. Jangan membuat grafik bila data kosong. Tampilkan empty state yang menjelaskan belum ada pemakaian.</p>
+          </article>
+        </div>
+        <div class="checkpoint">
+          <strong>Checkpoint Recharts</strong>
+          <p>Grafik tampil pada desktop dan mobile, parent memiliki tinggi 320px, label sumbu terbaca, dan tabel ringkas tersedia sebagai alternatif teks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="keputusan" aria-labelledby="keputusan-title">
+      <div class="section-head">
+        <h2 id="keputusan-title">Memilih tempat menyimpan state</h2>
+        <p>Pertanyaan terpenting sebelum memakai library adalah siapa pemilik data dan berapa lama data itu harus hidup.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Jenis data</th><th scope="col">Tempat yang tepat</th><th scope="col">Contoh Portal Telco</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>State tampilan sesaat</td><td><code>useState</code></td><td>Modal OTP terbuka, tab aktif, password terlihat</td></tr>
+            <tr><td>Client state lintas halaman</td><td>RTK slice</td><td>Status login, MSISDN aktif, daftar compare paket</td></tr>
+            <tr><td>Data dari server</td><td>RTK Query cache</td><td>Kuota, saldo, katalog, transaksi, anggota keluarga</td></tr>
+            <tr><td>Input yang sedang diisi</td><td>React Hook Form</td><td>Register, voucher, alamat, aktivasi SIM</td></tr>
+            <tr><td>Filter yang perlu dibagikan</td><td>URL dengan React Router</td><td>Pencarian dan filter katalog paket</td></tr>
+            <tr><td>Data sensitif</td><td>Tidak disimpan di browser storage</td><td>Password, OTP, CVV, nomor kartu, NIK, nomor KK</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+      <div class="section-head">
+        <h2 id="troubleshooting-title">Troubleshooting cepat</h2>
+        <p>Cek masalah yang paling sering muncul saat fondasi pertama kali dipasang.</p>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Gejala</th><th scope="col">Penyebab yang perlu dicek</th><th scope="col">Perbaikan</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Hook RTK Query tidak refetch atau cache tidak bekerja</td>
+                <td><code>baseApi.middleware</code> belum masuk store</td>
+                <td>Tambahkan middleware dengan <code>getDefaultMiddleware().concat(baseApi.middleware)</code>.</td>
+              </tr>
+              <tr>
+                <td>Reducer API tidak ditemukan</td>
+                <td>Key reducer tidak sama dengan <code>reducerPath</code></td>
+                <td>Gunakan computed key <code>[baseApi.reducerPath]: baseApi.reducer</code>.</td>
+              </tr>
+              <tr>
+                <td>Halaman route kosong</td>
+                <td>Layout atau guard tidak merender <code>Outlet</code></td>
+                <td>Pastikan AuthLayout, DashboardLayout, dan ProtectedRoute memiliki <code>&lt;Outlet /&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td>Error form tidak muncul</td>
+                <td>Resolver belum terpasang atau nama field berbeda dari schema</td>
+                <td>Cek <code>zodResolver(registerSchema)</code> dan samakan nama <code>register</code> dengan key schema.</td>
+              </tr>
+              <tr>
+                <td>Tipe form tidak cocok</td>
+                <td>Tipe ditulis manual dan berbeda dari schema</td>
+                <td>Gunakan <code>z.infer&lt;typeof registerSchema&gt;</code> sebagai tipe form.</td>
+              </tr>
+              <tr>
+                <td>Grafik tidak terlihat</td>
+                <td>Parent <code>ResponsiveContainer</code> memiliki tinggi 0</td>
+                <td>Beri parent tinggi eksplisit, misalnya <code>height: 320</code>.</td>
+              </tr>
+              <tr>
+                <td>API selalu 401</td>
+                <td>Cookie tidak terkirim atau endpoint refresh tidak sesuai kontrak</td>
+                <td>Cek <code>credentials: 'include'</code>, CORS, cookie, dan URL refresh dari kontrak API.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="checkpoint warning">
+          <strong>Checkpoint akhir sesi 11:00 sampai 12:00</strong>
+          <p>Dependency terpasang, store dan baseApi aktif, rute publik dan privat terpisah, schema Register dapat memvalidasi form, dan grafik Dashboard memiliki wadah responsif. Fondasi ini langsung dipakai pada Register, Login, Dashboard, dan Katalog setelah ISHOMA.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Materi pendamping Portal Telco Self-Care. Kembali ke <a href="index.html#rundown">Rundown 2 Hari</a> atau <a href="index.html#stack">Tech Stack dan Dokumentasi</a>.</p>
+    </div>
+  </footer>
+  <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  <script>
+    (function () {
+      var status = document.getElementById('copy-status');
+      function announce(message) {
+        status.textContent = '';
+        window.setTimeout(function () { status.textContent = message; }, 30);
+      }
+      function fallbackCopy(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var copied = document.execCommand('copy');
+        document.body.removeChild(area);
+        if (!copied) throw new Error('Copy gagal');
+      }
+      document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+        var original = button.textContent;
+        button.addEventListener('click', function () {
+          var target = document.getElementById(button.dataset.copyTarget);
+          if (!target) return;
+          var text = target.textContent.trim();
+          var copy = navigator.clipboard && navigator.clipboard.writeText
+            ? navigator.clipboard.writeText(text)
+            : Promise.resolve().then(function () { fallbackCopy(text); });
+          copy.then(function () {
+            button.textContent = 'Tersalin';
+            announce('Kode berhasil disalin.');
+          }).catch(function () {
+            try {
+              fallbackCopy(text);
+              button.textContent = 'Tersalin';
+              announce('Kode berhasil disalin.');
+            } catch (error) {
+              button.textContent = 'Gagal copy';
+              announce('Kode gagal disalin. Pilih teks kode secara manual.');
+            }
+          }).finally(function () {
+            window.setTimeout(function () { button.textContent = original; }, 1600);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

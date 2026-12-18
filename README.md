@@ -11,12 +11,14 @@ Halaman materi satu file untuk student bootcamp frontend. Isinya roadmap pembang
 5. Struktur folder modular, Redux Toolkit, dan RTK Query
 6. Blueprint dan wireframe interaktif
 7. Contoh kode, termasuk setup React + Vite lewat CLI interaktif, dan checklist audit keamanan
+8. [Materi Install & Konfigurasi Library](materi-setup-library.html) untuk sesi Hari 1 pukul 11:00, berisi CLI, konfigurasi, alasan dan waktu pemakaian, contoh Portal Telco, serta checkpoint RTK, RTK Query, React Router, React Hook Form + Zod, dan Recharts
 
 Hari pertama tidak memakai boilerplate atau starter custom dari pengajar. Student menjalankan `npm create vite@latest` tanpa opsi template, memilih nama project `portal-telco-self-care`, framework React, dan variant TypeScript lewat prompt CLI, memilih No untuk rolldown-vite experimental dan install-and-start bila ditanyakan, lalu memasang Tailwind secara terpisah dengan `npm install tailwindcss @tailwindcss/vite`, menambahkan plugin `tailwindcss()` di `vite.config.ts`, dan `@import "tailwindcss"` di `src/index.css`. Sesi akhir Hari 2 dipakai untuk polishing UX, loading/empty/error state, dan build check.
 
 ## Cara mengakses
 
 - Buka file `index.html` langsung di browser. Tidak ada proses build dan tidak perlu memasang dependency.
+- Materi pendamping setup library dapat dibuka dari tautan di bagian Tech Stack atau langsung melalui file `materi-setup-library.html`.
 - Jika GitHub Pages diaktifkan untuk repository ini, halaman yang sama dapat dibuka dari alamat GitHub Pages repository.
 - Bagian materi dapat dibagikan dengan hash pada URL, contohnya `index.html#rundown`, `index.html#wireframe`, dan `index.html#code`.
 
