@@ -11,17 +11,17 @@
       --bg:#f0f9ff;--surface:#fff;--surface-alt:#f8fbff;--border:#bae6fd;--border-strong:#7dd3fc;
       --text:#111827;--secondary:#475569;--muted:#526173;--primary:#0369a1;--primary-hover:#075985;
       --primary-soft:#e0f2fe;--teal:#0f766e;--teal-soft:#ccfbf1;--amber:#92400e;--amber-soft:#fef3c7;
-      --rose:#be123c;--rose-soft:#ffe4e6;--code:#111827;--code-text:#f8fafc;
+      --rose:#be123c;--rose-soft:#ffe4e6;--code:#1e1e1e;--code-text:#d4d4d4;
       --shadow:0 18px 45px rgba(7,89,133,.13);--shadow-sm:0 2px 10px rgba(7,89,133,.07);
       --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      --mono:"Cascadia Code","Cascadia Mono",Consolas,"Liberation Mono",Menlo,Monaco,monospace;
     }
     @media (prefers-color-scheme:dark){
       :root{--bg:#0b1120;--surface:#111827;--surface-alt:#172033;--border:#1e3a5f;--border-strong:#075985;
       --text:#f8fafc;--secondary:#cbd5e1;--muted:#b6c2d2;--primary:#7dd3fc;--primary-hover:#bae6fd;
       --primary-soft:rgba(14,165,233,.22);--teal:#5eead4;--teal-soft:rgba(20,184,166,.18);
       --amber:#fcd34d;--amber-soft:rgba(245,158,11,.18);--rose:#fda4af;--rose-soft:rgba(244,63,94,.18);
-      --code:#030712;--shadow:0 18px 45px rgba(0,0,0,.38);--shadow-sm:0 2px 12px rgba(0,0,0,.28)}
+      --code:#1e1e1e;--shadow:0 18px 45px rgba(0,0,0,.38);--shadow-sm:0 2px 12px rgba(0,0,0,.28)}
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:92px}
@@ -62,14 +62,16 @@
     .callout{border-color:var(--border-strong);background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 100%)}
     .callout h2,.panel h3{margin-top:0}
     .muted{color:var(--secondary)}
-    .code-card{overflow:hidden;margin:16px 0;border-radius:20px;background:var(--code);color:var(--code-text);box-shadow:var(--shadow-sm)}
-    .code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.16);font-size:13px}
+    /* VSCode Dark+ syntax highlighting: editor colors make token roles scannable. */
+    .code-card{overflow:hidden;margin:16px 0;border:1px solid #3c3c3c;border-radius:12px;background:#1e1e1e;color:#d4d4d4;box-shadow:var(--shadow-sm)}
+    .code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #3c3c3c;background:#252526;color:#cccccc;font-family:var(--mono);font-size:13px}
     .code-head span{min-width:0;overflow-wrap:anywhere}
-    .copy-btn{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:800}
-    .copy-btn:hover{background:#fff;color:#075985}
-    pre{margin:0;padding:18px;overflow:auto;max-width:100%}
+    .copy-btn{flex:0 0 auto;min-height:44px;padding:8px 14px;border:1px solid #555555;border-radius:6px;background:#2d2d30;color:#f0f0f0;font:inherit;font-size:13px;font-weight:800}
+    .copy-btn:hover{background:#3e3e42;color:#fff}
+    pre{margin:0;padding:16px 18px;overflow-x:auto;max-width:100%;background:#1e1e1e;color:#d4d4d4;tab-size:2}
     code{font-family:var(--mono);font-size:.92em}
-    pre code{font-size:14px;line-height:1.65;white-space:pre}
+    pre code{background:transparent;border:0;padding:0;color:inherit;font-size:13.5px;line-height:1.65;white-space:pre}
+    pre code.hljs{background:#1e1e1e;color:#d4d4d4;padding:0;font-family:var(--mono)}
     p code,li code,td code{padding:1px 5px;border-radius:6px;background:var(--primary-soft);color:var(--text);overflow-wrap:anywhere}
     .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;align-items:stretch;margin:22px 0}
     .flow-node{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:132px;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface-alt);text-align:center}
@@ -123,10 +125,12 @@
       .hero-lead,.hero-stat span{color:#111}.hero-stat{background:#fff;border-color:#999}
       .back-row,.sticky-nav,.copy-btn,.skip-link{display:none!important}
       .panel,.table-wrap{box-shadow:none;break-inside:avoid}.section{break-before:page}.section:first-child{break-before:auto}
-      .code-card{border:1px solid #999;background:#fff;color:#111}.code-head{border-color:#999}
+      .code-card{border:1px solid #999;background:#fff;color:#111}.code-head{background:#f3f4f6;color:#111;border-color:#999}
+      pre{background:#fff;color:#111}pre code span{color:#111!important}
       a{color:#111;text-decoration:none}main{padding-top:12px}
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke materi utama</a>
@@ -213,7 +217,7 @@
         <p>Jalankan dari root project <code>portal-telco-self-care</code>. Perintah gabungan ini opsional untuk menghemat waktu. Penjelasan dan konfigurasi tetap dilakukan per bagian agar student tahu fungsi setiap package.</p>
         <div class="code-card">
           <div class="code-head"><span>Terminal, root project</span><button class="copy-btn" type="button" data-copy-target="code-install-all">Copy perintah</button></div>
-          <pre><code id="code-install-all">npm install @reduxjs/toolkit react-redux react-router-dom react-hook-form zod @hookform/resolvers recharts</code></pre>
+          <pre><code class="language-bash" id="code-install-all">npm install @reduxjs/toolkit react-redux react-router-dom react-hook-form zod @hookform/resolvers recharts</code></pre>
         </div>
         <p class="muted">RTK Query tidak muncul sebagai package terpisah karena sudah termasuk Redux Toolkit. Import-nya berasal dari <code>@reduxjs/toolkit/query/react</code>.</p>
       </div>
@@ -239,7 +243,7 @@
         </div>
         <div class="code-card">
           <div class="code-head"><span>CLI install RTK</span><button class="copy-btn" type="button" data-copy-target="code-rtk-install">Copy perintah</button></div>
-          <pre><code id="code-rtk-install">npm install @reduxjs/toolkit react-redux</code></pre>
+          <pre><code class="language-bash" id="code-rtk-install">npm install @reduxjs/toolkit react-redux</code></pre>
         </div>
         <h3>File yang dibuat</h3>
         <ul>
@@ -251,7 +255,7 @@
         </ul>
         <div class="code-card">
           <div class="code-head"><span>src/features/auth/slices/authSlice.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-slice">Copy kode</button></div>
-          <pre><code id="code-auth-slice">import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+          <pre><code class="language-typescript" id="code-auth-slice">import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 type AuthState = {
   isAuthenticated: boolean;
@@ -310,7 +314,7 @@ export default compareSlice.reducer;</code></pre>
         </div>
         <div class="code-card">
           <div class="code-head"><span>src/app/store.ts dan src/app/hooks.ts</span><button class="copy-btn" type="button" data-copy-target="code-store">Copy kode</button></div>
-          <pre><code id="code-store">// src/app/store.ts
+          <pre><code class="language-typescript" id="code-store">// src/app/store.ts
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '@/features/auth/slices/authSlice';
 import compareReducer from '@/features/packages/slices/compareSlice';
@@ -338,7 +342,7 @@ export const useAppSelector = useSelector.withTypes&lt;RootState&gt;();</code></
         </div>
         <div class="code-card">
           <div class="code-head"><span>src/main.tsx, bagian Provider</span><button class="copy-btn" type="button" data-copy-target="code-provider">Copy kode</button></div>
-          <pre><code id="code-provider">import { StrictMode } from 'react';
+          <pre><code class="language-typescript" id="code-provider">import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
@@ -392,7 +396,7 @@ createRoot(document.getElementById('root')!).render(
         </div>
         <div class="code-card">
           <div class="code-head"><span>CLI RTK Query</span><button class="copy-btn" type="button" data-copy-target="code-rtk-query-install">Copy perintah</button></div>
-          <pre><code id="code-rtk-query-install"># Tidak perlu install package RTK Query terpisah.
+          <pre><code class="language-bash" id="code-rtk-query-install"># Tidak perlu install package RTK Query terpisah.
 # Pastikan Redux Toolkit sudah terpasang:
 npm install @reduxjs/toolkit react-redux</code></pre>
         </div>
@@ -400,7 +404,7 @@ npm install @reduxjs/toolkit react-redux</code></pre>
         <p>Buat <code>src/app/baseApi.ts</code>. File ini menjadi pintu tunggal untuk base URL, cookie sesi, tag cache, endpoint per fitur, dan percobaan refresh sesi saat API mengembalikan 401.</p>
         <div class="code-card">
           <div class="code-head"><span>src/app/baseApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-base-api">Copy kode</button></div>
-          <pre><code id="code-base-api">import {
+          <pre><code class="language-typescript" id="code-base-api">import {
   createApi,
   fetchBaseQuery,
   type BaseQueryFn,
@@ -454,7 +458,7 @@ export const baseApi = createApi({
         <h3>Tambahkan endpoint per fitur dengan injectEndpoints</h3>
         <div class="code-card">
           <div class="code-head"><span>src/features/auth/api/authApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-api">Copy kode</button></div>
-          <pre><code id="code-auth-api">import { baseApi } from '@/app/baseApi';
+          <pre><code class="language-typescript" id="code-auth-api">import { baseApi } from '@/app/baseApi';
 
 type RequestOtpBody = { msisdn: string };
 type VerifyOtpBody = { msisdn: string; otp: string };
@@ -518,13 +522,13 @@ export const { useRequestOtpMutation, useVerifyOtpMutation } = authApi;</code></
         </div>
         <div class="code-card">
           <div class="code-head"><span>CLI install React Router</span><button class="copy-btn" type="button" data-copy-target="code-router-install">Copy perintah</button></div>
-          <pre><code id="code-router-install">npm install react-router-dom</code></pre>
+          <pre><code class="language-bash" id="code-router-install">npm install react-router-dom</code></pre>
         </div>
         <p>Materi ini memakai <code>BrowserRouter</code> dan komponen <code>Routes</code>, konsisten dengan <code>ProtectedRoute</code> yang memakai <code>Navigate</code> dan <code>Outlet</code>. Jangan mencampur pola ini dengan <code>createBrowserRouter</code> dalam project yang sama kecuali tim memang memutuskan migrasi.</p>
         <p>Sebelum menjalankan contoh rute, buat placeholder <code>AuthLayout</code>, <code>DashboardLayout</code>, <code>ErrorBoundary</code>, dan page yang diimpor. Kedua layout wajib merender <code>&lt;Outlet /&gt;</code> agar rute anak tampil.</p>
         <div class="code-card">
           <div class="code-head"><span>src/routes/ProtectedRoute.tsx</span><button class="copy-btn" type="button" data-copy-target="code-protected-route">Copy kode</button></div>
-          <pre><code id="code-protected-route">import { Navigate, Outlet, useLocation } from 'react-router-dom';
+          <pre><code class="language-typescript" id="code-protected-route">import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAppSelector } from '@/app/hooks';
 
 export function ProtectedRoute() {
@@ -542,7 +546,7 @@ export function ProtectedRoute() {
         </div>
         <div class="code-card">
           <div class="code-head"><span>src/App.tsx, struktur rute ringkas</span><button class="copy-btn" type="button" data-copy-target="code-routes">Copy kode</button></div>
-          <pre><code id="code-routes">import { Navigate, Route, Routes } from 'react-router-dom';
+          <pre><code class="language-typescript" id="code-routes">import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthLayout } from '@/components/templates/AuthLayout';
 import { DashboardLayout } from '@/components/templates/DashboardLayout';
 import { ErrorBoundary } from '@/components/templates/ErrorBoundary';
@@ -615,7 +619,7 @@ export default function App() {
         </div>
         <div class="code-card">
           <div class="code-head"><span>CLI install form dan validasi</span><button class="copy-btn" type="button" data-copy-target="code-form-install">Copy perintah</button></div>
-          <pre><code id="code-form-install">npm install react-hook-form zod @hookform/resolvers</code></pre>
+          <pre><code class="language-bash" id="code-form-install">npm install react-hook-form zod @hookform/resolvers</code></pre>
         </div>
         <h3>Peran masing-masing</h3>
         <ul>
@@ -625,7 +629,7 @@ export default function App() {
         </ul>
         <div class="code-card">
           <div class="code-head"><span>src/features/auth/schemas/authSchema.ts</span><button class="copy-btn" type="button" data-copy-target="code-register-schema">Copy kode</button></div>
-          <pre><code id="code-register-schema">import { z } from 'zod';
+          <pre><code class="language-typescript" id="code-register-schema">import { z } from 'zod';
 
 export const registerSchema = z.object({
   msisdn: z
@@ -646,7 +650,7 @@ export type RegisterFormValues = z.infer&lt;typeof registerSchema&gt;;</code></p
         </div>
         <div class="code-card">
           <div class="code-head"><span>RegisterForm ringkas dengan zodResolver</span><button class="copy-btn" type="button" data-copy-target="code-register-form">Copy kode</button></div>
-          <pre><code id="code-register-form">import { useForm } from 'react-hook-form';
+          <pre><code class="language-typescript" id="code-register-form">import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   registerSchema,
@@ -738,12 +742,12 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         </div>
         <div class="code-card">
           <div class="code-head"><span>CLI install Recharts</span><button class="copy-btn" type="button" data-copy-target="code-chart-install">Copy perintah</button></div>
-          <pre><code id="code-chart-install">npm install recharts</code></pre>
+          <pre><code class="language-bash" id="code-chart-install">npm install recharts</code></pre>
         </div>
         <p>Contoh berikut memakai data contoh pemakaian 7 hari. Pada aplikasi sebenarnya, array yang sama datang dari query Dashboard dan label contoh harus diganti status data dari API.</p>
         <div class="code-card">
           <div class="code-head"><span>src/features/dashboard/components/UsageChart.tsx</span><button class="copy-btn" type="button" data-copy-target="code-usage-chart">Copy kode</button></div>
-          <pre><code id="code-usage-chart">import {
+          <pre><code class="language-typescript" id="code-usage-chart">import {
   Bar,
   BarChart,
   CartesianGrid,
@@ -915,8 +919,14 @@ export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
     </div>
   </footer>
   <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
   <script>
     (function () {
+      if (window.hljs && typeof window.hljs.highlightElement === 'function') {
+        document.querySelectorAll('pre code').forEach(function (block) {
+          window.hljs.highlightElement(block);
+        });
+      }
       var status = document.getElementById('copy-status');
       function announce(message) {
         status.textContent = '';

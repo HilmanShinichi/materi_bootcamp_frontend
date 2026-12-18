@@ -997,14 +997,27 @@
       .search-meta .btn{width:100%;justify-content:center}
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    /* VSCode Dark+ syntax highlighting: editor colors make token roles scannable. */
+    :root,html.dark{--code-bg:#1e1e1e;--code-text:#d4d4d4;--mono:"Cascadia Code","Cascadia Mono",Consolas,"Liberation Mono",Menlo,Monaco,monospace}
+    .code-card{background:#1e1e1e;color:#d4d4d4;border:1px solid #3c3c3c;border-radius:12px;overflow:hidden}
+    .code-head{background:#252526;color:#cccccc;border-bottom:1px solid #3c3c3c;font-family:var(--mono)}
+    .code-head em{color:#9cdcfe}
+    .copy-btn{background:#2d2d30;color:#f0f0f0;border:1px solid #555555;border-radius:6px}
+    .copy-btn:hover{background:#3e3e42;color:#ffffff}
+    .code-card pre{background:#1e1e1e;color:#d4d4d4;padding:16px 18px;overflow-x:auto;max-width:100%;tab-size:2}
+    .code-card pre code{background:transparent;border:0;padding:0;color:inherit;font-family:var(--mono);font-size:13.5px;line-height:1.65;white-space:pre}
+    .code-card pre code.hljs{background:#1e1e1e;color:#d4d4d4;padding:0;font-family:var(--mono)}
     @media print{
       .tabs-bar,.hero-actions,.toolbar,.skip-link{display:none!important}
       .hero{background:#fff;color:#111;border-radius:0;padding:20px 0}.hero p,.kpi-label,.kpi-sub{color:#111}
       .kpi-card{background:#fff;border-color:#999}.tab-panel{display:block!important;break-before:page}
       .card,.browser-frame{box-shadow:none;break-inside:avoid}main.container{padding-top:12px}
+      .code-card{background:#fff;color:#111;border-color:#999}.code-head{background:#f3f4f6;color:#111;border-color:#999}
+      .code-card pre{background:#fff;color:#111}.code-card pre code span{color:#111!important}
     }
 
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke materi utama</a>
@@ -1833,6 +1846,7 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
   <script>
     (function () {
       const STORAGE_PROGRESS = 'telco_roadmap_v2_4_progress';
@@ -2543,15 +2557,31 @@ export function ProtectedRoute() {
         return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
+      function snippetLanguage(snippet) {
+        const label = `${snippet.file} ${snippet.lang}`.toLowerCase();
+        if (label.includes('terminal') || label.includes('cli')) return 'bash';
+        if (label.includes('.css') || label.includes('tailwind css')) return 'css';
+        if (label.includes('.json')) return 'json';
+        if (label.includes('.html')) return 'xml';
+        if (label.includes('javascript')) return 'javascript';
+        return 'typescript';
+      }
+
       document.getElementById('codeSnippetsContainer').innerHTML = snippets.map((s, idx) => `
         <div class="code-card">
           <div class="code-head">
             <span>${s.file} · <em style="opacity:0.75;">${s.lang}</em></span>
             <button class="copy-btn" data-copy="${idx}" type="button">Copy</button>
           </div>
-          <pre><code>${escapeHtml(s.code)}</code></pre>
+          <pre><code class="language-${snippetLanguage(s)}">${escapeHtml(s.code)}</code></pre>
         </div>
       `).join('');
+
+      if (window.hljs && typeof window.hljs.highlightElement === 'function') {
+        document.querySelectorAll('#codeSnippetsContainer pre code').forEach((block) => {
+          window.hljs.highlightElement(block);
+        });
+      }
 
       document.querySelectorAll('.copy-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
