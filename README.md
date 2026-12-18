@@ -5,7 +5,7 @@ Halaman materi satu file untuk student bootcamp frontend. Isinya roadmap pembang
 ## Isi materi
 
 1. Overview dan flowchart alur pengguna
-2. Rundown bootcamp 2 hari dengan pencarian, filter, dan checklist progress
+2. Rundown bootcamp 2 hari khusus trainer (terkunci untuk student), dengan pencarian, filter, dan checklist progress
 3. Tech stack dan tautan dokumentasi resmi
 4. Konsep Atomic Design
 5. Struktur folder modular, Redux Toolkit, dan RTK Query
@@ -19,12 +19,12 @@ Hari pertama tidak memakai boilerplate atau starter custom dari pengajar. Studen
 
 - Buka file `index.html` langsung di browser. Tidak ada proses build dan tidak perlu memasang dependency.
 - Materi pendamping setup library dapat dibuka dari tautan di bagian Tech Stack atau langsung melalui file `materi-setup-library.html`.
-- Bagian materi dapat dibagikan dengan hash pada URL, contohnya `index.html#rundown`, `index.html#wireframe`, dan `index.html#code`.
+- Bagian materi dapat dibagikan dengan hash pada URL, contohnya `index.html#wireframe` dan `index.html#code`. Tab rundown khusus trainer dan tetap terkunci saat dibuka lewat hash.
 
 ## Fitur halaman
 
 - Navigasi tab yang dapat dipakai dengan mouse, sentuhan, dan keyboard.
-- Pencarian serta filter rundown berdasarkan hari dan kategori.
+- Pencarian serta filter rundown berdasarkan hari dan kategori, setelah rundown dibuka trainer.
 - Checklist progress yang tersimpan di browser student.
 - Mode terang dan gelap, mengikuti preferensi sistem pada kunjungan pertama.
 - Tampilan responsif untuk desktop, tablet, dan ponsel.

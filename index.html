@@ -1016,6 +1016,20 @@
       .code-card pre{background:#fff;color:#111}.code-card pre code span{color:#111!important}
     }
 
+    /* Trainer-only rundown gate: display gate only, not server security. */
+    #rundownContent[hidden],#rundownForbidden[hidden],#rundownUnlockForm[hidden]{display:none!important}
+    .rundown-forbidden{max-width:640px;margin:clamp(24px,6vw,64px) auto;text-align:center;padding:clamp(28px,5vw,48px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-md)}
+    .rundown-forbidden-code{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--rose);margin:0}
+    .rundown-forbidden h2{font-size:clamp(26px,4vw,36px);margin:12px 0 8px;letter-spacing:-.03em}
+    .rundown-forbidden p{color:var(--text-secondary);margin:0 auto;max-width:440px}
+    .rundown-unlock{max-width:640px;margin:16px auto 0;text-align:left;padding:clamp(20px,4vw,32px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-sm)}
+    .rundown-unlock label{display:block;font-weight:700;margin-bottom:8px}
+    .rundown-unlock input{width:100%;min-height:52px;border-radius:14px;padding:12px 16px;font-size:16px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
+    .rundown-unlock-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .rundown-unlock-error{min-height:1.5em;margin:10px 0 0;color:var(--rose);font-weight:600}
+    .rundown-lock-bar{display:flex;justify-content:flex-end;margin-bottom:16px}
+    @media print{body.rundown-locked #rundownContent{display:none!important}.rundown-lock-bar,.rundown-unlock{display:none!important}}
+
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
 </head>
@@ -1249,8 +1263,26 @@
 
     <!-- ==================== TAB 2: RUNDOWN 2 HARI ==================== -->
     <section class="tab-panel" id="tab-rundown" role="tabpanel" aria-labelledby="tabbtn-rundown" tabindex="0" hidden>
+      <div class="rundown-forbidden" id="rundownForbidden">
+        <p class="rundown-forbidden-code" aria-hidden="true">403</p>
+        <h2 id="rundownForbiddenHeading" tabindex="-1">Forbidden Access</h2>
+        <p>Halaman ini khusus trainer. Student tidak perlu membuka bagian ini; silakan lanjut ke materi berikutnya.</p>
+        <form class="rundown-unlock" id="rundownUnlockForm" hidden novalidate>
+          <label for="rundownPassword">Password trainer</label>
+          <input id="rundownPassword" name="rundownPassword" type="password" autocomplete="current-password" aria-describedby="rundownUnlockError" />
+          <p class="rundown-unlock-error" id="rundownUnlockError" role="alert" aria-live="polite"></p>
+          <div class="rundown-unlock-actions">
+            <button class="btn btn-primary" type="submit">Buka Rundown</button>
+            <button class="btn" id="rundownUnlockCancel" type="button">Batal</button>
+          </div>
+        </form>
+      </div>
+      <div id="rundownContent" hidden>
+        <div class="rundown-lock-bar">
+          <button class="btn" id="rundownLockBtn" type="button">Kunci Rundown</button>
+        </div>
       <div class="section-header">
-        <h2>Rundown 2 Hari (09:00 – 18:00 WIB)</h2>
+        <h2 id="rundownHeading" tabindex="-1">Rundown 2 Hari (09:00 – 18:00 WIB)</h2>
         <p>Centang setiap sesi setelah selesai dibahas atau dikerjakan. Progress otomatis tersimpan di browser Anda.</p>
       </div>
 
@@ -1299,6 +1331,7 @@
       </div>
 
       <div id="rundownContainer"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 3: TECH STACK & DOCS ==================== -->
@@ -2745,6 +2778,158 @@ export function ProtectedRoute() {
           }, 0);
         });
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Client-side display gate for the trainer rundown. This is not server
+      // security: the rundown markup still ships with the page.
+      var EXPECTED_HASH = '248a58b769539353c8461859852e1767942c6d846b0dd422f91b802544a37db3';
+      var STORAGE_KEY = 'trainer_rundown_unlocked';
+      var panel = document.getElementById('tab-rundown');
+      var forbidden = document.getElementById('rundownForbidden');
+      var content = document.getElementById('rundownContent');
+      var form = document.getElementById('rundownUnlockForm');
+      var input = document.getElementById('rundownPassword');
+      var error = document.getElementById('rundownUnlockError');
+      var cancelBtn = document.getElementById('rundownUnlockCancel');
+      var lockBtn = document.getElementById('rundownLockBtn');
+      var forbiddenHeading = document.getElementById('rundownForbiddenHeading');
+      var rundownHeading = document.getElementById('rundownHeading');
+      if (!panel || !forbidden || !content || !form || !input) return;
+
+      function isUnlocked() {
+        try { return window.sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
+      }
+      function applyState() {
+        var unlocked = isUnlocked();
+        forbidden.hidden = unlocked;
+        content.hidden = !unlocked;
+        document.body.classList.toggle('rundown-locked', !unlocked);
+        if (unlocked) { form.hidden = true; }
+      }
+      function openForm() {
+        form.hidden = false;
+        error.textContent = '';
+        input.removeAttribute('aria-invalid');
+        input.focus();
+        input.select();
+      }
+      function closeForm(refocus) {
+        form.hidden = true;
+        input.value = '';
+        error.textContent = '';
+        input.removeAttribute('aria-invalid');
+        if (refocus) forbiddenHeading.focus();
+      }
+
+      // SHA-256 fallback for contexts without crypto.subtle (e.g. some
+      // local-file setups). Compares against the same digest; the password
+      // itself is never stored in this file.
+      function sha256Hex(ascii) {
+        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+        var maxWord = Math.pow(2, 32), result = '';
+        var words = [], asciiBitLength = ascii.length * 8;
+        var hash = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [];
+        var primeCounter = k.length, isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += '\x80';
+        while (ascii.length % 64 - 56) ascii += '\x00';
+        for (var i = 0; i < ascii.length; i++) {
+          var j = ascii.charCodeAt(i);
+          if (j >> 8) return null; // ASCII only; caller encodes first
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+        for (var j = 0; j < words.length;) {
+          var w = words.slice(j, j += 16), oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (var i = 0; i < 64; i++) {
+            var w15 = w[i - 15], w2 = w[i - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7]
+              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                  w[i - 16]
+                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+                  + w[i - 7]
+                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+                ) | 0);
+            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (var i = 0; i < 8; i++) {
+          for (var j = 3; j + 1; j--) {
+            var b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+      function utf8Bytes(str) {
+        return unescape(encodeURIComponent(str));
+      }
+      function hashPassword(value) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+              return ('0' + b.toString(16)).slice(-2);
+            }).join('');
+          }).catch(function () { return sha256Hex(utf8Bytes(value)); });
+        }
+        return Promise.resolve(sha256Hex(utf8Bytes(value)));
+      }
+
+      document.addEventListener('keydown', function (event) {
+        var isFind = (event.ctrlKey || event.metaKey) && !event.altKey &&
+          typeof event.key === 'string' && event.key.toLowerCase() === 'f';
+        if (!isFind) return;
+        if (!panel.classList.contains('active') || isUnlocked()) return;
+        event.preventDefault();
+        openForm();
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hashPassword(input.value).then(function (digest) {
+          if (digest === EXPECTED_HASH) {
+            try { window.sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+            closeForm(false);
+            applyState();
+            rundownHeading.focus();
+          } else {
+            error.textContent = 'Password salah. Rundown tetap terkunci.';
+            input.setAttribute('aria-invalid', 'true');
+            input.focus();
+            input.select();
+          }
+        });
+      });
+      form.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') { event.preventDefault(); closeForm(true); }
+      });
+      cancelBtn.addEventListener('click', function () { closeForm(true); });
+      lockBtn.addEventListener('click', function () {
+        try { window.sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        applyState();
+        forbiddenHeading.focus();
+      });
+
+      applyState();
     })();
   </script>
 </body>
