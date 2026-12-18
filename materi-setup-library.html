@@ -88,6 +88,10 @@
     .time-step{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface-alt)}
     .time-step b{display:block;color:var(--primary)}
     .time-step span{color:var(--secondary);font-size:14px}
+    .redux-visual{max-width:760px;margin:22px auto;text-align:center}
+    .redux-visual a{display:block;border-radius:20px}
+    .redux-visual img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+    .redux-visual figcaption{margin-top:12px;color:var(--secondary);font-size:14px;line-height:1.55;text-align:left}
     .library-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px}
     .library-head h2{margin:0;font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.03em}
     .minute{padding:8px 13px;border-radius:999px;background:var(--primary-soft);color:var(--text);font-weight:800;white-space:nowrap}
@@ -241,6 +245,14 @@
           </div>
           <span class="minute">Estimasi 10 menit</span>
         </div>
+        <figure class="redux-visual">
+          <a href="https://i.imageupload.app/644749604cc6d61feb45.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Buka infografik Redux Toolkit ukuran penuh">
+            <img src="https://i.imageupload.app/644749604cc6d61feb45.jpeg" width="1728" height="2304" loading="lazy" decoding="async" alt="Infografik State Management dan Redux Toolkit: perbandingan prop drilling dengan global store, alur UI ke action, reducer atau slice, lalu global store, contoh slice dan store, serta empat pilar RTK.">
+          </a>
+          <figcaption>
+            <strong>Panduan visual Redux Toolkit.</strong> Klik gambar untuk membuka ukuran penuh. Nama package yang dipakai pada materi dan perintah install di bawah adalah <code>@reduxjs/toolkit</code>. Angka 70% pada gambar adalah ilustrasi pengurangan boilerplate, bukan patokan atau klaim yang perlu dihafalkan.
+          </figcaption>
+        </figure>
         <div class="code-card">
           <div class="code-head"><span>CLI install RTK</span><button class="copy-btn" type="button" data-copy-target="code-rtk-install">Copy perintah</button></div>
           <pre><code class="language-bash" id="code-rtk-install">npm install @reduxjs/toolkit react-redux</code></pre>
