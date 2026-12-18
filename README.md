@@ -10,7 +10,9 @@ Halaman materi satu file untuk student bootcamp frontend. Isinya roadmap pembang
 4. Konsep Atomic Design
 5. Struktur folder modular, Redux Toolkit, dan RTK Query
 6. Blueprint dan wireframe interaktif
-7. Contoh kode dan checklist audit keamanan
+7. Contoh kode, termasuk setup manual React + Vite dari folder kosong, dan checklist audit keamanan
+
+Hari pertama tidak memakai boilerplate atau starter. Student membuat folder project sendiri, menjalankan `npm init -y`, menginstall React dan Vite secara manual, lalu membuat `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, dan file awal di `src/` sendiri. Sesi akhir Hari 2 dipakai untuk polishing UX, loading/empty/error state, dan build check.
 
 ## Cara mengakses
 

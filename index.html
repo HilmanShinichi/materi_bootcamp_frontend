@@ -1049,7 +1049,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Standar Kualitas</div>
           <div class="kpi-value">Production-Grade</div>
-          <div class="kpi-sub">Optimistic UI, Skeleton, Security, Vitest, Kahoot &amp; Paper</div>
+          <div class="kpi-sub">Setup manual Vite, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
         </div>
       </div>
     </div>
@@ -1233,9 +1233,9 @@
           <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Password, kode OTP, CVV/nomor kartu kredit, dan NIK/KK hanya hidup di memory state RHF saat submit—dilarang tersimpan di <code>localStorage</code>, <code>sessionStorage</code>, maupun Redux Persist.</p>
         </div>
         <div class="card">
-          <span class="pill pill-emerald">Quality Assurance</span>
-          <h3 style="margin-top:10px;">Unit Testing Vitest</h3>
-          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Pengujian terisolasi untuk komponen <em>atoms/molecules</em>, seluruh skema validasi Zod (termasuk NIK 16 digit &amp; password), dan reducer Redux slice.</p>
+          <span class="pill pill-emerald">State Handling</span>
+          <h3 style="margin-top:10px;">Loading, Empty &amp; Error State</h3>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin:0;">Setiap section data punya keadaan yang jelas: skeleton saat loading, pesan dan CTA saat data kosong, serta pesan dan tombol coba lagi saat request gagal.</p>
         </div>
       </div>
     </section>
@@ -1261,7 +1261,7 @@
         <div class="card" style="padding:14px 16px;">
           <span class="pill pill-amber">Penutup Hari 2</span>
           <h3 style="margin:8px 0 4px; font-size:15px;">Kuis Akhir &amp; Demo (16:15 – 18:00)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Kahoot penutup (10–15 soal), optimasi/build, demo end-to-end, dan push worklog akhir.</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Kahoot penutup (10–15 soal), demo tim terpilih atau stasiun paralel, dan push worklog akhir. Build sudah dicek pada sesi polishing.</p>
         </div>
       </div>
 
@@ -1370,7 +1370,7 @@
           <ul style="margin:0; padding-left:20px; font-size:13.8px; color:var(--text-secondary);">
             <li><strong>Mempercepat Hari 2:</strong> <code>FormField</code>, <code>Button</code>, <code>Modal</code>, dan <code>Alert</code> dari Register/Login langsung dipakai ulang di Redeem Voucher, Profile, dan wizard Beli Kartu.</li>
             <li><strong>Konsistensi lintas modul:</strong> Perubahan gaya tombol atau pesan error cukup dilakukan di 1 file atom, seluruh portal otomatis seragam.</li>
-            <li><strong>Unit testing lebih ringan:</strong> Komponen kecil bersifat <em>stateless</em> sehingga mudah diuji Vitest tanpa mock API berlapis.</li>
+            <li><strong>State UI konsisten:</strong> Loading, empty, dan error memakai atom/molecule yang sama sehingga pesan, skeleton, dan CTA tidak berubah-ubah antar-modul.</li>
           </ul>
           <ul style="margin:0; padding-left:20px; font-size:13.8px; color:var(--text-secondary);">
             <li><strong>Selaras dengan Figma:</strong> Bahasa tim developer dan UI/UX designer sinkron dari token dasar sampai halaman.</li>
@@ -1455,9 +1455,9 @@
                 <td>Rawan bug &amp; tidak konsisten karena harus mengubah satu per satu di banyak file.</td>
               </tr>
               <tr>
-                <td><strong>Unit Testing (Vitest)</strong></td>
-                <td>Mudah diuji per unit kecil tanpa mocking API yang rumit.</td>
-                <td>Sulit; harus me-mock banyak dependensi halaman sekaligus.</td>
+                <td><strong>Konsistensi State UI</strong></td>
+                <td>Skeleton, empty state, error state, dan CTA memakai komponen bersama yang seragam.</td>
+                <td>Tiap halaman membuat pola state sendiri sehingga tampilan dan perilaku mudah berbeda.</td>
               </tr>
               <tr>
                 <td><strong>Kecepatan Awal</strong></td>
@@ -1881,23 +1881,23 @@
 
       const rundownData = [
         // Hari 1 (09:00 – 18:00 WIB)
-        { id: 'd1-1', day: 1, time: '09:00 – 09:45', dur: '45 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off, Buat Project React dari Awal dengan Vite & Alur Utama', detail: 'Tanpa boilerplate: setiap student membuat project kosong sendiri dengan npm create vite@latest portal-telco-self-care -- --template react-ts, lalu npm install serta konfigurasi TypeScript dan Tailwind CSS. mock-db.json dan kontrak API dibagikan terpisah. Aturan keamanan: zero sensitive storage dan larang hardcode URL API. Pemetaan alur utama: Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Project React + Vite + TypeScript hasil scaffold sendiri berjalan (npm run dev OK) dan struktur awal siap' },
-        { id: 'd1-2', day: 1, time: '09:45 – 10:30', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Konsep Atomic Design & Struktur Folder', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, dan setup komponen atoms & molecules dasar.', output: 'Button, Input, Label, Badge, FormField' },
-        { id: 'd1-b1', day: 1, time: '10:30 – 10:45', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
-        { id: 'd1-3', day: 1, time: '10:45 – 11:30', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Setup RTK, RTK Query & Routing', detail: 'Konfigurasi store.ts, baseApi.ts (injectEndpoints, tagTypes, baseQueryWithReauth), React Router, AuthLayout, DashboardLayout, ProtectedRoute, Shell Layout responsif & ErrorBoundary.', output: 'Store, baseApi, Shell & guard rute aktif' },
-        { id: 'd1-4', day: 1, time: '11:30 – 12:00', dur: '30 mnt', cat: 'lab', tag: 'Lab 1', title: 'Register (Bagian 1 — Form & Validasi)', detail: 'UI registrasi nomor HP, aturan kompleksitas password (refine()), serta integrasi skema Zod + React Hook Form (RegisterForm).', output: 'Form registrasi tervalidasi' },
+        { id: 'd1-1', day: 1, time: '09:00 – 10:00', dur: '60 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off & Setup Manual React + Vite dari Folder Kosong', detail: 'Tanpa boilerplate dan tanpa starter: buat folder sendiri dengan mkdir portal-telco-self-care lalu cd portal-telco-self-care dan npm init -y. Install runtime dengan npm install react react-dom, lalu npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom tailwindcss @tailwindcss/vite. Buat sendiri package.json (type module dan scripts dev/build/preview), vite.config.ts dengan plugin react() dan tailwindcss(), tsconfig.json, index.html di root dengan script module /src/main.tsx, src/main.tsx, src/App.tsx, src/index.css berisi @import "tailwindcss", dan src/vite-env.d.ts. mock-db.json dan kontrak API dibagikan terpisah. Aturan keamanan: zero sensitive storage dan larang hardcode URL API. Pemetaan alur utama: Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Dev server berjalan dan halaman awal buatan sendiri tampil' },
+        { id: 'd1-2', day: 1, time: '10:00 – 10:45', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Konsep Atomic Design, Struktur Folder & Komponen Dasar', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, struktur folder modular, lalu membuat atoms dan molecules dasar yang langsung dipakai pada sesi berikutnya.', output: 'Button, Input, Label, Badge, FormField' },
+        { id: 'd1-b1', day: 1, time: '10:45 – 11:00', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
+        { id: 'd1-3', day: 1, time: '11:00 – 12:00', dur: '60 mnt', cat: 'materi', tag: 'Materi', title: 'Install & Konfigurasi RTK, RTK Query, Router, Form dan Chart', detail: 'Install dependency seperlunya: Redux Toolkit, React Redux, React Router, React Hook Form, Zod, dan Recharts. Konfigurasi store.ts, baseApi.ts (injectEndpoints, tagTypes, baseQueryWithReauth), routing, AuthLayout, DashboardLayout, ProtectedRoute, Shell Layout responsif, dan ErrorBoundary.', output: 'Store, baseApi, Shell dan guard rute aktif' },
         { id: 'd1-b2', day: 1, time: '12:00 – 13:00', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
-        { id: 'd1-5', day: 1, time: '13:00 – 13:45', dur: '45 mnt', cat: 'lab', tag: 'Lab 2', title: 'Register (Bagian 2 — OTP & Integrasi)', detail: 'Komponen OtpInputGroup (6 kotak), countdown resend OTP 60 detik, mutasi RTK Query (authApi), flow positif (200 OK) vs negatif (error 400/429), loading & error state.', output: 'Alur Register → OTP end-to-end' },
-        { id: 'd1-6', day: 1, time: '13:45 – 14:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 3', title: 'Login & Session Management', detail: 'Form Login password & OTP, pengelolaan sesi di authSlice, baseQueryWithReauth / refresh token, dan redirect otomatis rute terproteksi.', output: 'Login flow & proteksi Dashboard' },
-        { id: 'd1-7', day: 1, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 4', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa, grafik pemakaian data 7 hari (Recharts), skeleton loading, dan switching multi-MSISDN beserta pembaruan cache RTK Query.', output: 'DashboardPage dinamis per nomor' },
-        { id: 'd1-b3', day: 1, time: '15:15 – 15:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd1-8', day: 1, time: '15:30 – 16:45', dur: '75 mnt', cat: 'lab', tag: 'Lab 5', title: 'Fitur (Bagian 1 — Katalog, Compare & Optimistic UI)', detail: 'Daftar katalog paket, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), dan Optimistic Update toggle favorit (onQueryStarted + patch.undo()).', output: 'PackageCatalogPage interaktif' },
-        { id: 'd1-9', day: 1, time: '16:45 – 17:15', dur: '30 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi Atomic Design, RTK Query, ProtectedRoute, Auth/OTP, Multi-MSISDN & Optimistic Update.', output: 'Lembar Daily Paper terkumpul' },
+        { id: 'd1-4', day: 1, time: '13:00 – 13:30', dur: '30 mnt', cat: 'lab', tag: 'Lab 1', title: 'Register (Bagian 1 — Form & Validasi)', detail: 'UI registrasi nomor HP, aturan kompleksitas password (refine()), serta integrasi skema Zod + React Hook Form (RegisterForm).', output: 'Form registrasi tervalidasi' },
+        { id: 'd1-5', day: 1, time: '13:30 – 14:00', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Register (Bagian 2 — OTP & Integrasi)', detail: 'Komponen OtpInputGroup (6 kotak), countdown resend OTP 60 detik, mutasi RTK Query (authApi), flow positif (200 OK) vs negatif (error 400/429), loading dan error state.', output: 'Alur Register → OTP end-to-end' },
+        { id: 'd1-6', day: 1, time: '14:00 – 14:45', dur: '45 mnt', cat: 'lab', tag: 'Lab 3', title: 'Login & Session Management', detail: 'Form Login password & OTP, pengelolaan sesi di authSlice, baseQueryWithReauth / refresh token, dan redirect otomatis rute terproteksi.', output: 'Login flow & proteksi Dashboard' },
+        { id: 'd1-7', day: 1, time: '14:45 – 15:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 4', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa, grafik pemakaian data 7 hari (Recharts), skeleton loading, dan switching multi-MSISDN beserta pembaruan cache RTK Query.', output: 'DashboardPage dinamis per nomor' },
+        { id: 'd1-b3', day: 1, time: '15:30 – 15:45', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
+        { id: 'd1-8', day: 1, time: '15:45 – 16:45', dur: '60 mnt', cat: 'lab', tag: 'Lab 5', title: 'Fitur (Bagian 1 — Katalog, Compare & Optimistic UI)', detail: 'Daftar katalog paket, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), dan Optimistic Update toggle favorit (onQueryStarted + patch.undo()).', output: 'PackageCatalogPage interaktif' },
+        { id: 'd1-9', day: 1, time: '16:45 – 17:15', dur: '30 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup manual Vite, Atomic Design, RTK Query, ProtectedRoute, Auth/OTP, Multi-MSISDN & Optimistic Update.', output: 'Lembar Daily Paper terkumpul' },
         { id: 'd1-10', day: 1, time: '17:15 – 17:45', dur: '30 mnt', cat: 'eval', tag: 'Review', title: 'Pembahasan Cepat, Checkpoint & Q&A Hari 1', detail: 'Review hasil evaluasi, cek konsistensi Atomic/modular & tagTypes RTK Query, troubleshooting laptop peserta, serta preview materi Hari 2.', output: 'Checkpoint Hari 1 terverifikasi' },
         { id: 'd1-11', day: 1, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup & Push Worklog Hari 1', detail: 'Commit progres ke repository masing-masing, tulis & push worklog harian, serta pastikan environment siap untuk Hari 2.', output: 'Worklog & repo Hari 1 ter-push' },
 
         // Hari 2 (09:00 – 18:00 WIB)
-        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala Auth/OTP, Multi-MSISDN, dan Optimistic Update.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
+        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala setup manual Vite, Auth/OTP, Multi-MSISDN, dan Optimistic Update.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
         { id: 'd2-2', day: 2, time: '09:30 – 10:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 1', title: 'Fitur (Bagian 2 — Dompet Pulsa & Checkout)', detail: 'Saldo dompet pulsa (Intl.NumberFormat), checkout multi-metode (z.discriminatedUnion: QRIS admin Rp0, Bank VA, Kartu Kredit), polling status pembayaran, cetak struk (print:hidden), & riwayat transaksi berfilter.', output: 'WalletPage & modal checkout' },
         { id: 'd2-b1', day: 2, time: '10:15 – 10:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
         { id: 'd2-3', day: 2, time: '10:30 – 11:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 2', title: 'Fitur (Bagian 3 — Redeem Voucher)', detail: 'Form redeem memakai ulang FormField + Zod, mutasi RTK Query dengan invalidasi tag Balance, Quota & Transactions agar Dashboard otomatis terbarui.', output: 'RedeemVoucherPage terintegrasi' },
@@ -1906,9 +1906,9 @@
         { id: 'd2-5', day: 2, time: '13:00 – 14:30', dur: '90 mnt', cat: 'lab', tag: 'Lab 4', title: 'Beli Kartu (Wizard 6 Tahap Fisik / eSIM)', detail: 'CheckoutWizardLayout, simCheckoutDraft (non-sensitif), route guard antar-step, hold timer 10 menit (holdExpiresAt + cleanup), pilih tipe SIM & nomor, alamat, checkout QRIS/VA/CC, hingga timeline pelacakan resi 5 stage (OrderProgressStepper) & QR eSIM.', output: 'BuySimWizardPage tahap 1–5' },
         { id: 'd2-6', day: 2, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 5', title: 'Aktivasi NIK & Audit Keamanan Storage', detail: 'Form aktivasi NIK/KK 16 digit & ICCID (tahap 6) + audit memastikan NIK/KK, CVV, nomor kartu, OTP & password tidak tersimpan di localStorage, sessionStorage, Redux persist, atau console log.', output: 'Wizard lengkap & lolos audit storage' },
         { id: 'd2-b3', day: 2, time: '15:15 – 15:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Unit Testing (Vitest)', detail: 'Pengujian komponen atoms/molecules, skema validasi Zod (registerSchema, voucherSchema, buySimSchema, activateSimSchema), dan reducer compareSlice/authSlice.', output: 'Suite test hijau (npx vitest run)' },
-        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage & Vitest) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
-        { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Optimasi, Build & Demo End-to-End', detail: 'Code splitting (lazy load per page di AppRouter), cek zero any & npm run build, audit checklist keamanan, serta demo alur penuh per tim (3–5 menit): Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Build produksi lolos & demo selesai' },
+        { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Polishing UX, Loading/Empty/Error State & Build Check', detail: 'Rapikan aksesibilitas dasar (label, fokus keyboard, kontras, target sentuh), cek responsive mobile, lengkapi loading skeleton, empty state dengan CTA, dan error state dengan tombol coba lagi pada section data. Akhiri dengan npm run build dan perbaiki error build yang muncul.', output: 'UX lebih rapi, state data lengkap, dan build lolos' },
+        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup setup manual Vite, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, dan Loading/Empty/Error State) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
+        { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Demo End-to-End & Audit Akhir', detail: 'Build sudah dicek pada sesi polishing, jadi sesi ini fokus demo dan audit checklist keamanan. Agar 60 menit realistis, gunakan demo tim terpilih di depan kelas atau stasiun demo paralel per kelompok, masing-masing menunjukkan alur Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Demo selesai dan audit akhir tercatat' },
         { id: 'd2-10', day: 2, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup, Dokumentasi & Push Worklog Akhir', detail: 'Commit final, push worklog Hari 2 ke repository, pengumuman pemenang Kahoot, dan sesi penutupan bootcamp.', output: 'Repo & worklog akhir terkumpul' }
       ];
 
@@ -1956,7 +1956,7 @@
 
           const dayLabel = day === 1
             ? 'Hari 1 — Arsitektur, Atomic Design, Auth, Dashboard, Fitur & Daily Paper'
-            : 'Hari 2 — Kahoot, Lanjutan Fitur, Profile, Beli Kartu, Testing & Evaluasi Akhir';
+            : 'Hari 2 — Kahoot, Lanjutan Fitur, Profile, Beli Kartu, Polishing & Evaluasi Akhir';
 
           html += `
             <div class="day-banner">
@@ -2059,8 +2059,7 @@
         { name: 'React Router', cat: 'Routing', pill: 'pill-amber', desc: 'Page routing di sisi SPA, nested layout, lazy loading halaman, dan ProtectedRoute.', url: 'https://reactrouter.com', label: 'reactrouter.com' },
         { name: 'React Hook Form', cat: 'Form State', pill: 'pill-teal', desc: 'Pengelolaan form berkinerja tinggi untuk Register, Login, OTP, Voucher, Profile & SIM.', url: 'https://react-hook-form.com', label: 'react-hook-form.com' },
         { name: 'Zod', cat: 'Validation', pill: 'pill-rose', desc: 'Validasi skema input (nomor HP, password, OTP, voucher, alamat, NIK) terintegrasi TS.', url: 'https://zod.dev', label: 'zod.dev' },
-        { name: 'Recharts', cat: 'Visualization', pill: 'pill-emerald', desc: 'Visualisasi grafik pemakaian kuota harian & ringkasan data pada Dashboard.', url: 'https://recharts.org', label: 'recharts.org' },
-        { name: 'Vitest', cat: 'Testing', pill: 'pill-emerald', desc: 'Runner unit testing cepat selaras ekosistem Vite untuk komponen, Zod, dan slice.', url: 'https://vitest.dev', label: 'vitest.dev' }
+        { name: 'Recharts', cat: 'Visualization', pill: 'pill-emerald', desc: 'Visualisasi grafik pemakaian kuota harian & ringkasan data pada Dashboard.', url: 'https://recharts.org', label: 'recharts.org' }
       ];
 
       document.getElementById('techGrid').innerHTML = techStack.map((t) => `
@@ -2373,6 +2372,114 @@
       // ---------- 7. CODE SNIPPETS ----------
       const snippets = [
         {
+          file: 'Setup manual dari folder kosong (tanpa boilerplate)',
+          lang: 'Terminal + Vite + React + TypeScript + Tailwind CSS',
+          code: `# 1. Buat folder project sendiri, lalu masuk ke foldernya
+mkdir portal-telco-self-care
+cd portal-telco-self-care
+
+# 2. Buat package.json awal
+npm init -y
+
+# 3. Install React
+npm install react react-dom
+
+# 4. Install Vite dan tooling development
+npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom tailwindcss @tailwindcss/vite
+
+# 5. Edit package.json: tambahkan type module dan scripts berikut
+# {
+#   "name": "portal-telco-self-care",
+#   "private": true,
+#   "version": "0.0.0",
+#   "type": "module",
+#   "scripts": {
+#     "dev": "vite",
+#     "build": "tsc && vite build",
+#     "preview": "vite preview"
+#   }
+# }
+
+# 6. Buat vite.config.ts
+# import { defineConfig } from 'vite';
+# import react from '@vitejs/plugin-react';
+# import tailwindcss from '@tailwindcss/vite';
+#
+# export default defineConfig({
+#   plugins: [react(), tailwindcss()],
+#   resolve: {
+#     alias: { '@': '/src' },
+#   },
+# });
+
+# 7. Buat tsconfig.json
+# {
+#   "compilerOptions": {
+#     "target": "ES2020",
+#     "useDefineForClassFields": true,
+#     "lib": ["ES2020", "DOM", "DOM.Iterable"],
+#     "module": "ESNext",
+#     "skipLibCheck": true,
+#     "moduleResolution": "bundler",
+#     "resolveJsonModule": true,
+#     "isolatedModules": true,
+#     "moduleDetection": "force",
+#     "noEmit": true,
+#     "jsx": "react-jsx",
+#     "strict": true,
+#     "noFallthroughCasesInSwitch": true,
+#     "baseUrl": ".",
+#     "paths": { "@/*": ["./src/*"] }
+#   },
+#   "include": ["src", "vite.config.ts"]
+# }
+
+# 8. Buat index.html di root project
+# <!doctype html>
+# <html lang="id">
+#   <head>
+#     <meta charset="UTF-8" />
+#     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+#     <title>Portal Telco Self-Care</title>
+#   </head>
+#   <body>
+#     <div id="root"></div>
+#     <script type="module" src="/src/main.tsx"><\/script>
+#   </body>
+# </html>
+
+# 9. Buat folder src, lalu buat src/main.tsx
+# import { StrictMode } from 'react';
+# import { createRoot } from 'react-dom/client';
+# import App from './App';
+# import './index.css';
+#
+# createRoot(document.getElementById('root')!).render(
+#   <StrictMode>
+#     <App />
+#   </StrictMode>,
+# );
+
+# 10. Buat src/App.tsx
+# export default function App() {
+#   return (
+#     <main className="min-h-screen bg-white p-8 text-slate-900">
+#       <h1 className="text-3xl font-bold">Portal Telco Self-Care</h1>
+#       <p className="mt-2 text-slate-600">Project React + Vite hasil setup manual.</p>
+#     </main>
+#   );
+# }
+
+# 11. Buat src/index.css
+# @import "tailwindcss";
+
+# 12. Buat src/vite-env.d.ts
+# /// <reference types="vite/client" />
+
+# 13. Jalankan dev server
+npm run dev`
+        },
+        {
           file: 'src/app/baseApi.ts',
           lang: 'TypeScript',
           code: `import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
@@ -2460,8 +2567,8 @@ export const packagesApi = baseApi.injectEndpoints({
 });`
         },
         {
-          file: 'src/features/auth/schemas/authSchema.ts & src/features/auth/schemas/authSchema.test.ts',
-          lang: 'TypeScript (Zod + Vitest)',
+          file: 'src/features/auth/schemas/authSchema.ts',
+          lang: 'TypeScript (Zod)',
           code: `// authSchema.ts
 import { z } from 'zod';
 
@@ -2472,22 +2579,7 @@ export const registerSchema = z.object({
     .regex(/[A-Z]/, 'Wajib mengandung huruf besar')
     .regex(/[0-9]/, 'Wajib mengandung angka'),
 });
-
-// authSchema.test.ts (Vitest)
-import { describe, it, expect } from 'vitest';
-import { registerSchema } from './authSchema';
-
-describe('registerSchema', () => {
-  it('menerima nomor HP dan password valid', () => {
-    const res = registerSchema.safeParse({ msisdn: '081234567890', password: 'Password123' });
-    expect(res.success).toBe(true);
-  });
-
-  it('menolak password tanpa angka', () => {
-    const res = registerSchema.safeParse({ msisdn: '081234567890', password: 'PasswordOnly' });
-    expect(res.success).toBe(false);
-  });
-});`
+`
         },
         {
           file: 'src/routes/ProtectedRoute.tsx',
