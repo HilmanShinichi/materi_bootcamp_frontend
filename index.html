@@ -1049,7 +1049,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Standar Kualitas</div>
           <div class="kpi-value">Production-Grade</div>
-          <div class="kpi-sub">Setup manual Vite, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
+          <div class="kpi-sub">Setup CLI Vite, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
         </div>
       </div>
     </div>
@@ -1881,7 +1881,7 @@
 
       const rundownData = [
         // Hari 1 (09:00 – 18:00 WIB)
-        { id: 'd1-1', day: 1, time: '09:00 – 10:00', dur: '60 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off & Setup Manual React + Vite dari Folder Kosong', detail: 'Tanpa boilerplate dan tanpa starter: buat folder sendiri dengan mkdir portal-telco-self-care lalu cd portal-telco-self-care dan npm init -y. Install runtime dengan npm install react react-dom, lalu npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom tailwindcss @tailwindcss/vite. Buat sendiri package.json (type module dan scripts dev/build/preview), vite.config.ts dengan plugin react() dan tailwindcss(), tsconfig.json, index.html di root dengan script module /src/main.tsx, src/main.tsx, src/App.tsx, src/index.css berisi @import "tailwindcss", dan src/vite-env.d.ts. mock-db.json dan kontrak API dibagikan terpisah. Aturan keamanan: zero sensitive storage dan larang hardcode URL API. Pemetaan alur utama: Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Dev server berjalan dan halaman awal buatan sendiri tampil' },
+        { id: 'd1-1', day: 1, time: '09:00 – 10:00', dur: '60 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off & Buat Project React dengan CLI Interaktif Vite', detail: 'Bukan boilerplate atau starter custom dari pengajar. Setiap student menjalankan npm create vite@latest tanpa opsi template, lalu menjawab prompt CLI: Project name diisi portal-telco-self-care, framework dipilih React, variant dipilih TypeScript, rolldown-vite experimental dipilih No bila ditanyakan, dan Install with npm and start now dipilih No bila ditanyakan agar Tailwind dipasang dulu. Ini template minimal resmi Vite yang dibuat student sendiri lewat prompt CLI. Setelah itu cd portal-telco-self-care, npm install, lalu npm install tailwindcss @tailwindcss/vite karena Tailwind tidak ditanyakan oleh create-vite resmi. Tambahkan tailwindcss() pada plugins di vite.config.ts dan @import "tailwindcss" di src/index.css, lalu jalankan npm run dev. Sisa waktu untuk kickoff, cek environment, dan troubleshooting. mock-db.json dan kontrak API dibagikan terpisah. Aturan keamanan: zero sensitive storage dan larang hardcode URL API. Pemetaan alur utama: Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Project React + TypeScript dari CLI resmi Vite dan Tailwind berjalan dengan npm run dev' },
         { id: 'd1-2', day: 1, time: '10:00 – 10:45', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Konsep Atomic Design, Struktur Folder & Komponen Dasar', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, struktur folder modular, lalu membuat atoms dan molecules dasar yang langsung dipakai pada sesi berikutnya.', output: 'Button, Input, Label, Badge, FormField' },
         { id: 'd1-b1', day: 1, time: '10:45 – 11:00', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
         { id: 'd1-3', day: 1, time: '11:00 – 12:00', dur: '60 mnt', cat: 'materi', tag: 'Materi', title: 'Install & Konfigurasi RTK, RTK Query, Router, Form dan Chart', detail: 'Install dependency seperlunya: Redux Toolkit, React Redux, React Router, React Hook Form, Zod, dan Recharts. Konfigurasi store.ts, baseApi.ts (injectEndpoints, tagTypes, baseQueryWithReauth), routing, AuthLayout, DashboardLayout, ProtectedRoute, Shell Layout responsif, dan ErrorBoundary.', output: 'Store, baseApi, Shell dan guard rute aktif' },
@@ -1892,12 +1892,12 @@
         { id: 'd1-7', day: 1, time: '14:45 – 15:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 4', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa, grafik pemakaian data 7 hari (Recharts), skeleton loading, dan switching multi-MSISDN beserta pembaruan cache RTK Query.', output: 'DashboardPage dinamis per nomor' },
         { id: 'd1-b3', day: 1, time: '15:30 – 15:45', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
         { id: 'd1-8', day: 1, time: '15:45 – 16:45', dur: '60 mnt', cat: 'lab', tag: 'Lab 5', title: 'Fitur (Bagian 1 — Katalog, Compare & Optimistic UI)', detail: 'Daftar katalog paket, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), dan Optimistic Update toggle favorit (onQueryStarted + patch.undo()).', output: 'PackageCatalogPage interaktif' },
-        { id: 'd1-9', day: 1, time: '16:45 – 17:15', dur: '30 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup manual Vite, Atomic Design, RTK Query, ProtectedRoute, Auth/OTP, Multi-MSISDN & Optimistic Update.', output: 'Lembar Daily Paper terkumpul' },
+        { id: 'd1-9', day: 1, time: '16:45 – 17:15', dur: '30 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup CLI interaktif Vite, Atomic Design, RTK Query, ProtectedRoute, Auth/OTP, Multi-MSISDN & Optimistic Update.', output: 'Lembar Daily Paper terkumpul' },
         { id: 'd1-10', day: 1, time: '17:15 – 17:45', dur: '30 mnt', cat: 'eval', tag: 'Review', title: 'Pembahasan Cepat, Checkpoint & Q&A Hari 1', detail: 'Review hasil evaluasi, cek konsistensi Atomic/modular & tagTypes RTK Query, troubleshooting laptop peserta, serta preview materi Hari 2.', output: 'Checkpoint Hari 1 terverifikasi' },
         { id: 'd1-11', day: 1, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup & Push Worklog Hari 1', detail: 'Commit progres ke repository masing-masing, tulis & push worklog harian, serta pastikan environment siap untuk Hari 2.', output: 'Worklog & repo Hari 1 ter-push' },
 
         // Hari 2 (09:00 – 18:00 WIB)
-        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala setup manual Vite, Auth/OTP, Multi-MSISDN, dan Optimistic Update.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
+        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala setup CLI interaktif Vite, Auth/OTP, Multi-MSISDN, dan Optimistic Update.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
         { id: 'd2-2', day: 2, time: '09:30 – 10:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 1', title: 'Fitur (Bagian 2 — Dompet Pulsa & Checkout)', detail: 'Saldo dompet pulsa (Intl.NumberFormat), checkout multi-metode (z.discriminatedUnion: QRIS admin Rp0, Bank VA, Kartu Kredit), polling status pembayaran, cetak struk (print:hidden), & riwayat transaksi berfilter.', output: 'WalletPage & modal checkout' },
         { id: 'd2-b1', day: 2, time: '10:15 – 10:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
         { id: 'd2-3', day: 2, time: '10:30 – 11:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 2', title: 'Fitur (Bagian 3 — Redeem Voucher)', detail: 'Form redeem memakai ulang FormField + Zod, mutasi RTK Query dengan invalidasi tag Balance, Quota & Transactions agar Dashboard otomatis terbarui.', output: 'RedeemVoucherPage terintegrasi' },
@@ -1907,7 +1907,7 @@
         { id: 'd2-6', day: 2, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 5', title: 'Aktivasi NIK & Audit Keamanan Storage', detail: 'Form aktivasi NIK/KK 16 digit & ICCID (tahap 6) + audit memastikan NIK/KK, CVV, nomor kartu, OTP & password tidak tersimpan di localStorage, sessionStorage, Redux persist, atau console log.', output: 'Wizard lengkap & lolos audit storage' },
         { id: 'd2-b3', day: 2, time: '15:15 – 15:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
         { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Polishing UX, Loading/Empty/Error State & Build Check', detail: 'Rapikan aksesibilitas dasar (label, fokus keyboard, kontras, target sentuh), cek responsive mobile, lengkapi loading skeleton, empty state dengan CTA, dan error state dengan tombol coba lagi pada section data. Akhiri dengan npm run build dan perbaiki error build yang muncul.', output: 'UX lebih rapi, state data lengkap, dan build lolos' },
-        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup setup manual Vite, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, dan Loading/Empty/Error State) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
+        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup setup CLI interaktif Vite, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, dan Loading/Empty/Error State) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
         { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Demo End-to-End & Audit Akhir', detail: 'Build sudah dicek pada sesi polishing, jadi sesi ini fokus demo dan audit checklist keamanan. Agar 60 menit realistis, gunakan demo tim terpilih di depan kelas atau stasiun demo paralel per kelompok, masing-masing menunjukkan alur Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Demo selesai dan audit akhir tercatat' },
         { id: 'd2-10', day: 2, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup, Dokumentasi & Push Worklog Akhir', detail: 'Commit final, push worklog Hari 2 ke repository, pengumuman pemenang Kahoot, dan sesi penutupan bootcamp.', output: 'Repo & worklog akhir terkumpul' }
       ];
@@ -2372,111 +2372,45 @@
       // ---------- 7. CODE SNIPPETS ----------
       const snippets = [
         {
-          file: 'Setup manual dari folder kosong (tanpa boilerplate)',
+          file: 'Setup project dengan CLI interaktif Vite',
           lang: 'Terminal + Vite + React + TypeScript + Tailwind CSS',
-          code: `# 1. Buat folder project sendiri, lalu masuk ke foldernya
-mkdir portal-telco-self-care
+          code: `# Jalankan CLI interaktif resmi Vite.
+# Jangan tambahkan opsi template, supaya student memilih sendiri lewat prompt.
+npm create vite@latest
+
+# Jawab prompt yang muncul:
+# Project name: portal-telco-self-care
+# Select a framework: React
+# Select a variant: TypeScript
+# Use rolldown-vite (experimental)?: No        (bila ditanyakan)
+# Install with npm and start now?: No           (bila ditanyakan)
+#
+# Pilih No pada pertanyaan terakhir agar Tailwind dipasang dulu
+# sebelum dev server dijalankan.
+#
+# Catatan: ini template minimal resmi Vite yang dibuat student sendiri
+# lewat prompt CLI, bukan boilerplate atau starter custom dari pengajar.
+# Tailwind tidak ditanyakan oleh create-vite resmi, jadi dipasang terpisah.
+
 cd portal-telco-self-care
+npm install
+npm install tailwindcss @tailwindcss/vite
 
-# 2. Buat package.json awal
-npm init -y
-
-# 3. Install React
-npm install react react-dom
-
-# 4. Install Vite dan tooling development
-npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom tailwindcss @tailwindcss/vite
-
-# 5. Edit package.json: tambahkan type module dan scripts berikut
-# {
-#   "name": "portal-telco-self-care",
-#   "private": true,
-#   "version": "0.0.0",
-#   "type": "module",
-#   "scripts": {
-#     "dev": "vite",
-#     "build": "tsc && vite build",
-#     "preview": "vite preview"
-#   }
-# }
-
-# 6. Buat vite.config.ts
+# Tambahkan plugin Tailwind pada vite.config.ts.
+# File awal dari CLI sudah berisi plugin React, hasilnya seperti ini:
+#
 # import { defineConfig } from 'vite';
 # import react from '@vitejs/plugin-react';
 # import tailwindcss from '@tailwindcss/vite';
 #
 # export default defineConfig({
 #   plugins: [react(), tailwindcss()],
-#   resolve: {
-#     alias: { '@': '/src' },
-#   },
 # });
 
-# 7. Buat tsconfig.json
-# {
-#   "compilerOptions": {
-#     "target": "ES2020",
-#     "useDefineForClassFields": true,
-#     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-#     "module": "ESNext",
-#     "skipLibCheck": true,
-#     "moduleResolution": "bundler",
-#     "resolveJsonModule": true,
-#     "isolatedModules": true,
-#     "moduleDetection": "force",
-#     "noEmit": true,
-#     "jsx": "react-jsx",
-#     "strict": true,
-#     "noFallthroughCasesInSwitch": true,
-#     "baseUrl": ".",
-#     "paths": { "@/*": ["./src/*"] }
-#   },
-#   "include": ["src", "vite.config.ts"]
-# }
-
-# 8. Buat index.html di root project
-# <!doctype html>
-# <html lang="id">
-#   <head>
-#     <meta charset="UTF-8" />
-#     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-#     <title>Portal Telco Self-Care</title>
-#   </head>
-#   <body>
-#     <div id="root"></div>
-#     <script type="module" src="/src/main.tsx"><\/script>
-#   </body>
-# </html>
-
-# 9. Buat folder src, lalu buat src/main.tsx
-# import { StrictMode } from 'react';
-# import { createRoot } from 'react-dom/client';
-# import App from './App';
-# import './index.css';
-#
-# createRoot(document.getElementById('root')!).render(
-#   <StrictMode>
-#     <App />
-#   </StrictMode>,
-# );
-
-# 10. Buat src/App.tsx
-# export default function App() {
-#   return (
-#     <main className="min-h-screen bg-white p-8 text-slate-900">
-#       <h1 className="text-3xl font-bold">Portal Telco Self-Care</h1>
-#       <p className="mt-2 text-slate-600">Project React + Vite hasil setup manual.</p>
-#     </main>
-#   );
-# }
-
-# 11. Buat src/index.css
+# Tambahkan baris ini di bagian atas src/index.css:
 # @import "tailwindcss";
 
-# 12. Buat src/vite-env.d.ts
-# /// <reference types="vite/client" />
-
-# 13. Jalankan dev server
+# Jalankan dev server
 npm run dev`
         },
         {
