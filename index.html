@@ -1034,7 +1034,7 @@
             <span class="hero-badge">RTK Query + RHF + Zod</span>
           </div>
           <h1>Roadmap Bootcamp Frontend — Portal Telco Self-Care</h1>
-          <p>Alur utama didahulukan dari <strong>Register → Login → Dashboard → Fitur → Profile</strong>, kemudian <strong>Beli Kartu (Fisik/eSIM &amp; Aktivasi NIK)</strong> ditempatkan pada tahap akhir.</p>
+          <p>Alur utama dimulai dari <strong>Landing Page → Register → Login/Logout → Dashboard → Fitur &amp; Beli Paket → Profile</strong>, kemudian <strong>Beli Kartu (Fisik/eSIM &amp; Aktivasi NIK)</strong> ditempatkan pada tahap akhir.</p>
         </div>
         <div class="hero-actions">
           <button class="btn btn-ghost-light" id="themeToggle" type="button">Mode gelap</button>
@@ -1051,7 +1051,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Urutan Modul Utama</div>
-          <div class="kpi-value">6 Modul</div>
+          <div class="kpi-value">7 Modul</div>
           <div class="kpi-sub">Beli Kartu ditaruh di sesi akhir</div>
         </div>
         <div class="kpi-card">
@@ -1062,7 +1062,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Standar Kualitas</div>
           <div class="kpi-value">Production-Grade</div>
-          <div class="kpi-sub">Setup CLI Vite, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
+          <div class="kpi-sub">Responsive, Acceptance Criteria, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
         </div>
       </div>
     </div>
@@ -1089,39 +1089,44 @@
     <section class="tab-panel active" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview" tabindex="0">
       <div class="section-header">
         <h2>Urutan Pengembangan Baru &amp; Flowchart</h2>
-        <p>Fondasi autentikasi dan <code>ProtectedRoute</code> dibangun sejak awal agar seluruh alur self-care rapi, sementara wizard pembelian kartu memanfaatkan ulang komponen form &amp; validasi Zod di tahap akhir.</p>
+        <p>Landing Page menjadi pintu masuk publik, fondasi responsive/accessibility dan autentikasi dibangun sejak awal, lalu alur beli paket diselesaikan sebelum wizard pembelian kartu memanfaatkan ulang komponen form &amp; validasi Zod di tahap akhir.</p>
       </div>
 
       <div class="card">
-        <h3>Urutan 6 Modul Utama (Updated)</h3>
+        <h3>Urutan 7 Modul Utama (Updated)</h3>
         <div class="flow-strip">
           <div class="flow-step">
             <span class="flow-num">1</span>
+            <strong>Landing Page</strong>
+            <span>Hero, paket, fitur, kuota keluarga, alur SIM, keamanan, serta CTA Register/Login yang responsive.</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
             <strong>Register</strong>
             <span>Form nomor HP, validasi password (RHF + Zod), dan alur verifikasi OTP.</span>
           </div>
           <div class="flow-step">
-            <span class="flow-num">2</span>
-            <strong>Login</strong>
-            <span>Login password &amp; OTP, integrasi <code>authApi</code> / <code>authSlice</code>, serta <code>ProtectedRoute</code>.</span>
+            <span class="flow-num">3</span>
+            <strong>Login &amp; Logout</strong>
+            <span>Login password &amp; OTP, logout, integrasi <code>authApi</code> / <code>authSlice</code>, <code>ProtectedRoute</code>, dan halaman 404.</span>
           </div>
           <div class="flow-step">
-            <span class="flow-num">3</span>
+            <span class="flow-num">4</span>
             <strong>Dashboard</strong>
             <span>Ringkasan kuota/pulsa, grafik pemakaian data, dan <em>switching</em> multi-MSISDN.</span>
           </div>
           <div class="flow-step">
-            <span class="flow-num">4</span>
-            <strong>Fitur Utama</strong>
-            <span>Katalog &amp; perbandingan paket, dompet pulsa (QRIS/VA/CC), dan redeem voucher.</span>
+            <span class="flow-num">5</span>
+            <strong>Fitur &amp; Beli Paket</strong>
+            <span>Katalog, compare, mulai dan selesaikan beli paket, dompet pulsa (QRIS/VA/CC), dan redeem voucher.</span>
           </div>
           <div class="flow-step">
-            <span class="flow-num">5</span>
+            <span class="flow-num">6</span>
             <strong>Profile</strong>
             <span>Edit data pelanggan serta manajemen anggota &amp; alokasi kuota keluarga.</span>
           </div>
           <div class="flow-step last-step">
-            <span class="flow-num">6</span>
+            <span class="flow-num">7</span>
             <strong>Beli Kartu (Akhir)</strong>
             <span>Wizard 6 tahap kartu fisik/eSIM, alamat, pembayaran, lacak resi &amp; aktivasi NIK.</span>
           </div>
@@ -1129,61 +1134,50 @@
 
         <div class="callout">
           <strong>Kenapa urutan ini lebih efektif?</strong>
-          Komponen <code>FormField</code>, <code>OtpInputGroup</code>, <code>Modal</code>, pola <code>Zod</code>, dan <code>invalidatesTags</code> RTK Query sudah matang saat mengerjakan Register, Login, dan Fitur—sehingga pembangunan wizard Beli Kartu 6 tahap di akhir Hari 2 menjadi jauh lebih cepat dan minim duplikasi.
+          Komponen responsive dari Landing Page, <code>FormField</code>, <code>OtpInputGroup</code>, <code>Modal</code>, pola <code>Zod</code>, dan <code>invalidatesTags</code> RTK Query sudah matang saat mengerjakan Auth dan Beli Paket—sehingga pembangunan wizard Beli Kartu 6 tahap di akhir Hari 2 menjadi jauh lebih cepat dan minim duplikasi.
         </div>
       </div>
 
       <div class="card">
         <h3>Flowchart Alur Pengguna (Self-Care Utama)</h3>
         <div class="diagram-box">
-          <svg viewBox="0 0 980 155" width="100%" style="min-width: 760px; display: block;" role="img" aria-label="Flowchart alur utama Register ke Beli Kartu">
+          <svg viewBox="0 0 1120 155" width="100%" style="min-width: 900px; display: block;" role="img" aria-label="Flowchart alur utama Landing Page ke Beli Kartu">
             <defs>
               <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
                 <polygon points="0 0, 10 3.5, 0 7" fill="#0284c7" />
               </marker>
             </defs>
-            <!-- Protected zone background -->
-            <rect x="305" y="10" width="490" height="132" rx="14" fill="rgba(2,132,199,0.07)" stroke="#0284c7" stroke-dasharray="6 4" stroke-width="1.5" />
-            <text x="550" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">AREA PROTECTED ROUTE (Wajib Autentikasi)</text>
-
-            <!-- Boxes -->
-            <rect x="12" y="52" width="122" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
-            <text x="73" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. Register</text>
-            <text x="73" y="95" text-anchor="middle" font-size="10.5" fill="#475569">No. HP + Zod + OTP</text>
-
-            <line x1="134" y1="81" x2="162" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="166" y="52" width="118" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
-            <text x="225" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Login</text>
-            <text x="225" y="95" text-anchor="middle" font-size="10.5" fill="#475569">Auth / OTP + Guard</text>
-
-            <line x1="284" y1="81" x2="316" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="320" y="52" width="136" height="58" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
-            <text x="388" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. Dashboard</text>
-            <text x="388" y="95" text-anchor="middle" font-size="10.5" fill="#475569">Chart + Multi-MSISDN</text>
-
-            <line x1="456" y1="81" x2="482" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="486" y="52" width="144" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
-            <text x="558" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">4. Fitur Utama</text>
-            <text x="558" y="95" text-anchor="middle" font-size="10.5" fill="#475569">Katalog · Wallet · Voucher</text>
-
-            <line x1="630" y1="81" x2="656" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="660" y="52" width="122" height="58" rx="10" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
-            <text x="721" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">5. Profile</text>
-            <text x="721" y="95" text-anchor="middle" font-size="10.5" fill="#475569">Akun &amp; Kuota Keluarga</text>
-
-            <line x1="782" y1="81" x2="814" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="818" y="47" width="148" height="68" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
-            <text x="892" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">6. Beli Kartu</text>
-            <text x="892" y="89" text-anchor="middle" font-size="10.5" fill="#78350f">Tahap Akhir (Wizard)</text>
-            <text x="892" y="104" text-anchor="middle" font-size="10" fill="#92400e">Fisik/eSIM · Resi · NIK</text>
-
-            <text x="148" y="136" text-anchor="middle" font-size="10.5" fill="#64748b">Publik (AuthLayout)</text>
-            <text x="892" y="136" text-anchor="middle" font-size="10.5" fill="#92400e">Publik / Login (Opsi)</text>
+            <rect x="468" y="10" width="492" height="132" rx="14" fill="rgba(2,132,199,0.07)" stroke="#0284c7" stroke-dasharray="6 4" stroke-width="1.5" />
+            <text x="714" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">AREA PROTECTED ROUTE (Wajib Autentikasi)</text>
+            <rect x="12" y="52" width="132" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+            <text x="78" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Landing</text>
+            <text x="78" y="95" text-anchor="middle" font-size="10" fill="#475569">Hero · Paket · CTA</text>
+            <line x1="144" y1="81" x2="164" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="168" y="52" width="132" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+            <text x="234" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Register</text>
+            <text x="234" y="95" text-anchor="middle" font-size="10" fill="#475569">No. HP + Zod + OTP</text>
+            <line x1="300" y1="81" x2="320" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="324" y="52" width="132" height="58" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" />
+            <text x="390" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Login/Logout</text>
+            <text x="390" y="95" text-anchor="middle" font-size="10" fill="#475569">Auth · Guard · 404</text>
+            <line x1="456" y1="81" x2="476" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="480" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
+            <text x="546" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Dashboard</text>
+            <text x="546" y="95" text-anchor="middle" font-size="10" fill="#475569">Chart + Multi-MSISDN</text>
+            <line x1="612" y1="81" x2="632" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="636" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" />
+            <text x="702" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. Fitur/Beli Paket</text>
+            <text x="702" y="95" text-anchor="middle" font-size="10" fill="#475569">Katalog · Wallet · Voucher</text>
+            <line x1="768" y1="81" x2="788" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="792" y="52" width="132" height="58" rx="10" fill="#ffffff" stroke="#047857" stroke-width="1.8" />
+            <text x="858" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">6. Profile</text>
+            <text x="858" y="95" text-anchor="middle" font-size="10" fill="#475569">Akun &amp; Kuota Keluarga</text>
+            <line x1="924" y1="81" x2="944" y2="81" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+            <rect x="948" y="52" width="132" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+            <text x="1014" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">7. Beli Kartu</text>
+            <text x="1014" y="95" text-anchor="middle" font-size="10" fill="#78350f">Fisik/eSIM · Resi · NIK</text>
+            <text x="234" y="136" text-anchor="middle" font-size="10.5" fill="#64748b">Publik: Landing dan AuthLayout</text>
+            <text x="1014" y="136" text-anchor="middle" font-size="10.5" fill="#92400e">Publik / Login (Opsi)</text>
           </svg>
         </div>
       </div>
@@ -1263,18 +1257,18 @@
       <div class="grid-3" style="margin-bottom:16px;">
         <div class="card" style="padding:14px 16px;">
           <span class="pill pill-rose">Evaluasi Hari 1</span>
-          <h3 style="margin:8px 0 4px; font-size:15px;">Daily Paper (16:45 – 17:15)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">15 soal ABCD + 3 esai singkat (laptop ditutup), dilanjutkan review &amp; push worklog hingga 18:00 WIB.</p>
+          <h3 style="margin:8px 0 4px; font-size:15px;">Daily Paper (17:00 – 17:25)</h3>
+          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">15 soal ABCD + 3 esai singkat (laptop ditutup) tentang Landing, responsive, Auth/Logout, Dashboard, dan awal Beli Paket; dilanjutkan review &amp; push worklog hingga 18:00 WIB.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
           <span class="pill pill-indigo">Pembuka Hari 2</span>
           <h3 style="margin:8px 0 4px; font-size:15px;">Kahoot &amp; Review (09:00 – 09:30)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">10 soal review interaktif + bahas cepat hasil Daily Paper kemarin &amp; cek kendala teknis.</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">10 soal review interaktif tentang Landing, responsive/accessibility, logout/404, acceptance criteria, dan awal Beli Paket, lalu bahas hasil Daily Paper.</p>
         </div>
         <div class="card" style="padding:14px 16px;">
           <span class="pill pill-amber">Penutup Hari 2</span>
           <h3 style="margin:8px 0 4px; font-size:15px;">Kuis Akhir &amp; Demo (16:15 – 18:00)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Kahoot penutup (10–15 soal), demo tim terpilih atau stasiun paralel, dan push worklog akhir. Build sudah dicek pada sesi polishing.</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Kahoot penutup (10–15 soal), demo acceptance end-to-end tim terpilih atau stasiun paralel, dan push worklog akhir. Build sudah dicek pada sesi polishing.</p>
         </div>
       </div>
 
@@ -1314,7 +1308,7 @@
         <p>Semua referensi langsung mengarah ke dokumentasi resmi masing-masing teknologi yang dipakai pada Portal Telco Self-Care.</p>
       </div>
       <div class="card" style="border-color:var(--border-strong);background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 100%);">
-        <h3>Materi pendamping sesi Hari 1 pukul 11:00</h3>
+        <h3>Materi pendamping sesi Hari 1 pukul 10:50</h3>
         <p style="color:var(--text-secondary);">Panduan terpisah berisi perintah CLI, file konfigurasi, contoh kode, alasan pemakaian, contoh fitur Portal Telco, dan checkpoint untuk RTK, RTK Query, React Router, React Hook Form + Zod, serta Recharts.</p>
         <a class="btn btn-primary" href="materi-setup-library.html">Buka Materi Install &amp; Konfigurasi Library</a>
       </div>
@@ -1842,7 +1836,7 @@
 
   <footer>
     <div class="container">
-      Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4) · 09:00–18:00 WIB · Urutan: Register → Login → Dashboard → Fitur → Profile → Beli Kartu · Diperbarui 2026
+      Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4) · 09:00–18:00 WIB · Urutan: Landing → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu · Diperbarui 2026
     </div>
   </footer>
 
@@ -1900,34 +1894,35 @@
 
       const rundownData = [
         // Hari 1 (09:00 – 18:00 WIB)
-        { id: 'd1-1', day: 1, time: '09:00 – 10:00', dur: '60 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off & Buat Project React dengan CLI Interaktif Vite', detail: 'Bukan boilerplate atau starter custom dari pengajar. Setiap student menjalankan npm create vite@latest tanpa opsi template, lalu menjawab prompt CLI: Project name diisi portal-telco-self-care, framework dipilih React, variant dipilih TypeScript, rolldown-vite experimental dipilih No bila ditanyakan, dan Install with npm and start now dipilih No bila ditanyakan agar Tailwind dipasang dulu. Ini template minimal resmi Vite yang dibuat student sendiri lewat prompt CLI. Setelah itu cd portal-telco-self-care, npm install, lalu npm install tailwindcss @tailwindcss/vite karena Tailwind tidak ditanyakan oleh create-vite resmi. Tambahkan tailwindcss() pada plugins di vite.config.ts dan @import "tailwindcss" di src/index.css, lalu jalankan npm run dev. Sisa waktu untuk kickoff, cek environment, dan troubleshooting. mock-db.json dan kontrak API dibagikan terpisah. Aturan keamanan: zero sensitive storage dan larang hardcode URL API. Pemetaan alur utama: Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Project React + TypeScript dari CLI resmi Vite dan Tailwind berjalan dengan npm run dev' },
-        { id: 'd1-2', day: 1, time: '10:00 – 10:45', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Konsep Atomic Design, Struktur Folder & Komponen Dasar', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, struktur folder modular, lalu membuat atoms dan molecules dasar yang langsung dipakai pada sesi berikutnya.', output: 'Button, Input, Label, Badge, FormField' },
-        { id: 'd1-b1', day: 1, time: '10:45 – 11:00', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
-        { id: 'd1-3', day: 1, time: '11:00 – 12:00', dur: '60 mnt', cat: 'materi', tag: 'Materi', title: 'Install & Konfigurasi RTK, RTK Query, Router, Form dan Chart', detail: 'Install dependency seperlunya: Redux Toolkit, React Redux, React Router, React Hook Form, Zod, dan Recharts. Konfigurasi store.ts, baseApi.ts (injectEndpoints, tagTypes, baseQueryWithReauth), routing, AuthLayout, DashboardLayout, ProtectedRoute, Shell Layout responsif, dan ErrorBoundary. Panduan CLI, alasan pemakaian, dan checkpoint: materi-setup-library.html', output: 'Store, baseApi, Shell dan guard rute aktif' },
-        { id: 'd1-b2', day: 1, time: '12:00 – 13:00', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
-        { id: 'd1-4', day: 1, time: '13:00 – 13:30', dur: '30 mnt', cat: 'lab', tag: 'Lab 1', title: 'Register (Bagian 1 — Form & Validasi)', detail: 'UI registrasi nomor HP, aturan kompleksitas password (refine()), serta integrasi skema Zod + React Hook Form (RegisterForm).', output: 'Form registrasi tervalidasi' },
-        { id: 'd1-5', day: 1, time: '13:30 – 14:00', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Register (Bagian 2 — OTP & Integrasi)', detail: 'Komponen OtpInputGroup (6 kotak), countdown resend OTP 60 detik, mutasi RTK Query (authApi), flow positif (200 OK) vs negatif (error 400/429), loading dan error state.', output: 'Alur Register → OTP end-to-end' },
-        { id: 'd1-6', day: 1, time: '14:00 – 14:45', dur: '45 mnt', cat: 'lab', tag: 'Lab 3', title: 'Login & Session Management', detail: 'Form Login password & OTP, pengelolaan sesi di authSlice, baseQueryWithReauth / refresh token, dan redirect otomatis rute terproteksi.', output: 'Login flow & proteksi Dashboard' },
-        { id: 'd1-7', day: 1, time: '14:45 – 15:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 4', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa, grafik pemakaian data 7 hari (Recharts), skeleton loading, dan switching multi-MSISDN beserta pembaruan cache RTK Query.', output: 'DashboardPage dinamis per nomor' },
-        { id: 'd1-b3', day: 1, time: '15:30 – 15:45', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd1-8', day: 1, time: '15:45 – 16:45', dur: '60 mnt', cat: 'lab', tag: 'Lab 5', title: 'Fitur (Bagian 1 — Katalog, Compare & Optimistic UI)', detail: 'Daftar katalog paket, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), dan Optimistic Update toggle favorit (onQueryStarted + patch.undo()).', output: 'PackageCatalogPage interaktif' },
-        { id: 'd1-9', day: 1, time: '16:45 – 17:15', dur: '30 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup CLI interaktif Vite, Atomic Design, RTK Query, ProtectedRoute, Auth/OTP, Multi-MSISDN & Optimistic Update.', output: 'Lembar Daily Paper terkumpul' },
-        { id: 'd1-10', day: 1, time: '17:15 – 17:45', dur: '30 mnt', cat: 'eval', tag: 'Review', title: 'Pembahasan Cepat, Checkpoint & Q&A Hari 1', detail: 'Review hasil evaluasi, cek konsistensi Atomic/modular & tagTypes RTK Query, troubleshooting laptop peserta, serta preview materi Hari 2.', output: 'Checkpoint Hari 1 terverifikasi' },
-        { id: 'd1-11', day: 1, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup & Push Worklog Hari 1', detail: 'Commit progres ke repository masing-masing, tulis & push worklog harian, serta pastikan environment siap untuk Hari 2.', output: 'Worklog & repo Hari 1 ter-push' },
+        { id: 'd1-1', day: 1, time: '09:00 – 09:50', dur: '50 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off, CLI Interaktif Vite, Tailwind & Cek REST API', detail: 'Bukan boilerplate atau starter custom dari pengajar. Setiap student menjalankan npm create vite@latest tanpa opsi template, lalu menjawab prompt CLI: Project name diisi portal-telco-self-care, framework dipilih React, variant dipilih TypeScript, rolldown-vite experimental dipilih No bila ditanyakan, dan Install with npm and start now dipilih No bila ditanyakan agar Tailwind dipasang dulu. Setelah itu cd portal-telco-self-care, npm install, lalu npm install tailwindcss @tailwindcss/vite. Tambahkan tailwindcss() pada plugins di vite.config.ts dan @import "tailwindcss" di src/index.css, lalu jalankan npm run dev. Student memakai REST API mereka sendiri: baca kontrak endpoint, buat .env.example dan .env lokal berisi VITE_API_BASE_URL, cek base URL dapat dijangkau, dan jangan hardcode URL API di kode. Aturan keamanan: zero sensitive storage. Pemetaan alur utama: Landing Page → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu.', output: 'Project React + TypeScript dan Tailwind berjalan; kontrak REST API serta VITE_API_BASE_URL terverifikasi' },
+        { id: 'd1-2', day: 1, time: '09:50 – 10:35', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Atomic Design, Struktur Folder, Komponen & Responsive Dasar', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, struktur folder modular, lalu membuat atoms dan molecules dasar. Sejak fondasi ini terapkan responsive mobile-first, breakpoint Tailwind, layout tanpa horizontal overflow, label form, focus state, kontras, dan target sentuh minimal 44px.', output: 'Button, Input, Label, Badge, FormField yang responsive dan aksesibel dasar' },
+        { id: 'd1-b1', day: 1, time: '10:35 – 10:50', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
+        { id: 'd1-3', day: 1, time: '10:50 – 11:45', dur: '55 mnt', cat: 'materi', tag: 'Materi', title: 'Install & Konfigurasi RTK, RTK Query, Router, Form dan Chart', detail: 'Install dependency seperlunya: Redux Toolkit, React Redux, React Router, React Hook Form, Zod, dan Recharts. Konfigurasi store.ts, baseApi.ts untuk hit REST API student melalui VITE_API_BASE_URL (injectEndpoints, tagTypes, baseQueryWithReauth), routing Landing/Auth/Dashboard, ProtectedRoute, halaman 404, Shell Layout responsive, dan ErrorBoundary. Panduan CLI, alasan pemakaian, dan checkpoint: materi-setup-library.html', output: 'Store, baseApi, rute publik/protected/404, Shell responsive, dan guard aktif' },
+        { id: 'd1-b2', day: 1, time: '11:45 – 12:45', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
+        { id: 'd1-landing', day: 1, time: '12:45 – 13:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 1', title: 'Landing Page Portal Telco Self-Care', detail: 'Bangun halaman publik berisi hero, pilihan paket, fitur, kuota keluarga, alur Beli SIM, keamanan, serta CTA Register dan Login. Pakai komponen Atomic yang sudah dibuat dan susun ulang layout untuk mobile, bukan sekadar mengecilkan desktop. Acceptance: semua section dan CTA tampil serta mengarah ke rute benar; data paket dari REST API student bila endpoint publik tersedia, dengan loading/error/empty yang jelas; responsive mobile tanpa overflow; heading, label link/tombol, kontras, dan fokus keyboard aksesibel dasar.', output: 'LandingPage responsive dengan CTA Register/Login dan acceptance terpenuhi' },
+        { id: 'd1-4', day: 1, time: '13:30 – 14:00', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Register (Bagian 1 — Form & Validasi)', detail: 'UI registrasi nomor HP, aturan kompleksitas password (refine()), serta integrasi skema Zod + React Hook Form (RegisterForm). Acceptance: validasi nomor/password dan pesan error bekerja sebelum hit REST API student; submit menampilkan loading dan error dari API; form responsive mobile; label, aria-invalid/deskripsi error, dan fokus keyboard aksesibel dasar.', output: 'Form registrasi tervalidasi dan siap integrasi OTP' },
+        { id: 'd1-5', day: 1, time: '14:00 – 14:30', dur: '30 mnt', cat: 'lab', tag: 'Lab 3', title: 'Register (Bagian 2 — OTP & Integrasi REST API)', detail: 'Komponen OtpInputGroup (6 kotak), countdown resend OTP 60 detik, mutasi RTK Query (authApi) ke REST API student, flow positif (200 OK) vs negatif (error 400/429), loading dan error state. Acceptance: request/verify/resend OTP benar-benar hit endpoint kontrak; loading, sukses, error, dan countdown tampil jelas; OTP tidak disimpan; layout responsive mobile; setiap kotak OTP berlabel dan dapat dipakai keyboard secara aksesibel dasar.', output: 'Alur Register → OTP end-to-end melalui REST API student' },
+        { id: 'd1-6', day: 1, time: '14:30 – 15:10', dur: '40 mnt', cat: 'lab', tag: 'Lab 4', title: 'Login, Session, Logout & Guard 404', detail: 'Form Login password & OTP ke REST API student, pengelolaan sesi di authSlice, baseQueryWithReauth / refresh token, logout yang membersihkan state sesi dan cache privat lalu kembali ke Landing/Login, redirect otomatis rute terproteksi, serta halaman 404 untuk URL tidak dikenal. Acceptance: login/logout dan refresh sesi sesuai kontrak API; user belum login tidak dapat membuka Dashboard; URL salah menampilkan 404 dengan jalan kembali; loading/error auth jelas; responsive mobile; tombol logout dan form aksesibel dasar.', output: 'Login, logout, proteksi Dashboard, dan halaman 404 aktif' },
+        { id: 'd1-7', day: 1, time: '15:10 – 15:50', dur: '40 mnt', cat: 'lab', tag: 'Lab 5', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa dan paket aktif dari REST API student, grafik pemakaian data 7 hari (Recharts), skeleton loading per section, serta switching multi-MSISDN beserta pembaruan cache RTK Query. Acceptance: data berubah mengikuti nomor aktif; loading/error/empty per section tampil tanpa mengosongkan seluruh halaman; grafik punya ringkasan teks/tabel; responsive mobile; kontrol nomor dan status aksesibel dasar.', output: 'DashboardPage dinamis per nomor dengan acceptance terpenuhi' },
+        { id: 'd1-b3', day: 1, time: '15:50 – 16:05', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
+        { id: 'd1-8', day: 1, time: '16:05 – 17:00', dur: '55 mnt', cat: 'lab', tag: 'Lab 6', title: 'Katalog, Compare, Favorit & Mulai Beli Paket', detail: 'Daftar katalog paket dari REST API student, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), Optimistic Update toggle favorit (onQueryStarted + patch.undo()), lalu mulai alur beli paket: pilih paket, tampilkan ringkasan checkout, dan arahkan ke pilihan pembayaran Dompet/QRIS/VA/CC yang diselesaikan Hari 2. Acceptance: katalog/filter/compare/favorit bekerja dan paket terpilih terbawa ke ringkasan checkout; loading/error/empty katalog jelas; rollback favorit saat API gagal; responsive mobile; status terpilih/favorit tidak hanya dibedakan warna dan kontrol aksesibel dasar.', output: 'PackageCatalogPage interaktif dan checkout beli paket siap dilanjutkan' },
+        { id: 'd1-9', day: 1, time: '17:00 – 17:25', dur: '25 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup CLI interaktif Vite, kontrak REST API/env, Atomic Design, responsive/accessibility dasar, Landing Page, RTK Query, ProtectedRoute, Auth/OTP, logout/404, Multi-MSISDN, Optimistic Update, awal alur Beli Paket, dan acceptance criteria.', output: 'Lembar Daily Paper terkumpul' },
+        { id: 'd1-10', day: 1, time: '17:25 – 17:50', dur: '25 mnt', cat: 'eval', tag: 'Review', title: 'Pembahasan Cepat, Acceptance Checkpoint & Q&A Hari 1', detail: 'Review hasil evaluasi, cek acceptance Landing/Auth/Dashboard/Katalog, konsistensi Atomic/modular & tagTypes RTK Query, kendala hit REST API student, serta preview penyelesaian Beli Paket Hari 2.', output: 'Acceptance checkpoint Hari 1 terverifikasi' },
+        { id: 'd1-11', day: 1, time: '17:50 – 18:00', dur: '10 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup & Push Worklog Hari 1', detail: 'Commit progres ke repository masing-masing, tulis & push worklog harian, serta pastikan environment dan REST API siap untuk Hari 2.', output: 'Worklog & repo Hari 1 ter-push' },
 
         // Hari 2 (09:00 – 18:00 WIB)
-        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala setup CLI interaktif Vite, Auth/OTP, Multi-MSISDN, dan Optimistic Update.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
-        { id: 'd2-2', day: 2, time: '09:30 – 10:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 1', title: 'Fitur (Bagian 2 — Dompet Pulsa & Checkout)', detail: 'Saldo dompet pulsa (Intl.NumberFormat), checkout multi-metode (z.discriminatedUnion: QRIS admin Rp0, Bank VA, Kartu Kredit), polling status pembayaran, cetak struk (print:hidden), & riwayat transaksi berfilter.', output: 'WalletPage & modal checkout' },
-        { id: 'd2-b1', day: 2, time: '10:15 – 10:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
-        { id: 'd2-3', day: 2, time: '10:30 – 11:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 2', title: 'Fitur (Bagian 3 — Redeem Voucher)', detail: 'Form redeem memakai ulang FormField + Zod, mutasi RTK Query dengan invalidasi tag Balance, Quota & Transactions agar Dashboard otomatis terbarui.', output: 'RedeemVoucherPage terintegrasi' },
-        { id: 'd2-4', day: 2, time: '11:15 – 12:00', dur: '45 mnt', cat: 'lab', tag: 'Lab 3', title: 'Profile & Kuota Keluarga', detail: 'Pre-fill edit profil pelanggan (reset()), modal ubah password, NIK masking, serta CRUD anggota & alokasi kuota keluarga (reuse komponen modal/form).', output: 'ProfilePage & FamilyQuotaManager' },
+        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala Landing Page, responsive/accessibility, Auth/OTP, logout/404, Multi-MSISDN, Optimistic Update, awal Beli Paket, dan acceptance criteria.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
+        { id: 'd2-2', day: 2, time: '09:30 – 10:20', dur: '50 mnt', cat: 'lab', tag: 'Lab 1', title: 'Dompet Pulsa & Selesaikan Beli Paket / Checkout', detail: 'Saldo dompet pulsa (Intl.NumberFormat) dan penyelesaian checkout paket yang dipilih Hari 1 melalui REST API student: pembayaran Dompet/QRIS/VA/CC (z.discriminatedUnion), status pembayaran, invalidasi cache agar paket aktif, kuota, saldo, dan Dashboard terbarui, serta riwayat transaksi/struk seperlunya. Acceptance: paket terpilih, total, metode, dan status pembayaran konsisten; sukses mengubah paket aktif dan data Dashboard; gagal/pending memberi jalan lanjut atau coba lagi; loading/error/empty riwayat jelas; responsive mobile; form pembayaran dan status aksesibel dasar tanpa menyimpan data kartu.', output: 'Beli paket selesai end-to-end, WalletPage dan checkout terintegrasi' },
+        { id: 'd2-b1', day: 2, time: '10:20 – 10:35', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
+        { id: 'd2-3', day: 2, time: '10:35 – 11:05', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Fitur (Bagian 3 — Redeem Voucher)', detail: 'Form redeem memakai ulang FormField + Zod, mutasi RTK Query ke REST API student dengan invalidasi tag Balance, Quota & Transactions agar Dashboard otomatis terbarui. Acceptance: voucher valid/invalid memberi hasil yang benar; saldo/kuota/riwayat terbarui setelah sukses; loading dan error tampil jelas; responsive mobile; label, pesan hasil, dan fokus aksesibel dasar.', output: 'RedeemVoucherPage terintegrasi dan acceptance terpenuhi' },
+        { id: 'd2-4', day: 2, time: '11:05 – 12:00', dur: '55 mnt', cat: 'lab', tag: 'Lab 3', title: 'Profile & Kuota Keluarga', detail: 'Pre-fill edit profil pelanggan (reset()), modal ubah password, NIK masking, serta CRUD anggota & alokasi kuota keluarga melalui REST API student (reuse komponen modal/form). Acceptance: profil dan alokasi tersimpan lalu tampil kembali dari API; total alokasi tidak melebihi kuota bersama; loading/error/empty anggota jelas; responsive mobile; modal dapat ditutup keyboard, label dan status aksesibel dasar, NIK tetap termasking.', output: 'ProfilePage & FamilyQuotaManager terintegrasi' },
         { id: 'd2-b2', day: 2, time: '12:00 – 13:00', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
-        { id: 'd2-5', day: 2, time: '13:00 – 14:30', dur: '90 mnt', cat: 'lab', tag: 'Lab 4', title: 'Beli Kartu (Wizard 6 Tahap Fisik / eSIM)', detail: 'CheckoutWizardLayout, simCheckoutDraft (non-sensitif), route guard antar-step, hold timer 10 menit (holdExpiresAt + cleanup), pilih tipe SIM & nomor, alamat, checkout QRIS/VA/CC, hingga timeline pelacakan resi 5 stage (OrderProgressStepper) & QR eSIM.', output: 'BuySimWizardPage tahap 1–5' },
-        { id: 'd2-6', day: 2, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 5', title: 'Aktivasi NIK & Audit Keamanan Storage', detail: 'Form aktivasi NIK/KK 16 digit & ICCID (tahap 6) + audit memastikan NIK/KK, CVV, nomor kartu, OTP & password tidak tersimpan di localStorage, sessionStorage, Redux persist, atau console log.', output: 'Wizard lengkap & lolos audit storage' },
+        { id: 'd2-5', day: 2, time: '13:00 – 14:30', dur: '90 mnt', cat: 'lab', tag: 'Lab 4', title: 'Beli Kartu (Wizard 6 Tahap Fisik / eSIM)', detail: 'CheckoutWizardLayout, simCheckoutDraft (non-sensitif), route guard antar-step, hold timer 10 menit (holdExpiresAt + cleanup), pilih tipe SIM & nomor, alamat, checkout QRIS/VA/CC melalui REST API student, hingga timeline pelacakan resi 5 stage (OrderProgressStepper) & QR eSIM. Acceptance: user tidak dapat melompat ke step yang belum valid; pilihan nomor/paket/alamat/metode konsisten sampai checkout; status order/resi atau QR eSIM tampil dari API; loading/error/empty pilihan nomor dan status jelas; responsive mobile; stepper, form, dan tombol aksesibel dasar.', output: 'BuySimWizardPage tahap 1–5 dengan acceptance terpenuhi' },
+        { id: 'd2-6', day: 2, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 5', title: 'Aktivasi NIK & Audit Keamanan Storage', detail: 'Form aktivasi NIK/KK 16 digit & ICCID (tahap 6) melalui REST API student + audit memastikan NIK/KK, CVV, nomor kartu, OTP & password tidak tersimpan di localStorage, sessionStorage, Redux persist, atau console log. Acceptance: aktivasi valid/invalid memberi hasil benar dari API; data sensitif tidak ditemukan di storage/log; loading dan error tampil jelas; responsive mobile; label, deskripsi format, dan pesan error aksesibel dasar.', output: 'Wizard lengkap & lolos audit storage' },
         { id: 'd2-b3', day: 2, time: '15:15 – 15:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Polishing UX, Loading/Empty/Error State & Build Check', detail: 'Rapikan aksesibilitas dasar (label, fokus keyboard, kontras, target sentuh), cek responsive mobile, lengkapi loading skeleton, empty state dengan CTA, dan error state dengan tombol coba lagi pada section data. Akhiri dengan npm run build dan perbaiki error build yang muncul.', output: 'UX lebih rapi, state data lengkap, dan build lolos' },
-        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup setup CLI interaktif Vite, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, dan Loading/Empty/Error State) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
-        { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Demo End-to-End & Audit Akhir', detail: 'Build sudah dicek pada sesi polishing, jadi sesi ini fokus demo dan audit checklist keamanan. Agar 60 menit realistis, gunakan demo tim terpilih di depan kelas atau stasiun demo paralel per kelompok, masing-masing menunjukkan alur Register → Login → Dashboard → Fitur → Profile → Beli Kartu.', output: 'Demo selesai dan audit akhir tercatat' },
+        { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Polishing Responsive, Acceptance & Build Check', detail: 'Audit acceptance setiap lab: fungsi utama, hit REST API student, loading/error/empty, responsive mobile, dan aksesibilitas dasar (label, fokus keyboard, kontras, target sentuh). Perbaiki temuan prioritas, lengkapi skeleton/empty CTA/error coba lagi per section, lalu akhiri dengan npm run build dan perbaiki error build yang muncul. Acceptance: checklist lab utama lolos atau sisa gap tercatat jelas; tidak ada horizontal overflow mobile; label/fokus/kontras aksesibel dasar; build lolos.', output: 'Acceptance utama terverifikasi, UX rapi, dan build lolos' },
+        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup Landing Page, responsive/accessibility, logout/404, alur Beli Paket, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, Loading/Empty/Error State, dan acceptance criteria) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
+        { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Demo End-to-End & Audit Acceptance Akhir', detail: 'Build sudah dicek pada sesi polishing, jadi sesi ini fokus demo acceptance dan audit checklist keamanan. Agar 60 menit realistis, gunakan demo tim terpilih di depan kelas atau stasiun demo paralel per kelompok, masing-masing menunjukkan Landing Page → Register → Login → Dashboard → Beli Paket → Profile → Beli Kartu → Logout, termasuk satu loading/error/empty state dan tampilan mobile.', output: 'Demo acceptance selesai dan audit akhir tercatat' },
         { id: 'd2-10', day: 2, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup, Dokumentasi & Push Worklog Akhir', detail: 'Commit final, push worklog Hari 2 ke repository, pengumuman pemenang Kahoot, dan sesi penutupan bootcamp.', output: 'Repo & worklog akhir terkumpul' }
       ];
 
@@ -1974,8 +1969,8 @@
           const dayPct = allDayTrackable.length ? Math.round((dayDone / allDayTrackable.length) * 100) : 0;
 
           const dayLabel = day === 1
-            ? 'Hari 1 — Arsitektur, Atomic Design, Auth, Dashboard, Fitur & Daily Paper'
-            : 'Hari 2 — Kahoot, Lanjutan Fitur, Profile, Beli Kartu, Polishing & Evaluasi Akhir';
+            ? 'Hari 1 — Fondasi Responsive, Landing, Auth/Logout, Dashboard, Beli Paket & Daily Paper'
+            : 'Hari 2 — Kahoot, Selesaikan Beli Paket, Profile, Beli Kartu, Acceptance & Evaluasi Akhir';
 
           html += `
             <div class="day-banner">

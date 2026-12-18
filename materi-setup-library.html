@@ -150,11 +150,11 @@
         <a class="back-link" href="index.html#rundown">Kembali ke Rundown</a>
         <a class="back-link" href="index.html#stack">Kembali ke Tech Stack</a>
       </nav>
-      <p class="session-label">Hari 1, 11:00 sampai 12:00 WIB</p>
+      <p class="session-label">Hari 1, 10:50 sampai 11:45 WIB</p>
       <h1>Install dan Konfigurasi RTK, RTK Query, Router, Form, dan Chart</h1>
       <p class="hero-lead">Panduan ini dipakai saat membangun fondasi Portal Telco Self-Care. Setiap library dijelaskan dari perintah install, file konfigurasi, alasan pemakaian, contoh fitur, sampai kondisi ketika library tersebut belum perlu dipakai.</p>
       <div class="hero-grid" aria-label="Ringkasan sesi">
-        <div class="hero-stat"><strong>60 menit</strong><span>Estimasi pengerjaan terbimbing</span></div>
+        <div class="hero-stat"><strong>55 menit</strong><span>Estimasi pengerjaan terbimbing</span></div>
         <div class="hero-stat"><strong>5 bagian</strong><span>RTK, RTK Query, Router, Form, Chart</span></div>
         <div class="hero-stat"><strong>1 fondasi</strong><span>Store, API, rute, form, dan grafik siap dipakai</span></div>
       </div>
@@ -192,7 +192,7 @@
           </div>
           <div class="flow-node" role="listitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-            <strong>Page dan Feature</strong><span>Register, Dashboard, Katalog, Profile, dan Beli Kartu.</span>
+            <strong>Page dan Feature</strong><span>Landing Page, Register, Dashboard, Katalog/Beli Paket, Profile, dan Beli Kartu.</span>
           </div>
           <div class="flow-node" role="listitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
@@ -230,14 +230,14 @@
         </div>
         <p class="muted">RTK Query tidak muncul sebagai package terpisah karena sudah termasuk Redux Toolkit. Import-nya berasal dari <code>@reduxjs/toolkit/query/react</code>.</p>
       </div>
-      <div class="timeline" aria-label="Estimasi waktu sesi 60 menit">
+      <div class="timeline" aria-label="Estimasi waktu sesi 55 menit">
         <div class="time-step"><b>0 sampai 5 menit</b><span>Install gabungan dan cek package.json</span></div>
-        <div class="time-step"><b>5 sampai 15 menit</b><span>RTK dan store</span></div>
-        <div class="time-step"><b>15 sampai 27 menit</b><span>RTK Query dan baseApi</span></div>
-        <div class="time-step"><b>27 sampai 39 menit</b><span>Router, layout, guard</span></div>
-        <div class="time-step"><b>39 sampai 51 menit</b><span>Form, Zod, resolver</span></div>
-        <div class="time-step"><b>51 sampai 57 menit</b><span>Recharts Dashboard</span></div>
-        <div class="time-step"><b>57 sampai 60 menit</b><span>Checkpoint akhir</span></div>
+        <div class="time-step"><b>5 sampai 14 menit</b><span>RTK dan store</span></div>
+        <div class="time-step"><b>14 sampai 25 menit</b><span>RTK Query dan baseApi</span></div>
+        <div class="time-step"><b>25 sampai 36 menit</b><span>Router, layout, guard</span></div>
+        <div class="time-step"><b>36 sampai 47 menit</b><span>Form, Zod, resolver</span></div>
+        <div class="time-step"><b>47 sampai 52 menit</b><span>Recharts Dashboard</span></div>
+        <div class="time-step"><b>52 sampai 55 menit</b><span>Checkpoint akhir</span></div>
       </div>
     </section>
 
@@ -432,7 +432,7 @@ createRoot(document.getElementById('root')!).render(
 npm install @reduxjs/toolkit react-redux</code></pre>
         </div>
         <h3>Konfigurasi baseApi</h3>
-        <p>Buat <code>src/app/baseApi.ts</code>. File ini menjadi pintu tunggal untuk base URL, cookie sesi, tag cache, endpoint per fitur, dan percobaan refresh sesi saat API mengembalikan 401.</p>
+        <p>Buat <code>src/app/baseApi.ts</code>. Frontend hit REST API student sendiri sesuai kontrak endpoint. Buat <code>.env.example</code> dan <code>.env</code> lokal berisi <code>VITE_API_BASE_URL</code>; file ini menjadi pintu tunggal untuk base URL dari env tersebut, cookie sesi, tag cache, endpoint per fitur, dan percobaan refresh sesi saat API mengembalikan 401. Jangan hardcode URL API.</p>
         <div class="code-card">
           <div class="code-head"><span>src/app/baseApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-base-api">Copy kode</button></div>
           <pre><code class="language-typescript" id="code-base-api">import {
@@ -485,7 +485,7 @@ export const baseApi = createApi({
   endpoints: () =&gt; ({}),
 });</code></pre>
         </div>
-        <p class="muted">Contoh refresh di atas mengasumsikan kontrak API menyediakan <code>POST /auth/refresh</code> dengan HttpOnly cookie. Jika kontrak bootcamp memakai endpoint lain, sesuaikan URL-nya dan jangan menyimpan refresh token di browser storage.</p>
+        <p class="muted">Contoh refresh di atas mengasumsikan kontrak API menyediakan <code>POST /auth/refresh</code> dengan HttpOnly cookie. Jika kontrak REST API student memakai endpoint lain, sesuaikan URL-nya dan jangan menyimpan refresh token di browser storage.</p>
         <h3>Tambahkan endpoint per fitur dengan injectEndpoints</h3>
         <div class="code-card">
           <div class="code-head"><span>src/features/auth/api/authApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-api">Copy kode</button></div>
@@ -582,17 +582,20 @@ import { AuthLayout } from '@/components/templates/AuthLayout';
 import { DashboardLayout } from '@/components/templates/DashboardLayout';
 import { ErrorBoundary } from '@/components/templates/ErrorBoundary';
 import { ProtectedRoute } from '@/routes/ProtectedRoute';
+import { LandingPage } from '@/features/landing/pages/LandingPage';
 import { RegisterPage } from '@/features/auth/pages/RegisterPage';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
 import { PackageCatalogPage } from '@/features/packages/pages/PackageCatalogPage';
 import { ProfilePage } from '@/features/profile/pages/ProfilePage';
 import { BuySimWizardPage } from '@/features/sim/pages/BuySimWizardPage';
+import { NotFoundPage } from '@/routes/NotFoundPage';
 
 export default function App() {
   return (
     &lt;ErrorBoundary&gt;
       &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;LandingPage /&gt;} /&gt;
         &lt;Route element={&lt;AuthLayout /&gt;}&gt;
           &lt;Route path="/register" element={&lt;RegisterPage /&gt;} /&gt;
           &lt;Route path="/login" element={&lt;LoginPage /&gt;} /&gt;
@@ -607,8 +610,7 @@ export default function App() {
           &lt;/Route&gt;
         &lt;/Route&gt;
 
-        &lt;Route path="/" element={&lt;Navigate to="/dashboard" replace /&gt;} /&gt;
-        &lt;Route path="*" element={&lt;Navigate to="/dashboard" replace /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NotFoundPage /&gt;} /&gt;
       &lt;/Routes&gt;
     &lt;/ErrorBoundary&gt;
   );
@@ -622,7 +624,7 @@ export default function App() {
           <article class="decision">
             <h3>Kapan dipakai di Portal Telco?</h3>
             <ul>
-              <li><code>/register</code> dan <code>/login</code> memakai AuthLayout.</li>
+              <li><code>/</code> adalah Landing Page publik; <code>/register</code> dan <code>/login</code> memakai AuthLayout.</li>
               <li><code>/dashboard</code>, <code>/packages</code>, <code>/profile</code>, dan <code>/buy-sim</code> memakai DashboardLayout.</li>
               <li>Filter katalog dapat disimpan di URL dengan <code>useSearchParams</code>.</li>
             </ul>
@@ -634,7 +636,7 @@ export default function App() {
         </div>
         <div class="checkpoint">
           <strong>Checkpoint Router</strong>
-          <p>Membuka <code>/dashboard</code> saat belum login mengarah ke <code>/login</code>. Setelah status auth aktif, DashboardLayout dan halaman tujuan tampil melalui <code>Outlet</code>.</p>
+          <p>Landing Page dapat dibuka tanpa login. Membuka <code>/dashboard</code> saat belum login mengarah ke <code>/login</code>; setelah login DashboardLayout tampil melalui <code>Outlet</code>, logout membersihkan sesi dan kembali ke Landing/Login, dan URL tidak dikenal menampilkan halaman 404.</p>
         </div>
       </div>
     </section>
