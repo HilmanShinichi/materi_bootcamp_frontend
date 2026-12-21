@@ -215,20 +215,6 @@
       margin-top: 2px;
       opacity: 0.9;
     }
-    .progress-bar-hero {
-      height: 7px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .progress-fill-hero {
-      height: 100%;
-      width: 0%;
-      background: #34d399;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
 
     /* Sticky Tabs */
     .tabs-bar {
@@ -426,20 +412,6 @@
     }
     html.dark .btn-group button.active { color: #0b1120; }
 
-    .search-input {
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      min-width: 230px;
-      font-family: inherit;
-    }
-    .search-input:focus {
-      outline: 2px solid var(--primary-soft);
-      border-color: var(--primary);
-    }
 
     /* Tables */
     .table-wrap {
@@ -471,31 +443,6 @@
       vertical-align: top;
     }
     tr:last-child td { border-bottom: none; }
-    tr.break-row td {
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-style: italic;
-    }
-    tr.done-row td {
-      opacity: 0.68;
-    }
-    tr.done-row .session-title {
-      text-decoration: line-through;
-    }
-    .check-cell { width: 42px; text-align: center; }
-    .session-check {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--emerald);
-      cursor: pointer;
-    }
-    .time-badge {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-      color: var(--primary);
-    }
 
     /* Disclosure arrow pada label baris tabel perbandingan */
     .row-disclosure {
@@ -561,37 +508,6 @@
       margin-top: 8px;
       font-size: 12.5px;
       color: var(--text-secondary);
-    }
-
-    .day-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0 10px;
-    }
-    .day-banner h3 { margin: 0; font-size: 17px; font-weight: 800; }
-    .mini-progress {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-    .mini-bar {
-      width: 120px;
-      height: 7px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .mini-fill {
-      height: 100%;
-      background: var(--emerald);
-      width: 0%;
-      transition: width 0.25s ease;
     }
 
     /* Tech Stack Cards */
@@ -883,12 +799,12 @@
     }
 
     @media print {
-      .tabs-bar, .hero-actions, .toolbar, .copy-btn { display: none !important; }
+      .tabs-bar, .hero-actions, .copy-btn { display: none !important; }
       .tab-panel { display: block !important; page-break-after: always; }
       body { background: #fff; color: #000; }
     }
   </style>
-<meta name="description" content="Roadmap bootcamp frontend Portal Telco Self-Care untuk student: rundown, tech stack, Atomic Design, wireframe, contoh kode, dan audit keamanan." />
+<meta name="description" content="Roadmap bootcamp frontend Portal Telco Self-Care untuk student: overview, tech stack, Atomic Design, wireframe, contoh kode, dan audit keamanan." />
   <meta name="theme-color" content="#075985" />
   <style>
     /* Modern learning UI: blue identity, readable hierarchy, responsive reflow. */
@@ -936,8 +852,6 @@
     .kpi-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:30px}
     .kpi-card{background:rgba(8,47,73,.38);border:1px solid rgba(255,255,255,.34);border-radius:22px;padding:18px;backdrop-filter:none}
     .kpi-label,.kpi-sub{color:#e0f2fe}.kpi-value{font-size:clamp(21px,3vw,28px)}
-    .progress-bar-hero{height:10px;background:rgba(255,255,255,.28);border-radius:999px;overflow:hidden}
-    .progress-fill-hero{background:#fff;height:100%}
     .tabs-bar{top:12px;background:transparent;border:0;box-shadow:none;margin-top:18px}
     .tabs-scroll{display:flex;gap:6px;overflow-x:auto;padding:7px;background:var(--surface);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow-md);scrollbar-width:thin}
     .tab-btn{flex:0 0 auto;border-radius:999px;padding:10px 17px;color:var(--text-secondary)}
@@ -961,11 +875,6 @@
     .btn-group{flex-wrap:wrap;border-radius:999px;padding:4px}
     .btn-group button{border-radius:999px;padding-inline:15px}
     .btn-group button.active{background:#0369a1;color:#fff}
-    .search-wrap{display:grid;gap:6px;min-width:min(100%,340px);flex:1 1 300px;max-width:460px}
-    .search-wrap label{font-weight:700;color:var(--text)}
-    .search-input{width:100%;min-height:48px;border-radius:999px;padding:11px 18px;font-size:16px;border-color:var(--border-strong)}
-    .search-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .search-status{margin:0;color:var(--text-secondary);font-size:14px}
     .wf-pills,.wizard-steps{gap:8px}
     .wf-tab,.wiz-pill{min-height:44px;padding:10px 16px}
     .wf-tab.active,.wiz-pill.current{background:#0369a1;color:#fff;border-color:#0369a1}
@@ -974,7 +883,6 @@
     .pay-method{min-height:52px;border-radius:18px}
     .pay-method.selected{border-color:#0369a1;background:var(--primary-soft);color:var(--text)}
     .otp-box{width:48px;height:56px}
-    .session-check{width:24px;height:24px;accent-color:#0369a1}
     img,svg,video,iframe{max-width:100%}
     .diagram-box{overflow-x:auto;border-radius:20px}
     footer{padding:28px 0 44px;color:var(--text-secondary)}
@@ -986,15 +894,14 @@
       .hero-actions .btn{flex:1 1 150px;justify-content:center}
       .kpi-grid{grid-template-columns:1fr 1fr}.card{padding:19px;border-radius:22px}
       .toolbar>div:first-child{width:100%}.btn-group{width:100%}.btn-group button{flex:1 1 auto}
-      .search-wrap{max-width:none}.table-wrap table{min-width:680px}
+      .table-wrap table{min-width:680px}
       .otp-row{gap:6px}.otp-box{width:44px;height:52px;padding:0}
     }
     @media (max-width:480px){
       .kpi-grid{grid-template-columns:1fr}.hero{border-radius:0 0 34px 34px}
       .badge-row{gap:6px}.hero-badge{font-size:11.5px}.tab-btn{padding-inline:14px}
       .section-header h2{font-size:28px}.card{padding:17px}.btn{width:auto}
-      .hero-actions{display:grid;grid-template-columns:1fr}.search-meta{align-items:stretch}
-      .search-meta .btn{width:100%;justify-content:center}
+      .hero-actions{display:grid;grid-template-columns:1fr}
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
     /* VSCode Dark+ syntax highlighting: editor colors make token roles scannable. */
@@ -1016,19 +923,6 @@
       .code-card pre{background:#fff;color:#111}.code-card pre code span{color:#111!important}
     }
 
-    /* Trainer-only rundown gate: display gate only, not server security. */
-    #rundownContent[hidden],#rundownForbidden[hidden],#rundownUnlockForm[hidden]{display:none!important}
-    .rundown-forbidden{max-width:640px;margin:clamp(24px,6vw,64px) auto;text-align:center;padding:clamp(28px,5vw,48px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-md)}
-    .rundown-forbidden-code{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--rose);margin:0}
-    .rundown-forbidden h2{font-size:clamp(26px,4vw,36px);margin:12px 0 8px;letter-spacing:-.03em}
-    .rundown-forbidden p{color:var(--text-secondary);margin:0 auto;max-width:440px}
-    .rundown-unlock{max-width:640px;margin:16px auto 0;text-align:left;padding:clamp(20px,4vw,32px);border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:var(--shadow-sm)}
-    .rundown-unlock label{display:block;font-weight:700;margin-bottom:8px}
-    .rundown-unlock input{width:100%;min-height:52px;border-radius:14px;padding:12px 16px;font-size:16px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
-    .rundown-unlock-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-    .rundown-unlock-error{min-height:1.5em;margin:10px 0 0;color:var(--rose);font-weight:600}
-    .rundown-lock-bar{display:flex;justify-content:flex-end;margin-bottom:16px}
-    @media print{body.rundown-locked #rundownContent{display:none!important}.rundown-lock-bar,.rundown-unlock{display:none!important}}
 
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
@@ -1042,7 +936,7 @@
       <div class="hero-top">
         <div>
           <div class="badge-row">
-            <span class="hero-badge accent">v2.4 · 09:00–18:00 + Kuis &amp; Evaluasi</span>
+            <span class="hero-badge accent">v2.4 · Materi Student</span>
             <span class="hero-badge">React + Vite + TS + Tailwind</span>
             <span class="hero-badge">Atomic Design + Modular</span>
             <span class="hero-badge">RTK Query + RHF + Zod</span>
@@ -1053,30 +947,29 @@
         <div class="hero-actions">
           <button class="btn btn-ghost-light" id="themeToggle" type="button">Mode gelap</button>
           <button class="btn btn-ghost-light" id="printBtn" type="button">Cetak / PDF</button>
-          <button class="btn btn-ghost-light" id="resetProgress" type="button">Reset progress</button>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Durasi Bootcamp</div>
-          <div class="kpi-value">2 Hari · 18 Jam</div>
-          <div class="kpi-sub">09:00 – 18:00 WIB (incl. break)</div>
+          <div class="kpi-label">Alur Utama</div>
+          <div class="kpi-value">Landing → Beli Kartu</div>
+          <div class="kpi-sub">Register, Login/Logout, Dashboard, Fitur &amp; Beli Paket, Profile</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Urutan Modul Utama</div>
           <div class="kpi-value">7 Modul</div>
-          <div class="kpi-sub">Beli Kartu ditaruh di sesi akhir</div>
+          <div class="kpi-sub">Beli Kartu ditaruh di tahap akhir</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Progress Checklist</div>
-          <div class="kpi-value" id="overallProgressText">0 / 0 (0%)</div>
-          <div class="progress-bar-hero" id="overallProgress" role="progressbar" aria-label="Progress checklist rundown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill-hero" id="overallProgressBar"></div></div>
+          <div class="kpi-label">Fondasi</div>
+          <div class="kpi-value">Responsive + Acceptance</div>
+          <div class="kpi-sub">Mobile-first, aksesibilitas dasar, kriteria selesai tiap lab</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Standar Kualitas</div>
           <div class="kpi-value">Production-Grade</div>
-          <div class="kpi-sub">Responsive, Acceptance Criteria, Loading/Empty/Error, Security, Kahoot &amp; Paper</div>
+          <div class="kpi-sub">Responsive, Acceptance Criteria, Loading/Empty/Error, Security</div>
         </div>
       </div>
     </div>
@@ -1087,12 +980,11 @@
     <div class="container">
       <div class="tabs-scroll" id="mainTabs" role="tablist" aria-label="Bagian materi">
         <button class="tab-btn active" id="tabbtn-overview" data-tab="overview" type="button" role="tab" aria-controls="tab-overview" aria-selected="true" tabindex="0">1. Overview &amp; Flow</button>
-        <button class="tab-btn" id="tabbtn-rundown" data-tab="rundown" type="button" role="tab" aria-controls="tab-rundown" aria-selected="false" tabindex="-1">2. Rundown 2 Hari</button>
-        <button class="tab-btn" id="tabbtn-stack" data-tab="stack" type="button" role="tab" aria-controls="tab-stack" aria-selected="false" tabindex="-1">3. Tech Stack &amp; Docs</button>
-        <button class="tab-btn" id="tabbtn-atomic" data-tab="atomic" type="button" role="tab" aria-controls="tab-atomic" aria-selected="false" tabindex="-1">4. Atomic Design</button>
-        <button class="tab-btn" id="tabbtn-folder" data-tab="folder" type="button" role="tab" aria-controls="tab-folder" aria-selected="false" tabindex="-1">5. Folder &amp; RTK</button>
-        <button class="tab-btn" id="tabbtn-wireframe" data-tab="wireframe" type="button" role="tab" aria-controls="tab-wireframe" aria-selected="false" tabindex="-1">6. Wireframe Blueprint</button>
-        <button class="tab-btn" id="tabbtn-code" data-tab="code" type="button" role="tab" aria-controls="tab-code" aria-selected="false" tabindex="-1">7. Contoh Kode &amp; Audit</button>
+        <button class="tab-btn" id="tabbtn-stack" data-tab="stack" type="button" role="tab" aria-controls="tab-stack" aria-selected="false" tabindex="-1">2. Tech Stack &amp; Docs</button>
+        <button class="tab-btn" id="tabbtn-atomic" data-tab="atomic" type="button" role="tab" aria-controls="tab-atomic" aria-selected="false" tabindex="-1">3. Atomic Design</button>
+        <button class="tab-btn" id="tabbtn-folder" data-tab="folder" type="button" role="tab" aria-controls="tab-folder" aria-selected="false" tabindex="-1">4. Folder &amp; RTK</button>
+        <button class="tab-btn" id="tabbtn-wireframe" data-tab="wireframe" type="button" role="tab" aria-controls="tab-wireframe" aria-selected="false" tabindex="-1">5. Wireframe Blueprint</button>
+        <button class="tab-btn" id="tabbtn-code" data-tab="code" type="button" role="tab" aria-controls="tab-code" aria-selected="false" tabindex="-1">6. Contoh Kode &amp; Audit</button>
       </div>
     </div>
   </nav>
@@ -1148,7 +1040,7 @@
 
         <div class="callout">
           <strong>Kenapa urutan ini lebih efektif?</strong>
-          Komponen responsive dari Landing Page, <code>FormField</code>, <code>OtpInputGroup</code>, <code>Modal</code>, pola <code>Zod</code>, dan <code>invalidatesTags</code> RTK Query sudah matang saat mengerjakan Auth dan Beli Paket—sehingga pembangunan wizard Beli Kartu 6 tahap di akhir Hari 2 menjadi jauh lebih cepat dan minim duplikasi.
+          Komponen responsive dari Landing Page, <code>FormField</code>, <code>OtpInputGroup</code>, <code>Modal</code>, pola <code>Zod</code>, dan <code>invalidatesTags</code> RTK Query sudah matang saat mengerjakan Auth dan Beli Paket—sehingga pembangunan wizard Beli Kartu 6 tahap di tahap akhir menjadi jauh lebih cepat dan minim duplikasi.
         </div>
       </div>
 
@@ -1261,94 +1153,21 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: RUNDOWN 2 HARI ==================== -->
-    <section class="tab-panel" id="tab-rundown" role="tabpanel" aria-labelledby="tabbtn-rundown" tabindex="0" hidden>
-      <div class="rundown-forbidden" id="rundownForbidden">
-        <p class="rundown-forbidden-code" aria-hidden="true">403</p>
-        <h2 id="rundownForbiddenHeading" tabindex="-1">Forbidden Access</h2>
-        <p>Halaman ini khusus trainer. Student tidak perlu membuka bagian ini; silakan lanjut ke materi berikutnya.</p>
-        <form class="rundown-unlock" id="rundownUnlockForm" hidden novalidate>
-          <label for="rundownPassword">Password trainer</label>
-          <input id="rundownPassword" name="rundownPassword" type="password" autocomplete="current-password" aria-describedby="rundownUnlockError" />
-          <p class="rundown-unlock-error" id="rundownUnlockError" role="alert" aria-live="polite"></p>
-          <div class="rundown-unlock-actions">
-            <button class="btn btn-primary" type="submit">Buka Rundown</button>
-            <button class="btn" id="rundownUnlockCancel" type="button">Batal</button>
-          </div>
-        </form>
-      </div>
-      <div id="rundownContent" hidden>
-        <div class="rundown-lock-bar">
-          <button class="btn" id="rundownLockBtn" type="button">Kunci Rundown</button>
-        </div>
-      <div class="section-header">
-        <h2 id="rundownHeading" tabindex="-1">Rundown 2 Hari (09:00 – 18:00 WIB)</h2>
-        <p>Centang setiap sesi setelah selesai dibahas atau dikerjakan. Progress otomatis tersimpan di browser Anda.</p>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:16px;">
-        <div class="card" style="padding:14px 16px;">
-          <span class="pill pill-rose">Evaluasi Hari 1</span>
-          <h3 style="margin:8px 0 4px; font-size:15px;">Daily Paper (17:00 – 17:25)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">15 soal ABCD + 3 esai singkat (laptop ditutup) tentang Landing, responsive, Auth/Logout, Dashboard, dan awal Beli Paket; dilanjutkan review &amp; push worklog hingga 18:00 WIB.</p>
-        </div>
-        <div class="card" style="padding:14px 16px;">
-          <span class="pill pill-indigo">Pembuka Hari 2</span>
-          <h3 style="margin:8px 0 4px; font-size:15px;">Kahoot &amp; Review (09:00 – 09:30)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">10 soal review interaktif tentang Landing, responsive/accessibility, logout/404, acceptance criteria, dan awal Beli Paket, lalu bahas hasil Daily Paper.</p>
-        </div>
-        <div class="card" style="padding:14px 16px;">
-          <span class="pill pill-amber">Penutup Hari 2</span>
-          <h3 style="margin:8px 0 4px; font-size:15px;">Kuis Akhir &amp; Demo (16:15 – 18:00)</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">Kahoot penutup (10–15 soal), demo acceptance end-to-end tim terpilih atau stasiun paralel, dan push worklog akhir. Build sudah dicek pada sesi polishing.</p>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <div class="btn-group" id="dayFilter" role="group" aria-label="Filter hari rundown">
-            <button class="active" data-day="all" type="button" aria-pressed="true">Semua Hari</button>
-            <button data-day="1" type="button" aria-pressed="false">Hari 1</button>
-            <button data-day="2" type="button" aria-pressed="false">Hari 2</button>
-          </div>
-          <div class="btn-group" id="catFilter" style="flex-wrap:wrap;" role="group" aria-label="Filter kategori rundown">
-            <button class="active" data-cat="all" type="button" aria-pressed="true">Semua</button>
-            <button data-cat="materi" type="button" aria-pressed="false">Materi</button>
-            <button data-cat="lab" type="button" aria-pressed="false">Lab / Build</button>
-            <button data-cat="eval" type="button" aria-pressed="false">Kuis / Paper / Evaluasi</button>
-            <button data-cat="ops" type="button" aria-pressed="false">Persiapan / Penutup</button>
-            <button data-cat="break" type="button" aria-pressed="false">Istirahat</button>
-          </div>
-        </div>
-        <div class="search-wrap">
-            <label for="rundownSearch">Cari sesi rundown</label>
-            <input type="search" id="rundownSearch" class="search-input" placeholder="Contoh: Kahoot, Daily Paper, OTP, NIK" autocomplete="off" />
-            <div class="search-meta">
-              <p class="search-status" id="rundownResultStatus" role="status" aria-live="polite">Menampilkan semua sesi.</p>
-              <button class="btn btn-sm" id="rundownReset" type="button">Reset filter</button>
-            </div>
-          </div>
-      </div>
-
-      <div id="rundownContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: TECH STACK & DOCS ==================== -->
+    <!-- ==================== TAB 2: TECH STACK & DOCS ==================== -->
     <section class="tab-panel" id="tab-stack" role="tabpanel" aria-labelledby="tabbtn-stack" tabindex="0" hidden>
       <div class="section-header">
         <h2>Tech Stack &amp; Link Dokumentasi Resmi</h2>
         <p>Semua referensi langsung mengarah ke dokumentasi resmi masing-masing teknologi yang dipakai pada Portal Telco Self-Care.</p>
       </div>
       <div class="card" style="border-color:var(--border-strong);background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 100%);">
-        <h3>Materi pendamping sesi Hari 1 pukul 10:50</h3>
+        <h3>Materi pendamping setup library</h3>
         <p style="color:var(--text-secondary);">Panduan terpisah berisi perintah CLI, file konfigurasi, contoh kode, alasan pemakaian, contoh fitur Portal Telco, dan checkpoint untuk RTK, RTK Query, React Router, React Hook Form + Zod, serta Recharts.</p>
         <a class="btn btn-primary" href="materi-setup-library.html">Buka Materi Install &amp; Konfigurasi Library</a>
       </div>
       <div class="grid-auto" id="techGrid"></div>
     </section>
 
-    <!-- ==================== TAB 4: ATOMIC DESIGN ==================== -->
+    <!-- ==================== TAB 3: ATOMIC DESIGN ==================== -->
     <section class="tab-panel" id="tab-atomic" role="tabpanel" aria-labelledby="tabbtn-atomic" tabindex="0" hidden>
       <div class="section-header">
         <h2>Konsep Atomic Design</h2>
@@ -1413,7 +1232,7 @@
         <h3>Alasan Memilih Atomic Design</h3>
         <div class="grid-2" style="margin-top:10px;">
           <ul style="margin:0; padding-left:20px; font-size:13.8px; color:var(--text-secondary);">
-            <li><strong>Mempercepat Hari 2:</strong> <code>FormField</code>, <code>Button</code>, <code>Modal</code>, dan <code>Alert</code> dari Register/Login langsung dipakai ulang di Redeem Voucher, Profile, dan wizard Beli Kartu.</li>
+            <li><strong>Mempercepat tahap berikutnya:</strong> <code>FormField</code>, <code>Button</code>, <code>Modal</code>, dan <code>Alert</code> dari Register/Login langsung dipakai ulang di Redeem Voucher, Profile, dan wizard Beli Kartu.</li>
             <li><strong>Konsistensi lintas modul:</strong> Perubahan gaya tombol atau pesan error cukup dilakukan di 1 file atom, seluruh portal otomatis seragam.</li>
             <li><strong>State UI konsisten:</strong> Loading, empty, dan error memakai atom/molecule yang sama sehingga pesan, skeleton, dan CTA tidak berubah-ubah antar-modul.</li>
           </ul>
@@ -1520,7 +1339,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: STRUKTUR FOLDER & RTK ==================== -->
+    <!-- ==================== TAB 4: STRUKTUR FOLDER & RTK ==================== -->
     <section class="tab-panel" id="tab-folder" role="tabpanel" aria-labelledby="tabbtn-folder" tabindex="0" hidden>
       <div class="section-header">
         <h2>Struktur Folder Modular + Atomic + RTK</h2>
@@ -1556,7 +1375,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: WIREFRAME BLUEPRINT ==================== -->
+    <!-- ==================== TAB 5: WIREFRAME BLUEPRINT ==================== -->
     <section class="tab-panel" id="tab-wireframe" role="tabpanel" aria-labelledby="tabbtn-wireframe" tabindex="0" hidden>
       <div class="section-header">
         <h2>Blueprint &amp; Wireframe Interaktif</h2>
@@ -1839,7 +1658,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 7: CONTOH KODE & AUDIT ==================== -->
+    <!-- ==================== TAB 6: CONTOH KODE & AUDIT ==================== -->
     <section class="tab-panel" id="tab-code" role="tabpanel" aria-labelledby="tabbtn-code" tabindex="0" hidden>
       <div class="section-header">
         <h2>Contoh Kode Siap Pakai &amp; Checklist Audit Keamanan</h2>
@@ -1849,7 +1668,7 @@
       <div id="codeSnippetsContainer"></div>
 
       <div class="card">
-        <h3>Checklist Audit Keamanan Data Sensitif (Akhir Hari 2)</h3>
+        <h3>Checklist Audit Keamanan Data Sensitif (Tahap Akhir)</h3>
         <div class="table-wrap" style="margin-top:10px;">
           <table>
             <thead>
@@ -1869,14 +1688,13 @@
 
   <footer>
     <div class="container">
-      Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4) · 09:00–18:00 WIB · Urutan: Landing → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu · Diperbarui 2026
+      Roadmap Bootcamp Frontend — Portal Telco Self-Care (v2.4) · Urutan: Landing → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu · Diperbarui 2026
     </div>
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
   <script>
     (function () {
-      const STORAGE_PROGRESS = 'telco_roadmap_v2_4_progress';
       const STORAGE_THEME = 'telco_roadmap_v2_theme';
 
       // ---------- 1. THEME ----------
@@ -1916,186 +1734,7 @@
         });
       });
 
-      // ---------- 3. RUNDOWN DATA ----------
-      const catBadgeClass = {
-        materi: 'pill-blue',
-        lab: 'pill-teal',
-        eval: 'pill-rose',
-        ops: 'pill-indigo',
-        break: 'pill-amber'
-      };
-
-      const rundownData = [
-        // Hari 1 (09:00 – 18:00 WIB)
-        { id: 'd1-1', day: 1, time: '09:00 – 09:50', dur: '50 mnt', cat: 'ops', tag: 'Persiapan', title: 'Kick-off, CLI Interaktif Vite, Tailwind & Cek REST API', detail: 'Bukan boilerplate atau starter custom dari pengajar. Setiap student menjalankan npm create vite@latest tanpa opsi template, lalu menjawab prompt CLI: Project name diisi portal-telco-self-care, framework dipilih React, variant dipilih TypeScript, rolldown-vite experimental dipilih No bila ditanyakan, dan Install with npm and start now dipilih No bila ditanyakan agar Tailwind dipasang dulu. Setelah itu cd portal-telco-self-care, npm install, lalu npm install tailwindcss @tailwindcss/vite. Tambahkan tailwindcss() pada plugins di vite.config.ts dan @import "tailwindcss" di src/index.css, lalu jalankan npm run dev. Student memakai REST API mereka sendiri: baca kontrak endpoint, buat .env.example dan .env lokal berisi VITE_API_BASE_URL, cek base URL dapat dijangkau, dan jangan hardcode URL API di kode. Aturan keamanan: zero sensitive storage. Pemetaan alur utama: Landing Page → Register → Login/Logout → Dashboard → Fitur/Beli Paket → Profile → Beli Kartu.', output: 'Project React + TypeScript dan Tailwind berjalan; kontrak REST API serta VITE_API_BASE_URL terverifikasi' },
-        { id: 'd1-2', day: 1, time: '09:50 – 10:35', dur: '45 mnt', cat: 'materi', tag: 'Materi', title: 'Atomic Design, Struktur Folder, Komponen & Responsive Dasar', detail: 'Pembahasan 5 level Atomic Design (Brad Frost), alasan memilih Atomic dibanding non-atomic, struktur folder modular, lalu membuat atoms dan molecules dasar. Sejak fondasi ini terapkan responsive mobile-first, breakpoint Tailwind, layout tanpa horizontal overflow, label form, focus state, kontras, dan target sentuh minimal 44px.', output: 'Button, Input, Label, Badge, FormField yang responsive dan aksesibel dasar' },
-        { id: 'd1-b1', day: 1, time: '10:35 – 10:50', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
-        { id: 'd1-3', day: 1, time: '10:50 – 11:45', dur: '55 mnt', cat: 'materi', tag: 'Materi', title: 'Install & Konfigurasi RTK, RTK Query, Router, Form dan Chart', detail: 'Install dependency seperlunya: Redux Toolkit, React Redux, React Router, React Hook Form, Zod, dan Recharts. Konfigurasi store.ts, baseApi.ts untuk hit REST API student melalui VITE_API_BASE_URL (injectEndpoints, tagTypes, baseQueryWithReauth), routing Landing/Auth/Dashboard, ProtectedRoute, halaman 404, Shell Layout responsive, dan ErrorBoundary. Panduan CLI, alasan pemakaian, dan checkpoint: materi-setup-library.html', output: 'Store, baseApi, rute publik/protected/404, Shell responsive, dan guard aktif' },
-        { id: 'd1-b2', day: 1, time: '11:45 – 12:45', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
-        { id: 'd1-landing', day: 1, time: '12:45 – 13:30', dur: '45 mnt', cat: 'lab', tag: 'Lab 1', title: 'Landing Page Portal Telco Self-Care', detail: 'Bangun halaman publik berisi hero, pilihan paket, fitur, kuota keluarga, alur Beli SIM, keamanan, serta CTA Register dan Login. Pakai komponen Atomic yang sudah dibuat dan susun ulang layout untuk mobile, bukan sekadar mengecilkan desktop. Acceptance: semua section dan CTA tampil serta mengarah ke rute benar; data paket dari REST API student bila endpoint publik tersedia, dengan loading/error/empty yang jelas; responsive mobile tanpa overflow; heading, label link/tombol, kontras, dan fokus keyboard aksesibel dasar.', output: 'LandingPage responsive dengan CTA Register/Login dan acceptance terpenuhi' },
-        { id: 'd1-4', day: 1, time: '13:30 – 14:00', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Register (Bagian 1 — Form & Validasi)', detail: 'UI registrasi nomor HP, aturan kompleksitas password (refine()), serta integrasi skema Zod + React Hook Form (RegisterForm). Acceptance: validasi nomor/password dan pesan error bekerja sebelum hit REST API student; submit menampilkan loading dan error dari API; form responsive mobile; label, aria-invalid/deskripsi error, dan fokus keyboard aksesibel dasar.', output: 'Form registrasi tervalidasi dan siap integrasi OTP' },
-        { id: 'd1-5', day: 1, time: '14:00 – 14:30', dur: '30 mnt', cat: 'lab', tag: 'Lab 3', title: 'Register (Bagian 2 — OTP & Integrasi REST API)', detail: 'Komponen OtpInputGroup (6 kotak), countdown resend OTP 60 detik, mutasi RTK Query (authApi) ke REST API student, flow positif (200 OK) vs negatif (error 400/429), loading dan error state. Acceptance: request/verify/resend OTP benar-benar hit endpoint kontrak; loading, sukses, error, dan countdown tampil jelas; OTP tidak disimpan; layout responsive mobile; setiap kotak OTP berlabel dan dapat dipakai keyboard secara aksesibel dasar.', output: 'Alur Register → OTP end-to-end melalui REST API student' },
-        { id: 'd1-6', day: 1, time: '14:30 – 15:10', dur: '40 mnt', cat: 'lab', tag: 'Lab 4', title: 'Login, Session, Logout & Guard 404', detail: 'Form Login password & OTP ke REST API student, pengelolaan sesi di authSlice, baseQueryWithReauth / refresh token, logout yang membersihkan state sesi dan cache privat lalu kembali ke Landing/Login, redirect otomatis rute terproteksi, serta halaman 404 untuk URL tidak dikenal. Acceptance: login/logout dan refresh sesi sesuai kontrak API; user belum login tidak dapat membuka Dashboard; URL salah menampilkan 404 dengan jalan kembali; loading/error auth jelas; responsive mobile; tombol logout dan form aksesibel dasar.', output: 'Login, logout, proteksi Dashboard, dan halaman 404 aktif' },
-        { id: 'd1-7', day: 1, time: '15:10 – 15:50', dur: '40 mnt', cat: 'lab', tag: 'Lab 5', title: 'Dashboard (Grafik & Multi-MSISDN)', detail: 'Ringkasan kuota/pulsa dan paket aktif dari REST API student, grafik pemakaian data 7 hari (Recharts), skeleton loading per section, serta switching multi-MSISDN beserta pembaruan cache RTK Query. Acceptance: data berubah mengikuti nomor aktif; loading/error/empty per section tampil tanpa mengosongkan seluruh halaman; grafik punya ringkasan teks/tabel; responsive mobile; kontrol nomor dan status aksesibel dasar.', output: 'DashboardPage dinamis per nomor dengan acceptance terpenuhi' },
-        { id: 'd1-b3', day: 1, time: '15:50 – 16:05', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd1-8', day: 1, time: '16:05 – 17:00', dur: '55 mnt', cat: 'lab', tag: 'Lab 6', title: 'Katalog, Compare, Favorit & Mulai Beli Paket', detail: 'Daftar katalog paket dari REST API student, filter URL (useSearchParams) & debounce search, perbandingan maks. 3 paket (compareSlice), ComparisonTable (harga/GB), Optimistic Update toggle favorit (onQueryStarted + patch.undo()), lalu mulai alur beli paket: pilih paket, tampilkan ringkasan checkout, dan arahkan ke pilihan pembayaran Dompet/QRIS/VA/CC yang diselesaikan Hari 2. Acceptance: katalog/filter/compare/favorit bekerja dan paket terpilih terbawa ke ringkasan checkout; loading/error/empty katalog jelas; rollback favorit saat API gagal; responsive mobile; status terpilih/favorit tidak hanya dibedakan warna dan kontrol aksesibel dasar.', output: 'PackageCatalogPage interaktif dan checkout beli paket siap dilanjutkan' },
-        { id: 'd1-9', day: 1, time: '17:00 – 17:25', dur: '25 mnt', cat: 'eval', tag: 'Daily Paper', title: 'Daily Paper — Evaluasi Hari 1', detail: '15 soal pilihan ganda (ABCD) + 3 esai singkat (laptop ditutup): evaluasi setup CLI interaktif Vite, kontrak REST API/env, Atomic Design, responsive/accessibility dasar, Landing Page, RTK Query, ProtectedRoute, Auth/OTP, logout/404, Multi-MSISDN, Optimistic Update, awal alur Beli Paket, dan acceptance criteria.', output: 'Lembar Daily Paper terkumpul' },
-        { id: 'd1-10', day: 1, time: '17:25 – 17:50', dur: '25 mnt', cat: 'eval', tag: 'Review', title: 'Pembahasan Cepat, Acceptance Checkpoint & Q&A Hari 1', detail: 'Review hasil evaluasi, cek acceptance Landing/Auth/Dashboard/Katalog, konsistensi Atomic/modular & tagTypes RTK Query, kendala hit REST API student, serta preview penyelesaian Beli Paket Hari 2.', output: 'Acceptance checkpoint Hari 1 terverifikasi' },
-        { id: 'd1-11', day: 1, time: '17:50 – 18:00', dur: '10 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup & Push Worklog Hari 1', detail: 'Commit progres ke repository masing-masing, tulis & push worklog harian, serta pastikan environment dan REST API siap untuk Hari 2.', output: 'Worklog & repo Hari 1 ter-push' },
-
-        // Hari 2 (09:00 – 18:00 WIB)
-        { id: 'd2-1', day: 2, time: '09:00 – 09:30', dur: '30 mnt', cat: 'eval', tag: 'Kahoot', title: 'Kahoot & Review Hari 1', detail: 'Kuis interaktif Kahoot (10 soal review) + bahas cepat hasil Daily Paper kemarin & cek kendala Landing Page, responsive/accessibility, Auth/OTP, logout/404, Multi-MSISDN, Optimistic Update, awal Beli Paket, dan acceptance criteria.', output: 'Hasil Kahoot & kesiapan kelas Hari 2' },
-        { id: 'd2-2', day: 2, time: '09:30 – 10:20', dur: '50 mnt', cat: 'lab', tag: 'Lab 1', title: 'Dompet Pulsa & Selesaikan Beli Paket / Checkout', detail: 'Saldo dompet pulsa (Intl.NumberFormat) dan penyelesaian checkout paket yang dipilih Hari 1 melalui REST API student: pembayaran Dompet/QRIS/VA/CC (z.discriminatedUnion), status pembayaran, invalidasi cache agar paket aktif, kuota, saldo, dan Dashboard terbarui, serta riwayat transaksi/struk seperlunya. Acceptance: paket terpilih, total, metode, dan status pembayaran konsisten; sukses mengubah paket aktif dan data Dashboard; gagal/pending memberi jalan lanjut atau coba lagi; loading/error/empty riwayat jelas; responsive mobile; form pembayaran dan status aksesibel dasar tanpa menyimpan data kartu.', output: 'Beli paket selesai end-to-end, WalletPage dan checkout terintegrasi' },
-        { id: 'd2-b1', day: 2, time: '10:20 – 10:35', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break', detail: 'Istirahat singkat', output: '—', isBreak: true },
-        { id: 'd2-3', day: 2, time: '10:35 – 11:05', dur: '30 mnt', cat: 'lab', tag: 'Lab 2', title: 'Fitur (Bagian 3 — Redeem Voucher)', detail: 'Form redeem memakai ulang FormField + Zod, mutasi RTK Query ke REST API student dengan invalidasi tag Balance, Quota & Transactions agar Dashboard otomatis terbarui. Acceptance: voucher valid/invalid memberi hasil yang benar; saldo/kuota/riwayat terbarui setelah sukses; loading dan error tampil jelas; responsive mobile; label, pesan hasil, dan fokus aksesibel dasar.', output: 'RedeemVoucherPage terintegrasi dan acceptance terpenuhi' },
-        { id: 'd2-4', day: 2, time: '11:05 – 12:00', dur: '55 mnt', cat: 'lab', tag: 'Lab 3', title: 'Profile & Kuota Keluarga', detail: 'Pre-fill edit profil pelanggan (reset()), modal ubah password, NIK masking, serta CRUD anggota & alokasi kuota keluarga melalui REST API student (reuse komponen modal/form). Acceptance: profil dan alokasi tersimpan lalu tampil kembali dari API; total alokasi tidak melebihi kuota bersama; loading/error/empty anggota jelas; responsive mobile; modal dapat ditutup keyboard, label dan status aksesibel dasar, NIK tetap termasking.', output: 'ProfilePage & FamilyQuotaManager terintegrasi' },
-        { id: 'd2-b2', day: 2, time: '12:00 – 13:00', dur: '60 mnt', cat: 'break', tag: 'Istirahat', title: 'ISHOMA', detail: 'Istirahat, salat & makan siang', output: '—', isBreak: true },
-        { id: 'd2-5', day: 2, time: '13:00 – 14:30', dur: '90 mnt', cat: 'lab', tag: 'Lab 4', title: 'Beli Kartu (Wizard 6 Tahap Fisik / eSIM)', detail: 'CheckoutWizardLayout, simCheckoutDraft (non-sensitif), route guard antar-step, hold timer 10 menit (holdExpiresAt + cleanup), pilih tipe SIM & nomor, alamat, checkout QRIS/VA/CC melalui REST API student, hingga timeline pelacakan resi 5 stage (OrderProgressStepper) & QR eSIM. Acceptance: user tidak dapat melompat ke step yang belum valid; pilihan nomor/paket/alamat/metode konsisten sampai checkout; status order/resi atau QR eSIM tampil dari API; loading/error/empty pilihan nomor dan status jelas; responsive mobile; stepper, form, dan tombol aksesibel dasar.', output: 'BuySimWizardPage tahap 1–5 dengan acceptance terpenuhi' },
-        { id: 'd2-6', day: 2, time: '14:30 – 15:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 5', title: 'Aktivasi NIK & Audit Keamanan Storage', detail: 'Form aktivasi NIK/KK 16 digit & ICCID (tahap 6) melalui REST API student + audit memastikan NIK/KK, CVV, nomor kartu, OTP & password tidak tersimpan di localStorage, sessionStorage, Redux persist, atau console log. Acceptance: aktivasi valid/invalid memberi hasil benar dari API; data sensitif tidak ditemukan di storage/log; loading dan error tampil jelas; responsive mobile; label, deskripsi format, dan pesan error aksesibel dasar.', output: 'Wizard lengkap & lolos audit storage' },
-        { id: 'd2-b3', day: 2, time: '15:15 – 15:30', dur: '15 mnt', cat: 'break', tag: 'Istirahat', title: 'Coffee Break / Ashar', detail: 'Istirahat sore', output: '—', isBreak: true },
-        { id: 'd2-7', day: 2, time: '15:30 – 16:15', dur: '45 mnt', cat: 'lab', tag: 'Lab 6', title: 'Polishing Responsive, Acceptance & Build Check', detail: 'Audit acceptance setiap lab: fungsi utama, hit REST API student, loading/error/empty, responsive mobile, dan aksesibilitas dasar (label, fokus keyboard, kontras, target sentuh). Perbaiki temuan prioritas, lengkapi skeleton/empty CTA/error coba lagi per section, lalu akhiri dengan npm run build dan perbaiki error build yang muncul. Acceptance: checklist lab utama lolos atau sisa gap tercatat jelas; tidak ada horizontal overflow mobile; label/fokus/kontras aksesibel dasar; build lolos.', output: 'Acceptance utama terverifikasi, UX rapi, dan build lolos' },
-        { id: 'd2-8', day: 2, time: '16:15 – 16:45', dur: '30 mnt', cat: 'eval', tag: 'Kahoot Akhir', title: 'Kuis Akhir (Kahoot / Evaluasi Bootcamp)', detail: 'Kuis kilat Kahoot penutup (10–15 soal mencakup Landing Page, responsive/accessibility, logout/404, alur Beli Paket, Dompet Pulsa, Zod Discriminated Union, Wizard Beli Kartu, Security Storage, Loading/Empty/Error State, dan acceptance criteria) + refleksi singkat materi 2 hari.', output: 'Skor evaluasi akhir terkumpul' },
-        { id: 'd2-9', day: 2, time: '16:45 – 17:45', dur: '60 mnt', cat: 'eval', tag: 'Demo & Audit', title: 'Demo End-to-End & Audit Acceptance Akhir', detail: 'Build sudah dicek pada sesi polishing, jadi sesi ini fokus demo acceptance dan audit checklist keamanan. Agar 60 menit realistis, gunakan demo tim terpilih di depan kelas atau stasiun demo paralel per kelompok, masing-masing menunjukkan Landing Page → Register → Login → Dashboard → Beli Paket → Profile → Beli Kartu → Logout, termasuk satu loading/error/empty state dan tampilan mobile.', output: 'Demo acceptance selesai dan audit akhir tercatat' },
-        { id: 'd2-10', day: 2, time: '17:45 – 18:00', dur: '15 mnt', cat: 'ops', tag: 'Penutup', title: 'Penutup, Dokumentasi & Push Worklog Akhir', detail: 'Commit final, push worklog Hari 2 ke repository, pengumuman pemenang Kahoot, dan sesi penutupan bootcamp.', output: 'Repo & worklog akhir terkumpul' }
-      ];
-
-      let progressState = {};
-      try {
-        progressState = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || '{}') || {};
-      } catch (e) { progressState = {}; }
-
-      function saveProgress() {
-        localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(progressState));
-      }
-
-      function updateOverallProgress() {
-        const trackable = rundownData.filter((s) => !s.isBreak);
-        const done = trackable.filter((s) => !!progressState[s.id]).length;
-        const pct = trackable.length ? Math.round((done / trackable.length) * 100) : 0;
-        document.getElementById('overallProgressText').textContent = `${done} / ${trackable.length} (${pct}%)`;
-        document.getElementById('overallProgressBar').style.width = pct + '%';
-      }
-
-      let activeDayFilter = 'all';
-      let activeCatFilter = 'all';
-      let rundownQuery = '';
-
-      function renderRundown() {
-        const container = document.getElementById('rundownContainer');
-        const q = rundownQuery.trim().toLowerCase();
-        const days = activeDayFilter === 'all' ? [1, 2] : [Number(activeDayFilter)];
-        let html = '';
-
-        days.forEach((day) => {
-          const items = rundownData.filter((s) => {
-            const matchDay = s.day === day;
-            const matchCat = activeCatFilter === 'all' || s.cat === activeCatFilter;
-            const matchQ = !q ||
-              s.title.toLowerCase().includes(q) ||
-              s.detail.toLowerCase().includes(q) ||
-              s.output.toLowerCase().includes(q) ||
-              s.tag.toLowerCase().includes(q);
-            return matchDay && matchCat && matchQ;
-          });
-          const allDayTrackable = rundownData.filter((s) => s.day === day && !s.isBreak);
-          const dayDone = allDayTrackable.filter((s) => !!progressState[s.id]).length;
-          const dayPct = allDayTrackable.length ? Math.round((dayDone / allDayTrackable.length) * 100) : 0;
-
-          const dayLabel = day === 1
-            ? 'Hari 1 — Fondasi Responsive, Landing, Auth/Logout, Dashboard, Beli Paket & Daily Paper'
-            : 'Hari 2 — Kahoot, Selesaikan Beli Paket, Profile, Beli Kartu, Acceptance & Evaluasi Akhir';
-
-          html += `
-            <div class="day-banner">
-              <h3>${dayLabel}</h3>
-              <div class="mini-progress">
-                <span>${dayDone}/${allDayTrackable.length} sesi (${dayPct}%)</span>
-                <div class="mini-bar"><div class="mini-fill" style="width:${dayPct}%"></div></div>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="check-cell">✓</th>
-                    <th>Jam (WIB)</th>
-                    <th>Durasi</th>
-                    <th>Kategori</th>
-                    <th>Sesi &amp; Pembahasan</th>
-                    <th>Output / Fokus</th>
-                  </tr>
-                </thead>
-                <tbody>
-          `;
-
-          if (!items.length) {
-            html += `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Tidak ada sesi yang cocok dengan filter atau pencarian.</td></tr>`;
-          } else {
-            items.forEach((s) => {
-              if (s.isBreak) {
-                html += `<tr class="break-row"><td class="check-cell">☕</td><td class="time-badge" style="color:var(--text-muted);">${s.time}</td><td>${s.dur}</td><td><span class="pill pill-amber">${s.tag}</span></td><td colspan="2">${s.title} — ${s.detail}</td></tr>`;
-              } else {
-                const checked = !!progressState[s.id];
-                const badgeCls = catBadgeClass[s.cat] || 'pill-blue';
-                html += `
-                  <tr class="${checked ? 'done-row' : ''}">
-                    <td class="check-cell"><input type="checkbox" class="session-check" data-id="${s.id}" ${checked ? 'checked' : ''} aria-label="Tandai ${s.title}" /></td>
-                    <td class="time-badge">${s.time}</td>
-                    <td style="white-space:nowrap;">${s.dur}</td>
-                    <td style="white-space:nowrap;"><span class="pill ${badgeCls}">${s.tag}</span></td>
-                    <td><strong class="session-title">${s.title}</strong><div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${s.detail}</div></td>
-                    <td style="font-size:12.5px;">${s.output}</td>
-                  </tr>
-                `;
-              }
-            });
-          }
-
-          html += `</tbody></table></div>`;
-        });
-
-        container.innerHTML = html;
-        container.querySelectorAll('.session-check').forEach((chk) => {
-          chk.addEventListener('change', (e) => {
-            progressState[e.target.dataset.id] = e.target.checked;
-            saveProgress();
-            updateOverallProgress();
-            renderRundown();
-          });
-        });
-      }
-
-      document.querySelectorAll('#catFilter button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#catFilter button').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeCatFilter = btn.dataset.cat;
-          renderRundown();
-        });
-      });
-
-      document.querySelectorAll('#dayFilter button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#dayFilter button').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeDayFilter = btn.dataset.day;
-          renderRundown();
-        });
-      });
-      document.getElementById('rundownSearch').addEventListener('input', (e) => {
-        rundownQuery = e.target.value;
-        renderRundown();
-      });
-      document.getElementById('resetProgress').addEventListener('click', () => {
-        if (confirm('Reset semua checklist progress di rundown?')) {
-          progressState = {};
-          saveProgress();
-          updateOverallProgress();
-          renderRundown();
-        }
-      });
-
-      // ---------- 4. TECH STACK ----------
+      // ---------- 3. TECH STACK ----------
       const techStack = [
         { name: 'React', cat: 'UI Library', pill: 'pill-blue', desc: 'Membangun antarmuka berbasis komponen modular & Atomic Design di seluruh portal.', url: 'https://react.dev', label: 'react.dev' },
         { name: 'Vite', cat: 'Build Tool', pill: 'pill-indigo', desc: 'Dev server super cepat dengan HMR serta bundling production yang optimal.', url: 'https://vite.dev', label: 'vite.dev' },
@@ -2124,7 +1763,7 @@
         </div>
       `).join('');
 
-      // ---------- 5. FOLDER TREE ----------
+      // ---------- 4. FOLDER TREE ----------
       const folderData = {
         name: 'src/',
         comment: 'Root source Portal Telco Self-Care',
@@ -2264,7 +1903,7 @@
         treeEl.querySelectorAll('.tree-children').forEach((c, idx) => { if (idx > 0) c.classList.add('collapsed'); });
       });
 
-      // ---------- 6. WIREFRAMES ----------
+      // ---------- 5. WIREFRAMES ----------
       document.querySelectorAll('#wfTabs .wf-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.wf;
@@ -2416,7 +2055,7 @@
       document.getElementById('wizPrev').addEventListener('click', () => { if (currentWiz > 0) { currentWiz--; renderWizard(); } });
       document.getElementById('wizNext').addEventListener('click', () => { if (currentWiz < wizardSteps.length - 1) { currentWiz++; renderWizard(); } });
 
-      // ---------- 7. CODE SNIPPETS ----------
+      // ---------- 6. CODE SNIPPETS ----------
       const snippets = [
         {
           file: 'Setup project dengan CLI interaktif Vite',
@@ -2624,9 +2263,6 @@ export function ProtectedRoute() {
         });
       });
 
-      // Initial render
-      updateOverallProgress();
-      renderRundown();
     })();
   </script>
 
@@ -2675,7 +2311,7 @@ export function ProtectedRoute() {
       setupTabs('wfTabs', '#wfTabs .wf-tab', '.wf-panel', 'wf', 'wf-', false);
       function openHash() {
         var value = window.location.hash.replace('#', '');
-        var button = mainTabs.buttons.filter(function (item) { return item.dataset.tab === value; })[0];
+        var button = mainTabs.buttons.filter(function (item) { return item.dataset.tab === value; })[0] || mainTabs.buttons[0];
         if (button && !button.classList.contains('active')) button.click();
       }
       window.addEventListener('hashchange', openHash); openHash();
@@ -2685,7 +2321,7 @@ export function ProtectedRoute() {
           button.setAttribute('aria-pressed', String(button.classList.contains('active') || button.classList.contains('selected')));
         });
       }
-      ['#dayFilter button', '#catFilter button', '#loginModeSwitch button', '#walletPayMethods .pay-method'].forEach(function (selector) {
+      ['#loginModeSwitch button', '#walletPayMethods .pay-method'].forEach(function (selector) {
         syncPressed(selector);
         document.querySelectorAll(selector).forEach(function (button) {
           button.addEventListener('click', function () { window.setTimeout(function () { syncPressed(selector); }, 0); });
@@ -2723,34 +2359,6 @@ export function ProtectedRoute() {
       syncTheme();
       new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-      var progressText = document.getElementById('overallProgressText');
-      var progress = document.getElementById('overallProgress');
-      function syncProgress() {
-        var match = progressText.textContent.match(/\((\d+)%\)/);
-        if (match) progress.setAttribute('aria-valuenow', match[1]);
-      }
-      syncProgress();
-      new MutationObserver(syncProgress).observe(progressText, { childList: true, characterData: true, subtree: true });
-
-      var search = document.getElementById('rundownSearch');
-      var status = document.getElementById('rundownResultStatus');
-      var container = document.getElementById('rundownContainer');
-      function syncSearchStatus() {
-        var rows = Array.prototype.slice.call(container.querySelectorAll('tbody tr')).filter(function (row) {
-          return row.textContent.indexOf('Tidak ada sesi yang cocok') === -1;
-        });
-        status.textContent = rows.length ? 'Menampilkan ' + rows.length + ' sesi.' : 'Tidak ada sesi yang cocok. Reset filter untuk melihat semua sesi.';
-      }
-      syncSearchStatus();
-      new MutationObserver(syncSearchStatus).observe(container, { childList: true, subtree: true });
-      document.getElementById('rundownReset').addEventListener('click', function () {
-        search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true }));
-        var day = document.querySelector('#dayFilter [data-day="all"]');
-        var category = document.querySelector('#catFilter [data-cat="all"]');
-        if (day) day.click(); if (category) category.click();
-        announce('Filter rundown direset.');
-      });
-
       document.querySelectorAll('.wf-label').forEach(function (label, index) {
         var field = label.parentElement ? label.parentElement.querySelector('input, select, textarea') : null;
         if (!field) return;
@@ -2781,156 +2389,5 @@ export function ProtectedRoute() {
     })();
   </script>
 
-  <script>
-    (function () {
-      // Client-side display gate for the trainer rundown. This is not server
-      // security: the rundown markup still ships with the page.
-      var EXPECTED_HASH = '248a58b769539353c8461859852e1767942c6d846b0dd422f91b802544a37db3';
-      var STORAGE_KEY = 'trainer_rundown_unlocked';
-      var panel = document.getElementById('tab-rundown');
-      var forbidden = document.getElementById('rundownForbidden');
-      var content = document.getElementById('rundownContent');
-      var form = document.getElementById('rundownUnlockForm');
-      var input = document.getElementById('rundownPassword');
-      var error = document.getElementById('rundownUnlockError');
-      var cancelBtn = document.getElementById('rundownUnlockCancel');
-      var lockBtn = document.getElementById('rundownLockBtn');
-      var forbiddenHeading = document.getElementById('rundownForbiddenHeading');
-      var rundownHeading = document.getElementById('rundownHeading');
-      if (!panel || !forbidden || !content || !form || !input) return;
-
-      function isUnlocked() {
-        try { return window.sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
-      }
-      function applyState() {
-        var unlocked = isUnlocked();
-        forbidden.hidden = unlocked;
-        content.hidden = !unlocked;
-        document.body.classList.toggle('rundown-locked', !unlocked);
-        if (unlocked) { form.hidden = true; }
-      }
-      function openForm() {
-        form.hidden = false;
-        error.textContent = '';
-        input.removeAttribute('aria-invalid');
-        input.focus();
-        input.select();
-      }
-      function closeForm(refocus) {
-        form.hidden = true;
-        input.value = '';
-        error.textContent = '';
-        input.removeAttribute('aria-invalid');
-        if (refocus) forbiddenHeading.focus();
-      }
-
-      // SHA-256 fallback for contexts without crypto.subtle (e.g. some
-      // local-file setups). Compares against the same digest; the password
-      // itself is never stored in this file.
-      function sha256Hex(ascii) {
-        function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
-        var maxWord = Math.pow(2, 32), result = '';
-        var words = [], asciiBitLength = ascii.length * 8;
-        var hash = sha256Hex.h = sha256Hex.h || [], k = sha256Hex.k = sha256Hex.k || [];
-        var primeCounter = k.length, isComposite = {};
-        for (var candidate = 2; primeCounter < 64; candidate++) {
-          if (!isComposite[candidate]) {
-            for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
-          }
-        }
-        ascii += '\x80';
-        while (ascii.length % 64 - 56) ascii += '\x00';
-        for (var i = 0; i < ascii.length; i++) {
-          var j = ascii.charCodeAt(i);
-          if (j >> 8) return null; // ASCII only; caller encodes first
-          words[i >> 2] |= j << ((3 - i) % 4) * 8;
-        }
-        words[words.length] = (asciiBitLength / maxWord) | 0;
-        words[words.length] = asciiBitLength;
-        for (var j = 0; j < words.length;) {
-          var w = words.slice(j, j += 16), oldHash = hash;
-          hash = hash.slice(0, 8);
-          for (var i = 0; i < 64; i++) {
-            var w15 = w[i - 15], w2 = w[i - 2];
-            var a = hash[0], e = hash[4];
-            var temp1 = hash[7]
-              + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
-              + ((e & hash[5]) ^ ((~e) & hash[6]))
-              + k[i]
-              + (w[i] = (i < 16) ? w[i] : (
-                  w[i - 16]
-                  + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
-                  + w[i - 7]
-                  + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
-                ) | 0);
-            var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
-              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash = [(temp1 + temp2) | 0].concat(hash);
-            hash[4] = (hash[4] + temp1) | 0;
-          }
-          for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-        }
-        for (var i = 0; i < 8; i++) {
-          for (var j = 3; j + 1; j--) {
-            var b = (hash[i] >> (j * 8)) & 255;
-            result += ((b < 16) ? '0' : '') + b.toString(16);
-          }
-        }
-        return result;
-      }
-      function utf8Bytes(str) {
-        return unescape(encodeURIComponent(str));
-      }
-      function hashPassword(value) {
-        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-          return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)).then(function (buf) {
-            return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-              return ('0' + b.toString(16)).slice(-2);
-            }).join('');
-          }).catch(function () { return sha256Hex(utf8Bytes(value)); });
-        }
-        return Promise.resolve(sha256Hex(utf8Bytes(value)));
-      }
-
-      document.addEventListener('keydown', function (event) {
-        var isFind = (event.ctrlKey || event.metaKey) && !event.altKey &&
-          typeof event.key === 'string' && event.key.toLowerCase() === 'f';
-        if (!isFind) return;
-        if (!panel.classList.contains('active') || isUnlocked()) return;
-        event.preventDefault();
-        openForm();
-      });
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        hashPassword(input.value).then(function (digest) {
-          if (digest === EXPECTED_HASH) {
-            try { window.sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
-            closeForm(false);
-            applyState();
-            rundownHeading.focus();
-          } else {
-            error.textContent = 'Password salah. Rundown tetap terkunci.';
-            input.setAttribute('aria-invalid', 'true');
-            input.focus();
-            input.select();
-          }
-        });
-      });
-      form.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') { event.preventDefault(); closeForm(true); }
-      });
-      cancelBtn.addEventListener('click', function () { closeForm(true); });
-      lockBtn.addEventListener('click', function () {
-        try { window.sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        applyState();
-        forbiddenHeading.focus();
-      });
-
-      applyState();
-    })();
-  </script>
 </body>
 </html>

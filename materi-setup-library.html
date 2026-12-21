@@ -147,10 +147,10 @@
   <header class="hero">
     <div class="container">
       <nav class="back-row" aria-label="Kembali ke materi utama">
-        <a class="back-link" href="index.html#rundown">Kembali ke Rundown</a>
+        <a class="back-link" href="index.html#overview">Kembali ke Overview</a>
         <a class="back-link" href="index.html#stack">Kembali ke Tech Stack</a>
       </nav>
-      <p class="session-label">Hari 1, 10:50 sampai 11:45 WIB</p>
+      <p class="session-label">Materi pendamping setup library</p>
       <h1>Install dan Konfigurasi RTK, RTK Query, Router, Form, dan Chart</h1>
       <p class="hero-lead">Panduan ini dipakai saat membangun fondasi Portal Telco Self-Care. Setiap library dijelaskan dari perintah install, file konfigurasi, alasan pemakaian, contoh fitur, sampai kondisi ketika library tersebut belum perlu dipakai.</p>
       <div class="hero-grid" aria-label="Ringkasan sesi">
@@ -230,7 +230,7 @@
         </div>
         <p class="muted">RTK Query tidak muncul sebagai package terpisah karena sudah termasuk Redux Toolkit. Import-nya berasal dari <code>@reduxjs/toolkit/query/react</code>.</p>
       </div>
-      <div class="timeline" aria-label="Estimasi waktu sesi 55 menit">
+      <div class="timeline" aria-label="Urutan pengerjaan setup library">
         <div class="time-step"><b>0 sampai 5 menit</b><span>Install gabungan dan cek package.json</span></div>
         <div class="time-step"><b>5 sampai 14 menit</b><span>RTK dan store</span></div>
         <div class="time-step"><b>14 sampai 25 menit</b><span>RTK Query dan baseApi</span></div>
@@ -401,7 +401,7 @@ createRoot(document.getElementById('root')!).render(
             <ul>
               <li>Status login untuk <code>ProtectedRoute</code>.</li>
               <li>MSISDN aktif untuk Dashboard, Katalog, Wallet, dan Profile.</li>
-              <li>Daftar compare paket pada sesi Katalog Hari 1.</li>
+              <li>Daftar compare paket pada fitur Katalog.</li>
             </ul>
           </article>
           <article class="decision">
@@ -747,8 +747,8 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           <article class="decision">
             <h3>Kapan dipakai di Portal Telco?</h3>
             <ul>
-              <li>Register dan Login pada Hari 1.</li>
-              <li>Redeem voucher dan edit Profile pada Hari 2.</li>
+              <li>Register dan Login.</li>
+              <li>Redeem voucher dan edit Profile.</li>
               <li>Alamat, checkout, dan aktivasi NIK/KK pada wizard Beli Kartu.</li>
             </ul>
           </article>
@@ -894,7 +894,7 @@ export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
 
   <footer>
     <div class="container">
-      <p>Materi pendamping Portal Telco Self-Care. Kembali ke <a href="index.html#rundown">Rundown 2 Hari</a> atau <a href="index.html#stack">Tech Stack dan Dokumentasi</a>.</p>
+      <p>Materi pendamping Portal Telco Self-Care. Kembali ke <a href="index.html#overview">Overview dan Flow</a> atau <a href="index.html#stack">Tech Stack dan Dokumentasi</a>.</p>
     </div>
   </footer>
   <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
