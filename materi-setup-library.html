@@ -148,7 +148,7 @@
     <div class="container">
       <nav class="back-row" aria-label="Kembali ke materi utama">
         <a class="back-link" href="index.html#overview">Kembali ke Overview</a>
-        <a class="back-link" href="index.html#stack">Kembali ke Tech Stack</a>
+        <a class="back-link" href="index.html#integration">Kembali ke Integrasi API</a>
       </nav>
       <p class="session-label">Materi pendamping setup library</p>
       <h1>Install dan Konfigurasi RTK, RTK Query, Router, Form, dan Chart</h1>
@@ -399,7 +399,7 @@ createRoot(document.getElementById('root')!).render(
           <article class="decision">
             <h3>Kapan dipakai di Portal Telco?</h3>
             <ul>
-              <li>Status login untuk <code>ProtectedRoute</code>.</li>
+              <li>State UI autentikasi bila diperlukan; <code>ProtectedRoute</code> mengecek session API.</li>
               <li>MSISDN aktif untuk Dashboard, Katalog, Wallet, dan Profile.</li>
               <li>Daftar compare paket pada fitur Katalog.</li>
             </ul>
@@ -432,89 +432,72 @@ createRoot(document.getElementById('root')!).render(
 npm install @reduxjs/toolkit react-redux</code></pre>
         </div>
         <h3>Konfigurasi baseApi</h3>
-        <p>Buat <code>src/app/baseApi.ts</code>. Frontend hit REST API student sendiri sesuai kontrak endpoint. Buat <code>.env.example</code> dan <code>.env</code> lokal berisi <code>VITE_API_BASE_URL</code>; file ini menjadi pintu tunggal untuk base URL dari env tersebut, cookie sesi, tag cache, endpoint per fitur, dan percobaan refresh sesi saat API mengembalikan 401. Jangan hardcode URL API.</p>
+        <p>Buat <code>src/app/baseApi.ts</code>. Frontend hit REST API student sendiri sesuai kontrak endpoint. Buat <code>.env.example</code> dan <code>.env</code> lokal berisi <code>VITE_API_BASE_URL</code>; file ini menjadi pintu tunggal untuk base URL dari env tersebut, cookie sesi, tag cache, endpoint per fitur, dan unwrapping response envelope; 401 ditangani session guard. Jangan hardcode URL API.</p>
         <div class="code-card">
           <div class="code-head"><span>src/app/baseApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-base-api">Copy kode</button></div>
           <pre><code class="language-typescript" id="code-base-api">import {
-  createApi,
-  fetchBaseQuery,
-  type BaseQueryFn,
-  type FetchArgs,
-  type FetchBaseQueryError,
-} from '@reduxjs/toolkit/query/react';
+  createApi, fetchBaseQuery,
+  type BaseQueryFn, type FetchArgs, type FetchBaseQueryError,
+} from &#x27;@reduxjs/toolkit/query/react&#x27;;
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_API_BASE_URL,
-  credentials: 'include',
+  baseUrl: import.meta.env.VITE_API_BASE_URL ?? &#x27;/api/v1&#x27;,
+  credentials: &#x27;include&#x27;,
 });
 
-const baseQueryWithReauth: BaseQueryFn&lt;
-  string | FetchArgs,
-  unknown,
-  FetchBaseQueryError
-&gt; = async (args, api, extraOptions) =&gt; {
-  let result = await rawBaseQuery(args, api, extraOptions);
-
-  if (result.error?.status === 401) {
-    const refresh = await rawBaseQuery(
-      { url: '/auth/refresh', method: 'POST' },
-      api,
-      extraOptions,
-    );
-
-    if (!refresh.error) {
-      result = await rawBaseQuery(args, api, extraOptions);
+const envelopeBaseQuery: BaseQueryFn&lt;string | FetchArgs, unknown, FetchBaseQueryError&gt; =
+  async (args, api, extraOptions) =&gt; {
+    const result = await rawBaseQuery(args, api, extraOptions);
+    if (result.error) return result;
+    const body = result.data;
+    if (typeof body === &#x27;object&#x27; &amp;&amp; body !== null &amp;&amp;
+        &#x27;status&#x27; in body &amp;&amp; &#x27;data&#x27; in body) {
+      if (body.status === &#x27;successfully&#x27;) return { data: body.data, meta: result.meta };
+      return { error: { status: &#x27;CUSTOM_ERROR&#x27;, error: &#x27;API returned failed&#x27;, data: body } };
     }
-  }
-
-  return result;
-};
+    return result; // API lain mungkin tidak memakai envelope.
+  };
 
 export const baseApi = createApi({
-  reducerPath: 'api',
-  baseQuery: baseQueryWithReauth,
-  tagTypes: [
-    'Profile',
-    'Quota',
-    'Balance',
-    'Packages',
-    'Transactions',
-    'FamilyMembers',
-    'SimOrder',
-  ],
+  reducerPath: &#x27;api&#x27;,
+  baseQuery: envelopeBaseQuery,
+  tagTypes: [&#x27;Profile&#x27;, &#x27;Quota&#x27;, &#x27;Balance&#x27;, &#x27;Packages&#x27;,
+    &#x27;Transactions&#x27;, &#x27;FamilyMembers&#x27;, &#x27;SimOrder&#x27;],
   endpoints: () =&gt; ({}),
 });</code></pre>
         </div>
-        <p class="muted">Contoh refresh di atas mengasumsikan kontrak API menyediakan <code>POST /auth/refresh</code> dengan HttpOnly cookie. Jika kontrak REST API student memakai endpoint lain, sesuaikan URL-nya dan jangan menyimpan refresh token di browser storage.</p>
+        <p class="muted">Mutation auth boleh membawa credential sementara dalam request; jangan persist cache mutation atau log action/payload, dan nonaktifkan Redux DevTools pada produksi. Untuk payload sensitif pilih fetch langsung bila tidak membutuhkan cache. Backend Java trainer memakai session cookie dan tidak memiliki /auth/refresh. Periksa GET /auth/session; 401 → autentikasi ulang, 403 → tidak berhak. Ini guard UX, bukan pengganti authorization backend. Untuk cookie production gunakan HTTPS, HttpOnly, Secure, SameSite sesuai arsitektur dan perlindungan CSRF.</p>
         <h3>Tambahkan endpoint per fitur dengan injectEndpoints</h3>
         <div class="code-card">
           <div class="code-head"><span>src/features/auth/api/authApi.ts</span><button class="copy-btn" type="button" data-copy-target="code-auth-api">Copy kode</button></div>
-          <pre><code class="language-typescript" id="code-auth-api">import { baseApi } from '@/app/baseApi';
-
-type RequestOtpBody = { msisdn: string };
-type VerifyOtpBody = { msisdn: string; otp: string };
-
+          <pre><code class="language-typescript" id="code-auth-api">import { baseApi } from &#x27;@/app/baseApi&#x27;;
+type Session = { name: string; msisdn: string };
+type LoginInput = { msisdn: string; password?: string; otp?: string };
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) =&gt; ({
-    requestOtp: builder.mutation&lt;{ message: string }, RequestOtpBody&gt;({
-      query: (body) =&gt; ({
-        url: '/auth/register/request-otp',
-        method: 'POST',
-        body,
-      }),
+    login: builder.mutation&lt;Session, LoginInput&gt;({
+      query: (body) =&gt; ({ url: &#x27;/auth/login&#x27;, method: &#x27;POST&#x27;, body }),
     }),
-    verifyOtp: builder.mutation&lt;{ message: string }, VerifyOtpBody&gt;({
-      query: (body) =&gt; ({
-        url: '/auth/register/verify-otp',
-        method: 'POST',
-        body,
-      }),
-      invalidatesTags: ['Profile'],
+    getSession: builder.query&lt;Session, void&gt;({
+      query: () =&gt; &#x27;/auth/session&#x27;,
+      providesTags: [&#x27;Profile&#x27;],
+    }),
+    logout: builder.mutation&lt;{ message: string }, void&gt;({
+      query: () =&gt; ({ url: &#x27;/auth/logout&#x27;, method: &#x27;POST&#x27; }),
+    }),
+    requestOtp: builder.mutation&lt;{ message: string }, { msisdn: string }&gt;({
+      query: (body) =&gt; ({ url: &#x27;/auth/otp/request&#x27;, method: &#x27;POST&#x27;, body }),
+    }),
+    verifyOtp: builder.mutation&lt;{ message: string }, { msisdn: string; otp: string }&gt;({
+      query: (body) =&gt; ({ url: &#x27;/auth/verify-otp&#x27;, method: &#x27;POST&#x27;, body }),
     }),
   }),
 });
-
-export const { useRequestOtpMutation, useVerifyOtpMutation } = authApi;</code></pre>
+export const { useLoginMutation, useGetSessionQuery, useLogoutMutation,
+  useRequestOtpMutation, useVerifyOtpMutation } = authApi;
+// Setelah login sukses, refetch sesi sebelum navigasi.
+// Setelah logout sukses, dispatch(baseApi.util.resetApiState()), bersihkan
+// state privat dan arahkan ke login. Jangan menyimpan credential.</code></pre>
         </div>
         <div class="decision-grid">
           <article class="decision">
@@ -559,19 +542,19 @@ export const { useRequestOtpMutation, useVerifyOtpMutation } = authApi;</code></
         <p>Sebelum menjalankan contoh rute, buat placeholder <code>AuthLayout</code>, <code>DashboardLayout</code>, <code>ErrorBoundary</code>, dan page yang diimpor. Kedua layout wajib merender <code>&lt;Outlet /&gt;</code> agar rute anak tampil.</p>
         <div class="code-card">
           <div class="code-head"><span>src/routes/ProtectedRoute.tsx</span><button class="copy-btn" type="button" data-copy-target="code-protected-route">Copy kode</button></div>
-          <pre><code class="language-typescript" id="code-protected-route">import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useAppSelector } from '@/app/hooks';
+          <pre><code class="language-typescript" id="code-protected-route">import { Navigate, Outlet } from &#x27;react-router-dom&#x27;;
+import { useGetSessionQuery } from &#x27;@/features/auth/api/authApi&#x27;;
 
 export function ProtectedRoute() {
-  const isAuthenticated = useAppSelector(
-    (state) =&gt; state.auth.isAuthenticated,
-  );
-  const location = useLocation();
-
-  if (!isAuthenticated) {
-    return &lt;Navigate to="/login" state={{ from: location }} replace /&gt;;
+  const { data, isLoading, isFetching, isError, error, refetch } =
+    useGetSessionQuery(undefined, { refetchOnMountOrArgChange: true });
+  if (isLoading || isFetching) return &lt;p&gt;Memeriksa sesi…&lt;/p&gt;;
+  if (isError) {
+    if (error &amp;&amp; &#x27;status&#x27; in error &amp;&amp; error.status === 401)
+      return &lt;Navigate to=&quot;/login&quot; replace /&gt;;
+    return &lt;button onClick={() =&gt; refetch()}&gt;Gagal cek sesi. Coba lagi&lt;/button&gt;;
   }
-
+  if (!data) return &lt;p&gt;Sesi belum tersedia.&lt;/p&gt;;
   return &lt;Outlet /&gt;;
 }</code></pre>
         </div>
@@ -894,7 +877,7 @@ export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
 
   <footer>
     <div class="container">
-      <p>Materi pendamping Portal Telco Self-Care. Kembali ke <a href="index.html#overview">Overview dan Flow</a> atau <a href="index.html#stack">Tech Stack dan Dokumentasi</a>.</p>
+      <p>Materi pendamping Portal Telco Self-Care. Kembali ke <a href="index.html#overview">Overview dan Flow</a> atau <a href="index.html#integration">Integrasi API dan State</a>.</p>
     </div>
   </footer>
   <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
@@ -953,3 +936,4 @@ export function UsageChart({ data = exampleUsage }: { data?: UsagePoint[] }) {
   </script>
 </body>
 </html>
+
