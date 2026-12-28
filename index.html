@@ -1,219 +1,314 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frontend Engineering · Portal Telco</title><style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java Basic & Spring Boot · Portal Telco</title><style>
 :root{color-scheme:light;--bg:#f4f7fa;--surface:#fff;--text:#172536;--muted:#516273;--border:#dbe4ed;--accent:#075d85;--accentbg:#e5f4fa;--good:#126644;--goodbg:#eaf7ef;--bad:#a32c37;--badbg:#fff1f1;--code:#112233;--codefg:#e6eef6}
 html.dark{color-scheme:dark;--bg:#101925;--surface:#172433;--text:#e5edf5;--muted:#acbdcd;--border:#32475a;--accent:#8edaff;--accentbg:#203b4b;--good:#a4e7b9;--goodbg:#1a382a;--bad:#ffb0b9;--badbg:#442830;--code:#0b1420;--codefg:#ebf3fb}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:var(--bg)}a{color:var(--accent);text-underline-offset:3px}button,select,input{font:inherit}button{cursor:pointer;border:none;border-radius:7px;background:var(--accent);color:var(--surface);padding:8px 14px;font-weight:650}button.secondary,.copy{background:var(--accentbg);color:var(--accent);border:1px solid var(--border)}:focus-visible{outline:3px solid #d39922;outline-offset:3px}header{background:#123b52;color:#fff;padding:34px max(22px,calc((100% - 1360px)/2));border-bottom:5px solid #2bb8a3}header p{max-width:860px;color:#d7e8ef;margin:10px 0}header h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:8px 0 12px}header a{color:#dcf5ff}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top button{background:#235874;color:white;border:1px solid #72a3b9}.eyebrow{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--accent)}header .eyebrow{color:#bbede8}.layout{max-width:1400px;margin:auto;display:grid;grid-template-columns:244px minmax(0,1fr);gap:26px;padding:26px 22px}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:15px}.side a{display:block;padding:6px 9px;border-radius:6px;text-decoration:none;font-size:.91em;color:var(--text)}.side a:hover,.side a.active{background:var(--accentbg);color:var(--accent);font-weight:650}.side h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:15px 9px 5px}.lesson{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(18px,3.7vw,38px);margin-bottom:22px;scroll-margin-top:10px}h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.2;margin:8px 0 10px}h3{font-size:1.12rem;margin:24px 0 8px}p{margin:8px 0 12px}.lead{color:var(--muted);font-size:1.04rem;margin-bottom:20px}.grid,.compare,.demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.mini,.good,.bad,.notice,.checkpoint,.demo>div{padding:16px;border:1px solid var(--border);border-radius:10px}.mini h3{margin-top:0}.good{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}.good ul,.bad ul{padding-left:20px;margin-bottom:0}.notice{background:var(--accentbg);margin:16px 0}.checkpoint{border-left:5px solid #1c9b8e;margin:18px 0 0;background:var(--accentbg)}.checkpoint p:last-child{margin-bottom:0}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}.flow div{background:var(--accentbg);border:1px solid var(--border);padding:12px;border-radius:8px;flex:1;min-width:115px}.flow small{display:block;color:var(--muted)}.flow span{color:var(--accent);font-size:1.4em}.tablewrap{overflow:auto;border:1px solid var(--border);border-radius:9px;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:left}th,td{padding:11px 13px;vertical-align:top;border-bottom:1px solid var(--border)}th{background:var(--accentbg);color:var(--accent)}tr:last-child td{border-bottom:0}td code{overflow-wrap:anywhere}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);font-size:.91em}pre{margin:0;overflow:auto;white-space:pre;padding:15px;background:var(--code);color:var(--codefg);font-size:.88rem;line-height:1.55;border-radius:0 0 8px 8px}pre code{color:inherit;font-size:inherit}.code{border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:15px 0}.codehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;font-size:.87em;background:var(--accentbg);color:var(--text)}.copy{font-size:.8em;padding:4px 9px}.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.links a{display:inline-block;border:1px solid var(--border);background:var(--accentbg);border-radius:7px;padding:8px 12px;text-decoration:none}.demo label{display:block;font-weight:650;margin-bottom:7px}.demo input,.demo select{width:100%;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);padding:8px;margin-bottom:12px}.demo pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px}.wallet{background:#194a65;color:white;display:flex;flex-direction:column;justify-content:center;gap:8px}.wallet output{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:750}.wallet small{color:#dbeef4}.state-preview{display:grid;align-content:center;background:var(--accentbg)}.state-preview strong{font-size:1.2rem}.checklist label{display:block;padding:7px;border-bottom:1px solid var(--border)}input[type=checkbox],input[type=radio]{accent-color:#16877d}.quiz-question{border:1px solid var(--border);padding:12px 16px;border-radius:9px;margin-bottom:12px}.quiz-question legend{font-weight:650;padding:0 5px}.quiz-question label{display:block;padding:5px 0;cursor:pointer}.feedback{margin:6px 0 0;color:var(--muted)}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;background:var(--surface);padding:10px;z-index:2}footer{text-align:center;color:var(--muted);padding:24px}@media(max-width:900px){.layout{display:block;padding:12px}.side{position:static;max-height:none;margin-bottom:15px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.side h3{grid-column:1/-1}.lesson{padding:20px}}@media(max-width:600px){.grid,.compare,.demo{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr}.flow span{transform:rotate(90deg);justify-self:center}.layout{padding:10px}.lesson{padding:16px}header{padding:22px 16px}.codehead{flex-wrap:wrap}.side{grid-template-columns:1fr 1fr}}@media print{header{background:white;color:#000;border-bottom:1px solid #aaa;padding:0}header p,header .eyebrow{color:#333}.side,.top button,.copy,.actions{display:none}.layout{display:block;padding:0}.lesson{break-inside:auto;box-shadow:none;border:0;padding:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f2f2;color:#111}.tablewrap{overflow:visible}.grid,.compare{break-inside:avoid}body{background:white;color:black}}
-</style></head><body><a class="skip" href="#main">Lewati navigasi</a><header><div class="top"><div class="eyebrow">Bootcamp Frontend · Portal Telco Self-Care</div><div><button type="button" id="theme">Mode terang / gelap</button> <button type="button" id="print">Cetak / PDF</button></div></div><h1>Frontend Engineering<br>dan Integrasi REST API</h1><p>Authentication, authorization, kontrak data, transaksi, dan quality check. Gunakan UI yang sudah ada atau hasil AI sebagai media praktik.</p></header><div class="layout"><nav class="side" aria-label="Navigasi materi"><a href="#overview">Mulai</a><h3>Hari 1</h3><a href="#contract">1 · HTTP & DTO</a><a href="#authentication">2 · Authentication</a><a href="#authorization">3 · Authorization</a><a href="#integration">4 · API & State</a><a href="#labs1">Guided labs hari 1</a><h3>Hari 2</h3><a href="#format">1 · Format data</a><a href="#errors">2 · Error handling</a><a href="#transactions">3 · Transaksi</a><a href="#security">4 · Security & AI</a><a href="#labs2">Guided labs hari 2</a><a href="#quiz">Quiz akhir</a><a href="#resources">Referensi</a></nav><main id="main"><section class="lesson" id="overview"><h2>Tujuan bootcamp</h2><p class="lead">Membangun Portal Pelanggan Telco yang bukan hanya terlihat modern, tetapi juga benar dalam mengelola sesi, izin akses, kontrak data, dan transaksi dari backend.</p>
-<div class="grid"><article class="mini"><h3>Hari 1 · Fondasi &amp; keamanan akses</h3><ol><li>Kontrak HTTP, JSON, DTO dan tipe data</li><li>Authentication, login, OTP dan sesi</li><li>Authorization, route guard dan kepemilikan</li><li>Integrasi API, state dan komponen UI</li></ol></article><article class="mini"><h3>Hari 2 · Integrasi fitur &amp; kualitas</h3><ol><li>Formatting data dan null safety</li><li>Validasi, error handling dan UX state</li><li>Mutasi, pembayaran dan konsistensi cache</li><li>Privacy, AI review dan testing</li></ol></article></div>
-<div class="notice"><strong>Batas demo:</strong> backend trainer Java menyediakan autentikasi sesi demo dan endpoint REST, tetapi belum melakukan enforcement izin akses/isolasi pelanggan pada setiap endpoint data. Tidak ada transaksi atau SMS riil. Pakai data fiktif dan localhost; jangan menganggap hasil demo sudah production-ready. Bagian production best practice adalah target implementasi dan audit, bukan klaim bahwa demo sudah aman.</div>
-<h3>Mulai dari project peserta</h3><p>Gunakan React, TypeScript, Vite, Tailwind, dan REST API peserta atau backend trainer. Tidak perlu mengulang desain semua layar. Referensi UI dan wireframe tersedia terpisah. Instal library sesuai kebutuhan.</p>
-<div class="links"><a href="materi-setup-library.html">Setup library &amp; kode dasar →</a><a href="referensi-ui.html#wireframe">Referensi desain UI →</a><a href="https://github.com/HilmanShinichi/be_portal_telco_java">Backend Java trainer →</a><a href="https://github.com/HilmanShinichi/ui_portal_telco_trainer">UI trainer →</a></div><div class="code"><div class="codehead"><span>Terminal · setup cepat</span><button type="button" class="copy">Salin kode</button></div><pre><code># Project baru: gunakan CLI resmi Vite, pilih React dan TypeScript
-npm create vite@latest
-cd portal-telco-self-care
-npm install
-npm install tailwindcss @tailwindcss/vite
-# Konfigurasi Tailwind sesuai materi setup
-npm run dev
+</style></head><body><a class="skip" href="#main">Lewati navigasi</a><header><div class="top"><div class="eyebrow">Bootcamp · Portal Pelanggan Telco</div><div><button type="button" id="theme">Mode terang / gelap</button> <button type="button" id="print">Cetak / PDF</button></div></div><h1>Java Basic dan Spring Boot<br>untuk Portal Pelanggan Telco</h1><p>Data kosong, respons error, Controller–Service–Repository, IoC, dan validasi DTO. AI membantu mempercepat UI dan integrasi sesuai kontrak.</p></header><div class="layout"><nav class="side" aria-label="Navigasi materi"><a href="#overview">Mulai</a><h3>Hari 1</h3><a href="#day1">Prasyarat</a><a href="#optional">Optional & ErrorResponse</a><a href="#ui-error">Demo UI & JSON</a><a href="#lab1">Praktik hari 1</a><h3>Hari 2</h3><a href="#day2">Prasyarat</a><a href="#spring">Spring Boot & IoC</a><a href="#lab2">Praktik hari 2</a><a href="#quiz">Quiz akhir</a><a href="#resources">Referensi tambahan</a></nav><main id="main"><section class="lesson" id="overview"><div class="eyebrow">Silabus utama</div><h2>Membangun WEB UI modern Portal Pelanggan Telco</h2><p class="lead">Katalog paket, dompet pulsa, redeem voucher, dan customer profile secara cepat via AI prompt engineering. UI menjadi media untuk memahami Java Basic dan integrasi JSON, bukan tujuan yang menggantikan materi Java.</p><div class="grid"><article class="mini"><h3>Hari 1 — Data kosong dan pesan error</h3><p>Prasyarat ±10 menit, materi ±50 menit, praktik ±60 menit.</p><p><strong>Output:</strong> enum kode error, ErrorResponse, dan UI yang menampilkan pesan error.</p></article><article class="mini"><h3>Hari 2 — Java di balik Spring Boot</h3><p>Prasyarat ±10 menit, materi ±50 menit, praktik ±60 menit.</p><p><strong>Output:</strong> aplikasi Spring Boot berlapis dan diagram sebelum/sesudah IoC.</p></article></div><div class="notice">Gunakan proyek dan UI trainer atau hasil AI. Potongan Java adalah contoh per file atau per method: jangan tempel semua snippet sekaligus pada satu file. Contoh endpoint, customer dan gateway pada pelajaran ini adalah contoh latihan, bukan klaim bahwa backend trainer sudah mempunyai endpoint tersebut. Sesuaikan dengan kontrak backend yang dipakai di kelas.</div></section>
+<section class="lesson" id="day1"><div class="eyebrow">Hari 1 · Prasyarat ±10 menit</div><h2>Record, try/catch, JSON, HTTP</h2><div class="tablewrap"><table><thead><tr><th>Java</th><th>Padanan untuk peserta JS/TS</th></tr></thead><tbody><tr><td><code>record Customer(String msisdn, String nama)</code></td><td>Bentuk data bertipe seperti type/interface TS, tetapi record Java juga merupakan class nyata dengan constructor dan accessor.</td></tr><tr><td><code>try/catch</code></td><td>Menangani exception seperti try/catch di JS.</td></tr><tr><td>JSON object, array, null</td><td>Format pertukaran data; record Java dapat diserialisasi oleh Jackson.</td></tr><tr><td>HTTP 2xx, 4xx, 5xx</td><td>Sukses, kesalahan request/client, kesalahan server.</td></tr></tbody></table></div><div class="code"><div class="codehead"><strong>Java — record</strong><button class="copy" type="button">Salin kode</button></div><pre><code>record Customer(String msisdn, String nama) {}
+record ErrorResponse(String kode, String pesan) {}</code></pre></div><div class="code"><div class="codehead"><strong>JSON — contoh customer</strong><button class="copy" type="button">Salin kode</button></div><pre><code>{"msisdn":"081234567890","nama":"Pelanggan Demo"}</code></pre></div></section>
+<section class="lesson" id="optional"><div class="eyebrow">Hari 1 · Materi ±50 menit</div><h2>Data kosong dan pesan error</h2><h3>1. NullPointerException</h3><p>Terjadi saat mengakses member melalui referensi null. Bukan berarti record kosong atau array kosong pasti error. Periksa data sebelum menggunakannya.</p><div class="code"><div class="codehead"><strong>Java — contoh yang gagal</strong><button class="copy" type="button">Salin kode</button></div><pre><code>Customer customer = null;
+String nama = customer.nama(); // NullPointerException</code></pre></div><h3>2. Optional: hasil bisa ada atau tidak</h3><div class="code"><div class="codehead"><strong>Java — pencarian customer</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import java.util.List;
+import java.util.Optional;
 
-# Jika menggunakan backend Java trainer, di terminal terpisah:
-mvn spring-boot:run</code></pre></div><p>Atur <code>VITE_API_BASE_URL=/api/v1</code> untuk proxy lokal Vite yang menargetkan <code>http://localhost:3000</code>. API siswa bisa berbeda; konfirmasi kontrak sebelum coding. Variabel <code>VITE_*</code> terlihat oleh browser, bukan tempat menyimpan secret.</p></section><section class="lesson" id="contract"><div class="eyebrow">Hari 1 · Section 1</div><h2>Komunikasi frontend dan backend</h2><p class="lead">Topik 1: HTTP, JSON dan DTO. Topik 2: kontrak API dan pembagian tanggung jawab.</p><div class="flow"><div><b>Browser / React</b><small>Input, request, state</small></div><span>→</span><div><b>REST API Java</b><small>Validasi, aturan bisnis</small></div><span>→</span><div><b>JSON response</b><small>Data + status HTTP</small></div><span>→</span><div><b>UI</b><small>Format, render, feedback</small></div></div>
-<h3>Contoh katalog: backend mengirim nilai mentah</h3><p>DTO menetapkan bentuk data yang dipertukarkan. Frontend TypeScript harus mengikuti field dan unit yang disepakati; bukan menebak dari desain. Nomor HP, ID, voucher dan OTP adalah string, bukan number karena dapat memiliki nol di depan. Harga adalah number (rupiah utuh), kuota pada backend trainer menggunakan GB, masa berlaku hari.</p><div class="code"><div class="codehead"><span>JSON response · GET /api/v1/packages</span><button type="button" class="copy">Salin kode</button></div><pre><code>{
-  &quot;status&quot;: &quot;successfully&quot;,
-  &quot;message&quot;: &quot;Get data packages success&quot;,
-  &quot;data&quot;: [
-    {
-      &quot;id&quot;: &quot;pkg-01&quot;,
-      &quot;name&quot;: &quot;Freedom Lite 20GB&quot;,
-      &quot;price&quot;: 55000,
-      &quot;quotaGb&quot;: 20,
-      &quot;validityDays&quot;: 30,
-      &quot;description&quot;: &quot;Cocok untuk pemakaian harian ringan.&quot;,
-      &quot;isFavorite&quot;: true
+record Customer(String msisdn, String nama) {}
+
+class CustomerService {
+    private final List&lt;Customer&gt; customers = List.of(
+        new Customer("081234567890", "Pelanggan Demo")
+    );
+
+    Optional&lt;Customer&gt; cariCustomer(String msisdn) {
+        return customers.stream()
+            .filter(c -&gt; c.msisdn().equals(msisdn))
+            .findFirst();
     }
-  ]
-}</code></pre></div><div class="code"><div class="codehead"><span>Java record ↔ TypeScript type</span><button type="button" class="copy">Salin kode</button></div><pre><code>// Java: record PackageDto(String id, String name, long price,
-//     int quotaGb, int validityDays, String description,
-//     boolean isFavorite) {}
-
-type PackageDto = {
-  id: string;
-  name: string;
-  price: number;
-  quotaGb: number;
-  validityDays: number;
-  description: string;
-  isFavorite: boolean;
-};
-
-type Success&lt;T&gt; = {
-  status: &#x27;successfully&#x27;;
-  message: string;
-  data: T;
-};
-type Failure = {
-  status: &#x27;failed&#x27;;
-  message: string;
-  data: null;
-  kode?: string; // Java terbaru; NestJS lama bisa tidak punya kode
-};
-type ApiResponse&lt;T&gt; = Success&lt;T&gt; | Failure;</code></pre></div><div class="tablewrap"><table><thead><tr><th scope="col">HTTP method</th><th scope="col">Telco contoh</th><th scope="col">Tanggung jawab</th></tr></thead><tbody><tr><td>GET</td><td>/packages</td><td>Baca data tanpa mengubah state</td></tr><tr><td>POST</td><td>/auth/login, /vouchers/redeem</td><td>Submit aksi kepada server</td></tr><tr><td>PATCH</td><td>/profile, /packages/{id}/favorite</td><td>Ubah sebagian data</td></tr><tr><td>GET</td><td>/packages/purchases/{reference}</td><td>Baca status pembayaran</td></tr></tbody></table></div><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Tetapkan tipe, unit, nullability, status HTTP dan bentuk error bersama tim backend.</li><li>Simpan angka sebagai angka, lakukan sorting numerik dan formatting hanya di view.</li><li>Validasi response runtime pada boundary bila kontrak belum terpercaya; tipe TypeScript tidak memvalidasi JSON.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>Mengubah nama field atau unit karena desain; mengirim price: "Rp55.000".</li><li>Menyimpan harga, saldo atau status pembayaran sebagai kebenaran yang ditentukan frontend.</li><li>Menaruh password, API key atau database URL sensitif di VITE_* atau repo.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Buka Network tab, baca status HTTP dan body GET /packages. Cocokkan minimal 5 field dengan TypeScript. Jelaskan siapa yang bertanggung jawab menentukan harga final.</p></div></section><section class="lesson" id="authentication"><div class="eyebrow">Hari 1 · Section 2</div><h2>Authentication: membuktikan identitas</h2><p class="lead">Topik 1: login, register dan OTP. Topik 2: sesi, cookie dan logout.</p><h3>Login bukan sekadar pindah halaman</h3><p>Authentication menjawab <b>siapa kamu?</b> Server memverifikasi kredensial, membuat sesi, lalu browser membawa identitas sesi pada request berikutnya. Redux berisi state UI, bukan bukti keamanan.</p><div class="flow"><div><b>Form login</b><small>Validasi format</small></div><span>→</span><div><b>POST /auth/login</b><small>Server verifikasi</small></div><span>→</span><div><b>Set-Cookie</b><small>Session ID HttpOnly</small></div><span>→</span><div><b>GET /auth/session</b><small>Verifikasi sesi</small></div></div>
-<p>Password/OTP dapat ikut metadata action mutation pada tooling Redux; contoh fetch langsung cocok untuk mengisolasi credential dari global state. Jika memakai RTK Query auth, jangan persist mutation cache, hindari logger payload dan matikan Redux DevTools pada produksi; jangan klaim credentials tidak pernah melewati action metadata.</p><h3>Cookie session vs JWT bearer</h3><div class="tablewrap"><table><thead><tr><th scope="col">Strategi</th><th scope="col">Cara kerja</th><th scope="col">Risiko & kontrol</th></tr></thead><tbody><tr><td>Session cookie (dipakai demo Java)</td><td>Server menyimpan sesi; browser mengirim cookie otomatis.</td><td>Gunakan HttpOnly, Secure pada HTTPS, SameSite sesuai kebutuhan, expiry dan rotasi sesi; lindungi CSRF pada aksi perubahan.</td></tr><tr><td>Bearer access token / JWT</td><td>Client menyertakan Authorization: Bearer jika kontrak memang menggunakannya. JWT dapat menjadi access token, bukan skema keamanan otomatis.</td><td>Validasi tanda tangan, issuer, audience, expiry di server. Hindari persist token di storage yang bisa dibaca JavaScript; refresh rotation bila didukung.</td></tr></tbody></table></div><p class="notice"><b>Jangan membuat endpoint refresh fiktif.</b> Java trainer mempunyai <code>/auth/login</code>, <code>/auth/session</code>, <code>/auth/logout</code>, <code>/auth/register</code>, <code>/auth/otp/request</code> dan <code>/auth/verify-otp</code>; tidak menyediakan refresh-token API. Pada 401 sesi kedaluwarsa, arahkan ke autentikasi ulang setelah memastikan kegagalan memang auth, bukan error jaringan. Pada API yang memang memiliki refresh, batasi satu percobaan, koordinasikan request bersamaan, jangan refresh pada 403, dan hati-hati mengulang mutation.</p><div class="code"><div class="codehead"><span>React · login dan sesi memakai fetch (contoh konsep)</span><button type="button" class="copy">Salin kode</button></div><pre><code>type Session = { name: string; msisdn: string };
-
-async function login(msisdn: string, password: string) {
-  const res = await fetch(&#x27;/api/v1/auth/login&#x27;, {
-    method: &#x27;POST&#x27;,
-    credentials: &#x27;include&#x27;,
-    headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
-    body: JSON.stringify({ msisdn, password }),
-  });
-  if (!res.ok) throw new Error(&#x27;Login gagal. Periksa kredensial.&#x27;);
-  const result: ApiResponse&lt;Session&gt; = await res.json();
-  if (result.status !== &#x27;successfully&#x27;) throw new Error(result.message);
-  return result.data; // tidak ada password atau token mentah di state
 }
 
-// Setelah reload, GET /api/v1/auth/session dengan credentials: &#x27;include&#x27;.
-// Di UI: clear input password/OTP, redirect hanya jika sesi dikonfirmasi.</code></pre></div><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Validasi input di FE untuk UX, validasi kredensial di BE; password di-hash adaptif (mis. Argon2id/bcrypt sesuai kebijakan), jangan simpan plaintext.</li><li>Batasi percobaan login/OTP di server, OTP sekali pakai dan kedaluwarsa; countdown UI hanya petunjuk. Gunakan pesan kegagalan generik agar tidak bocor keberadaan akun.</li><li>Logout panggil server untuk invalidasi sesi; baru clear cache privat, state auth dan redirect. Jika logout gagal, beri tahu user dan jangan klaim sesi telah berakhir.</li><li>HTTPS, cookie HttpOnly/Secure/SameSite yang sesuai, CSRF protection dan origin yang diizinkan secara spesifik.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>localStorage.setItem("password", ...), simpan OTP di Redux Persist, mencetak credentials ke console/devtools.</li><li>if (password === "123456") redirect; verifikasi hanya di frontend.</li><li>Menganggap OTP demo 123456, timer browser, JWT decode, CORS atau HttpOnly saja sudah cukup mengamankan aplikasi.</li><li>Menyimpan isLoggedIn=true sebagai sumber kebenaran sesi, atau redirect saat session check masih loading.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Login demo, reload, GET /auth/session, logout, ulang session check. Periksa Network dan Application tanpa mencatat credential. Jelaskan apa yang terjadi pada 401 dan network error.</p></div></section><section class="lesson" id="authorization"><div class="eyebrow">Hari 1 · Section 3</div><h2>Authorization: mengizinkan aksi yang tepat</h2><p class="lead">Topik 1: akses berbasis role/permission dan ownership. Topik 2: ProtectedRoute vs backend enforcement.</p><div class="grid"><article class="mini"><h3>Authentication</h3><p>Apakah pengguna benar-benar masuk sebagai pelanggan A?</p><p><b>Contoh:</b> cookie sesi valid dari login.</p></article><article class="mini"><h3>Authorization</h3><p>Apakah pelanggan A berhak melihat saldo, nomor, atau mengubah profil tersebut?</p><p><b>Contoh:</b> MSISDN itu memang milik pelanggan A.</p></article></div><div class="tablewrap"><table><thead><tr><th scope="col">Situasi</th><th scope="col">Frontend</th><th scope="col">Backend</th></tr></thead><tbody><tr><td>Belum login</td><td>Redirect setelah cek sesi selesai</td><td>401 pada endpoint private</td></tr><tr><td>Sesi valid, bukan pemilik MSISDN</td><td>Tampilkan not authorized; jangan bocorkan isi resource</td><td>403 atau 404 yang konsisten dengan kebijakan; periksa ownership</td></tr><tr><td>Role/permission tidak cukup</td><td>Sembunyikan tombol yang tidak relevan untuk UX</td><td>Deny by default, verifikasi permission tiap request</td></tr><tr><td>URL tidak ada</td><td>Halaman 404</td><td>404 bila endpoint/resource tidak ada</td></tr></tbody></table></div><div class="code"><div class="codehead"><span>ProtectedRoute · gunakan session query, bukan flag persisten</span><button type="button" class="copy">Salin kode</button></div><pre><code>import { Navigate, Outlet } from &#x27;react-router-dom&#x27;;
-import { useGetSessionQuery } from &#x27;@/features/auth/api/authApi&#x27;;
+// Di dalam method pemanggil:
+Optional&lt;Customer&gt; hasil = service.cariCustomer(msisdn);
+String nama = hasil.map(Customer::nama)
+    .orElse("Tidak ditemukan");</code></pre></div><div class="compare"><div class="bad"><strong>Hindari</strong><p><code>hasil.get()</code> tanpa memastikan ada nilai. Optional kosong akan memicu NoSuchElementException.</p></div><div class="good"><strong>Gunakan</strong><p><code>map</code>, <code>orElse</code>, atau <code>orElseThrow</code> sesuai kebutuhan; untuk percabangan respons gunakan <code>isPresent()</code> atau <code>map</code>.</p></div></div><h3>3–5. ErrorResponse, pesan aman, dan enum</h3><div class="code"><div class="codehead"><strong>Java — format dan daftar error</strong><button class="copy" type="button">Salin kode</button></div><pre><code>record ErrorResponse(String kode, String pesan) {}
 
-export function ProtectedRoute() {
-  const { data, isLoading, isFetching, isError, error, refetch } =
-    useGetSessionQuery(undefined, { refetchOnMountOrArgChange: true });
+enum KodeError {
+    CUSTOMER_TIDAK_DITEMUKAN("Pelanggan tidak ditemukan"),
+    SALDO_KURANG("Saldo pulsa tidak mencukupi"),
+    VOUCHER_KEDALUWARSA("Voucher sudah kedaluwarsa"),
+    INPUT_TIDAK_VALID("Input tidak valid"),
+    JSON_TIDAK_VALID("Format request tidak valid"),
+    REGISTRASI_GAGAL("Registrasi gagal");
 
-  if (isLoading || isFetching) return &lt;p&gt;Memeriksa sesi…&lt;/p&gt;;
-  if (isError) {
-    if (error &amp;&amp; &#x27;status&#x27; in error &amp;&amp; error.status === 401) {
-      return &lt;Navigate to=&quot;/login&quot; replace /&gt;;
+    private final String pesan;
+
+    KodeError(String pesan) {
+        this.pesan = pesan;
     }
-    return &lt;button onClick={() =&gt; refetch()}&gt;Gagal cek sesi. Coba lagi&lt;/button&gt;;
+
+    ErrorResponse toResponse() {
+        return new ErrorResponse(name(), pesan);
+    }
+}</code></pre></div><div class="code"><div class="codehead"><strong>Java — pemanggil memilih hasil sukses atau error</strong><button class="copy" type="button">Salin kode</button></div><pre><code>Optional&lt;Customer&gt; hasil = service.cariCustomer(msisdn);
+if (hasil.isPresent()) {
+    Customer data = hasil.get(); // aman setelah pemeriksaan
+    // Kirim data customer (HTTP 200).
+} else {
+    ErrorResponse error =
+        KodeError.CUSTOMER_TIDAK_DITEMUKAN.toResponse();
+    // Kirim error (HTTP 404).
+}</code></pre></div><p>Gunakan HTTP 200 untuk hasil sukses, 400 untuk input tidak valid, 404 untuk customer tidak ditemukan, dan status 5xx untuk kegagalan server. Status kasus bisnis lain disepakati dalam kontrak. Jangan kirim stack trace, SQL, credential, atau detail internal ke UI. Exception tak terduga dicatat di log server yang terlindungi; UI mendapat pesan umum yang aman.</p><div class="checkpoint"><strong>Cek pemahaman</strong><p>Mengapa Optional.get() tanpa pengecekan berbahaya? Informasi apa yang tidak boleh ada dalam pesan error?</p></div></section>
+<section class="lesson" id="ui-error"><h2>Demo UI — response berhasil, kosong, dan error</h2><p>Simulasi lokal, bukan request API. UI membaca kontrak JSON, bukan menebak isi pesan teknis.</p><div class="demo"><div><label for="scenario">Skenario</label><select id="scenario"><option value="success">Customer ditemukan (200)</option><option value="empty">Daftar paket kosong (200)</option><option value="customer">Customer tidak ditemukan (404)</option><option value="saldo">Saldo kurang (contoh 409)</option><option value="voucher">Voucher kedaluwarsa (contoh 409)</option><option value="server">Server error (500)</option></select><pre id="responsePreview"></pre></div><div class="state-preview" aria-live="polite" id="statePreview"></div></div><h3>Tambahan pendukung: angka mentah dan format UI</h3><p>Backend mengirim angka seperti <code>10000</code>, UI memformat Rupiah. Nol adalah saldo valid; null berarti nilai belum tersedia.</p><div class="demo"><div><label for="rawPrice">Saldo dari JSON (kosongkan untuk null)</label><input type="number" min="0" step="1" id="rawPrice" value="10000"><pre id="rawJSON"></pre></div><div class="wallet"><small>Dompet pulsa</small><output id="priceUI"></output></div></div><div class="code"><div class="codehead"><strong>TypeScript — format angka pada UI</strong><button class="copy" type="button">Salin kode</button></div><pre><code>const formatRupiah = (nilai: number | null) =&gt;
+  nilai === null ? "Tidak tersedia" :
+    new Intl.NumberFormat("id-ID", {
+      style: "currency", currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(nilai);</code></pre></div><div class="code"><div class="codehead"><strong>TypeScript — request dan baca pesan error</strong><button class="copy" type="button">Salin kode</button></div><pre><code>type ErrorResponse = { kode: string; pesan: string };
+
+async function cariCustomer(msisdn: string) {
+  const response = await fetch(
+    "/api/customers/" + encodeURIComponent(msisdn)
+  ); // contoh URL latihan
+  if (!response.ok) {
+    const error: Partial&lt;ErrorResponse&gt; =
+      await response.json().catch(() =&gt; ({}));
+    throw new Error(
+      typeof error.pesan === "string"
+        ? error.pesan : "Terjadi kendala. Coba lagi."
+    );
   }
-  if (!data) return &lt;p&gt;Sesi belum tersedia.&lt;/p&gt;;
-  return &lt;Outlet /&gt;;
-}</code></pre></div><h3>Uji batas kepercayaan (hanya API lokal milik sendiri)</h3><p>Simulasikan pengguna A dan B pada API peserta dengan data dummy; bandingkan request authorized dan unauthorized. Jika memakai backend trainer, catat bahwa endpoint data saat ini tidak memiliki enforcement ownership, bukan menyatakan uji akses lolos. Jangan memakai identitas atau server orang lain.</p><div class="code"><div class="codehead"><span>Pseudocode backend · policy produksi, bukan kode demo yang sudah ada</span><button type="button" class="copy">Salin kode</button></div><pre><code>principal = session.requireAuthenticatedUser() // 401 jika tidak sah
-customer = repository.findByMsisdn(request.msisdn)
-if (!policy.canView(principal, customer)):
-    return 403  // atau 404 sesuai kebijakan
-return customerDto(customer)</code></pre></div><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Backend memutuskan akses tiap request dari identity yang sudah diverifikasi, bukan dari userId/role kiriman UI.</li><li>Gunakan least privilege dan ownership (contoh msisdn milik user), fail closed saat sesi belum diketahui.</li><li>UI guard dan hide/disable tombol hanya UX; gunakan 401/403 dengan tepat.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>Admin UI disembunyikan saja tetapi API boleh dipanggil siapa pun.</li><li>Role dari localStorage dipercaya server; userId dari body dianggap pemilik.</li><li>Menganggap route 404, CORS, tab tersembunyi atau decoding JWT sebagai authorization.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Buat matriks akses publik / authenticated / owner. Tunjukkan guard UI, lalu rekam hasil API ketika akses tidak diizinkan. Jika demo belum aman, isi gap sebagai temuan.</p></div></section><section class="lesson" id="integration"><div class="eyebrow">Hari 1 · Section 4</div><h2>Integrasi API dan state frontend</h2><p class="lead">Topik 1: central API client dan RTK Query. Topik 2: komponen, form, dan AI-generated UI.</p><h3>Tempat menyimpan state</h3><div class="tablewrap"><table><thead><tr><th scope="col">Jenis data</th><th scope="col">Tempat yang sesuai</th><th scope="col">Contoh</th></tr></thead><tbody><tr><td>Server state</td><td>RTK Query cache</td><td>Saldo, katalog, profil, status session</td></tr><tr><td>Client state bersama</td><td>Redux slice (tanpa data sensitif)</td><td>Banding paket, pilihan MSISDN aktif</td></tr><tr><td>State lokal</td><td>useState / React Hook Form</td><td>Modal, tab, input form sementara</td></tr><tr><td>Preferensi non-sensitif</td><td>Storage jika diperlukan</td><td>Tema, bahasa; bukan password/OTP/token/NIK</td></tr></tbody></table></div><p>API client menjadi satu pintu: base URL dari env, cookie credentials, response envelope dibuka, dan error dinormalisasi. Untuk sisi browser biasa, kode berikut menunjukkan pola query dan mutation; lihat <a href="materi-setup-library.html#rtk-query">setup lengkap baseApi</a>.</p><div class="code"><div class="codehead"><span>RTK Query · query katalog dan mutation voucher</span><button type="button" class="copy">Salin kode</button></div><pre><code>export const packagesApi = baseApi.injectEndpoints({
-  endpoints: (builder) =&gt; ({
-    getPackages: builder.query&lt;PackageDto[], void&gt;({
-      query: () =&gt; &#x27;/packages&#x27;,
-      providesTags: [&#x27;Packages&#x27;],
-    }),
-    redeemVoucher: builder.mutation&lt;
-      { message: string }, { code: string; msisdn: string }
-    &gt;({
-      query: (body) =&gt; ({ url: &#x27;/vouchers/redeem&#x27;, method: &#x27;POST&#x27;, body }),
-      invalidatesTags: (result, error) =&gt;
-        error ? [] : [&#x27;Balance&#x27;, &#x27;Quota&#x27;, &#x27;Transactions&#x27;],
-    }),
-  }),
-});
- // baseApi membuka result.data.data dari envelope sukses.
- // Tag Balance/Quota/Transactions harus disediakan oleh query terkait.</code></pre></div><h3>UI tetap penting, tetapi bukan sumber kebenaran</h3><p>Atomic Design: Button/Input → FormField → LoginForm / PackageCard → layout → page. AI dapat membuat markup, bukan menentukan kontrak dan aturan bisnis. Gunakan UI mobile-first, label nyata, focus terlihat, feedback melalui teks; hindari informasi hanya lewat warna.</p><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Pisahkan komponen presentasi dengan endpoint hooks dan business state; data API jangan disalin ke Redux slice.</li><li>Gunakan query untuk baca, mutation untuk perubahan; periksa status dan tag cache.</li><li>Verifikasi request di Network, tipe, dan hasil build.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>fetch di setiap kartu dan useEffect tanpa dependency yang tepat.</li><li>Memasang semua library untuk masalah sederhana; menuruti prompt AI tanpa memeriksa field atau endpoint.</li><li>Menampilkan hardcoded saldo atau membuat sukses palsu ketika API gagal.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Buat satu PackageCard yang menerima props tanpa fetch internal, hubungkan ke GET /packages, dan tampilkan loading/empty/error. Pilih data yang benar-benar perlu global state.</p></div></section><section class="lesson" id="labs1"><div class="eyebrow">Hari 1 · Guided labs</div><h2>Dari konsep ke portal</h2><div class="grid"><article class="mini"><h3>Lab 1 · Data contract dan katalog</h3><ol><li>Jalankan API, buka Network.</li><li>Definisikan PackageDto dan response envelope.</li><li>Render katalog dari GET /packages, format harga tanpa mengubah raw number.</li><li>Simulasikan daftar kosong dan error; cek mobile dan keyboard.</li></ol><p><b>Acceptance:</b> field/tipe cocok, tidak ada data palsu ketika request gagal, format uang benar.</p></article><article class="mini"><h3>Lab 2 · Login, session, logout dan guard</h3><ol><li>Form login/OTP, validasi, disable submit ketika pending.</li><li>Login → cek session → ProtectedRoute → logout.</li><li>Uji 401, reload, network failure dan ownership pada endpoint yang tersedia.</li><li>Catat gap keamanan demo jika backend belum menerapkan policy.</li></ol><p><b>Acceptance:</b> sesi dikonfirmasi dari backend; cache dibersihkan saat logout sukses; tidak ada credential di storage/log.</p></article></div><div class="notice"><b>Security point + build:</b> inspeksi Application/Network dan git diff; cek tidak ada auth flag persisten sebagai otoritas, field sensitif, atau secret di env frontend. Jalankan <code>npm run build</code> dan tulis worklog singkat.</div></section><section class="lesson" id="format"><div class="eyebrow">Hari 2 · Section 1</div><h2>Format data di UI, bukan di API</h2><p class="lead">Topik 1: angka, currency, kuota, tanggal. Topik 2: null, empty, optional dan status enum.</p><h3>Simulasi transformasi harga</h3><div class="demo"><div><label for="rawPrice">Raw value dari backend (number)</label><input id="rawPrice" type="number" min="0" max="1000000000" step="1" value="10000"><pre id="rawJSON" aria-live="polite"></pre></div><div class="wallet"><span>Harga di UI</span><output id="priceUI" for="rawPrice">Rp10.000</output><small>Nilai aslinya tetap number untuk hitung / sort.</small></div></div><div class="code"><div class="codehead"><span>formatters.ts · plain number → formatted display</span><button type="button" class="copy">Salin kode</button></div><pre><code>export function formatRupiah(value: number | null | undefined) {
-  if (value == null || !Number.isFinite(value)) return &#x27;—&#x27;;
-  return new Intl.NumberFormat(&#x27;id-ID&#x27;, {
-    style: &#x27;currency&#x27;, currency: &#x27;IDR&#x27;,
-    maximumFractionDigits: 0, minimumFractionDigits: 0,
-  }).format(value).replace(/\s/g, &#x27;&#x27;);
+  return response.json();
 }
-// 10000 → Rp10.000 ; 0 → Rp0 ; null → —
-// Gunakan angka mentah untuk hitungan, bukan parse format display.
-
-export function formatDate(value: string | null) {
-  if (!value) return &#x27;—&#x27;;
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return &#x27;—&#x27;;
-  return new Intl.DateTimeFormat(&#x27;id-ID&#x27;, {
-    dateStyle: &#x27;medium&#x27;, timeStyle: &#x27;short&#x27;, timeZone: &#x27;Asia/Jakarta&#x27;,
-  }).format(d);
-}</code></pre></div><div class="tablewrap"><table><thead><tr><th scope="col">Raw API</th><th scope="col">Display UI</th><th scope="col">Alasan</th></tr></thead><tbody><tr><td><code>10000</code></td><td>Rp10.000</td><td>sorting dan kalkulasi tetap numerik</td></tr><tr><td><code>42.5</code> (GB)</td><td>42,5 GB</td><td>unit jelas; jangan mengubah GB ke MB tanpa kesepakatan</td></tr><tr><td><code>"081234567890"</code></td><td>081234567890</td><td>nomor adalah identifier, nol depan harus terjaga</td></tr><tr><td><code>"2026-12-18T09:12:00.000Z"</code></td><td>18 Des 2026, 16.12 WIB (format lokal dapat berbeda)</td><td>tanggal absolut ISO, konversi timezone di view</td></tr><tr><td><code>null</code></td><td>— / Belum tersedia</td><td>beda dengan 0 dan daftar kosong</td></tr><tr><td><code>[]</code></td><td>Belum ada transaksi</td><td>sukses, tidak ada item</td></tr><tr><td><code>"pending" | "success" | "expired"</code></td><td>Menunggu / Berhasil / Kedaluwarsa</td><td>label dari mapping, bukan mengubah kode server</td></tr></tbody></table></div><div class="code"><div class="codehead"><span>Null handling dan enum UI</span><button type="button" class="copy">Salin kode</button></div><pre><code>const label = customer?.name ?? &#x27;Belum tersedia&#x27;;
-// nullish coalescing mempertahankan 0; jangan pakai balance || &#x27;—&#x27;
-const balanceLabel = formatRupiah(wallet?.balance);
-
-const purchaseLabels = {
-  pending: &#x27;Menunggu pembayaran&#x27;,
-  success: &#x27;Berhasil&#x27;,
-  expired: &#x27;Kedaluwarsa&#x27;,
-} as const;
-// Jika runtime mengirim status baru, gunakan fallback yang jelas
-// dan jangan menganggap default-nya success.</code></pre></div><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Gunakan satu formatter teruji, bukan per-komponen; gunakan nullish coalescing untuk 0.</li><li>Gunakan ISO timestamp dan timezone yang dinyatakan. Simpan unit dalam kontrak; label enum diterjemahkan di UI.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>Backend mengirim Rp10.000 lalu frontend menghapus titik untuk menghitung.</li><li>Saldo 0 ditampilkan kosong karena falsy; null diasumsikan 0.</li><li>Sorting berdasarkan string mata uang, atau OTP diparse ke number.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Coba 0, 10000, 1000000, null, dan daftar kosong. Buktikan sorting harga 9000 < 10000 tetap benar setelah format UI.</p></div></section><section class="lesson" id="errors"><div class="eyebrow">Hari 2 · Section 2</div><h2>Validasi dan Error Handling</h2><p class="lead">Topik 1: validasi input dan HTTP status. Topik 2: loading, empty, error, success dan retry.</p><p>Validasi UI memberi feedback cepat. Backend tetap harus memvalidasi seluruh request, saldo, masa aktif voucher, dan kepemilikan. Pada Java, Optional memberi tahu pencarian mungkin kosong; controller mengembalikan JSON error aman jika resource tidak ditemukan. Jangan mengirim stack trace atau detail SQL.</p><div class="code"><div class="codehead"><span>Contoh JSON error Java trainer (HTTP 404)</span><button type="button" class="copy">Salin kode</button></div><pre><code>{
-  &quot;status&quot;: &quot;failed&quot;,
-  &quot;message&quot;: &quot;MSISDN number not found.&quot;,
-  &quot;data&quot;: null,
-  &quot;kode&quot;: &quot;CUSTOMER_NOT_FOUND&quot;
-}</code></pre></div><div class="tablewrap"><table><thead><tr><th scope="col">Status</th><th scope="col">Kondisi</th><th scope="col">Tindakan UI</th></tr></thead><tbody><tr><td>200/201</td><td>Sukses / dibuat</td><td>Render data atau feedback; jangan anggap response body kosong selalu error</td></tr><tr><td>400/422</td><td>Input tidak sesuai / aturan bisnis</td><td>Feedback form, pesan aman backend</td></tr><tr><td>401</td><td>Sesi tidak sah / belum login</td><td>Login ulang bila auth expired; bukan retry tanpa batas</td></tr><tr><td>403</td><td>Izin tidak cukup</td><td>Pesan tidak berhak, bukan logout otomatis</td></tr><tr><td>404</td><td>Resource tidak ditemukan</td><td>Empty missing / kembali; bukan crash</td></tr><tr><td>409</td><td>Konflik voucher sudah digunakan / expired</td><td>Tampilkan pesan server, jangan klaim sukses</td></tr><tr><td>429</td><td>Rate limit</td><td>Tunggu sesuai kebijakan/Retry-After jika ada; jangan spam</td></tr><tr><td>500/503</td><td>Server gagal/tidak tersedia</td><td>Pesan aman, tombol retry untuk GET atau aksi yang aman diulang</td></tr><tr><td>Network error</td><td>Tidak ada response HTTP</td><td>Jelaskan gagal terhubung; jangan menebak data</td></tr></tbody></table></div><div class="code"><div class="codehead"><span>RHF + Zod · validasi nomor dan voucher</span><button type="button" class="copy">Salin kode</button></div><pre><code>import { z } from &#x27;zod&#x27;;
-
-const voucherSchema = z.object({
-  code: z.string().trim().min(8, &#x27;Minimal 8 karakter&#x27;).max(16),
-  msisdn: z.string().regex(/^08[0-9]{8,12}$/, &#x27;Nomor tidak valid&#x27;),
-});
-// Pakai zodResolver pada React Hook Form.
-// Backend tetap wajib memvalidasi kode, masa berlaku, dan hak akses.</code></pre></div><div class="code"><div class="codehead"><span>Tampilkan state per section · katalog</span><button type="button" class="copy">Salin kode</button></div><pre><code>const { data, isLoading, isError, refetch, isFetching } = useGetPackagesQuery();
-
-if (isLoading) return &lt;p role=&quot;status&quot;&gt;Memuat paket…&lt;/p&gt;;
-if (isError &amp;&amp; !data) return &lt;div role=&quot;alert&quot;&gt;
-  Gagal memuat paket. &lt;button onClick={() =&gt; refetch()}&gt;Coba lagi&lt;/button&gt;
-&lt;/div&gt;;
-if (!data?.length) return &lt;p&gt;Belum ada paket.&lt;/p&gt;;
-// Data cache dapat tetap terlihat saat background refetch;
-// tampilkan indikator isFetching atau pesan gagal refresh.
-return &lt;PackageList items={data} updating={isFetching} /&gt;;</code></pre></div><h3>Simulasi state UI (bukan request sungguhan)</h3><div class="demo"><div><label for="scenario">Response</label><select id="scenario"><option value="loading">Loading</option><option value="success" selected>200 – Sukses</option><option value="empty">200 – Daftar kosong</option><option value="401">401 – Sesi berakhir</option><option value="403">403 – Tidak berhak</option><option value="409">409 – Voucher kedaluwarsa</option><option value="500">500 – Server error</option><option value="network">Network error</option></select><pre id="responsePreview"></pre></div><div id="statePreview" class="state-preview" role="status"></div></div><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Tampilkan pesan backend yang memang aman, fallback generik untuk error teknis, dan status HTTP sebagai dasar tindakan.</li><li>Gunakan role=status atau role=alert sesuai kondisi; pindah fokus ke error form jika perlu.</li><li>Disable submit ketika pending, gunakan error global + field error dari kontrak; jangan retry mutasi pembayaran otomatis.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>catch tanpa handling; semua error ditampilkan sebagai "berhasil".</li><li>Tampilkan stack trace, raw error HTML, SQL, token atau request payload sensitif.</li><li>Satu spinner untuk seluruh aplikasi atau menutup state error dengan dummy data.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Uji voucher EXPIRED2026, nomor MSISDN tak ditemukan, dan jaringan offline. Bandingkan response aktual backend dan state UI.</p></div></section><section class="lesson" id="transactions"><div class="eyebrow">Hari 2 · Section 3</div><h2>Integrasi fitur dan transaksi</h2><p class="lead">Topik 1: mutation, cache invalidation dan optimistic update. Topik 2: sumber kebenaran pembayaran, saldo dan checkout.</p><div class="tablewrap"><table><thead><tr><th scope="col">Fitur</th><th scope="col">API trainer (prefix /api/v1)</th><th scope="col">Display / aturan</th></tr></thead><tbody><tr><td>Dashboard</td><td>GET /dashboard/msisdn; GET /dashboard/usage?msisdn=...</td><td>Kuota dan saldo dari server; cache berdasarkan nomor; server wajib memeriksa ownership.</td></tr><tr><td>Katalog &amp; favorit</td><td>GET /packages; PATCH /packages/{id}/favorite</td><td>Favorit boleh optimistic update + rollback/refetch; hindari toggle berbarengan.</td></tr><tr><td>Beli paket</td><td>POST /packages/{id}/purchases; GET /packages/purchases/{reference}</td><td>QRIS demo, render status pending/success/expired; poll sesuai interval, berhenti ketika terminal/unmount.</td></tr><tr><td>Dompet</td><td>GET /wallet/balance; GET /wallet/transactions; POST /wallet/payments</td><td>Harga mentah, format Rp; saldo dari server setelah sukses. Metode demo qris/va/cc tidak berarti pembayaran riil.</td></tr><tr><td>Voucher</td><td>POST /vouchers/redeem</td><td>Submit code + msisdn; sukses → invalidate Balance, Quota, Transactions.</td></tr><tr><td>Profile</td><td>GET/PATCH /profile; PATCH /profile/identity; GET/POST/PATCH endpoint /profile/family</td><td>Masking NIK dari backend; validasi server; fetch ulang profil.</td></tr><tr><td>Beli SIM / eSIM (pengayaan)</td><td>GET /sim/numbers; POST /sim/orders; GET /sim/orders/{id}/tracking; POST /sim/orders/{id}/activate</td><td>Stepper UI, data order server; jangan simpan NIK/KK atau alamat sensitif.</td></tr></tbody></table></div><div class="code"><div class="codehead"><span>Checkout · kirim ID paket, bukan harga dari client</span><button type="button" class="copy">Salin kode</button></div><pre><code>// Controller Java trainer menerima packageId pada path.
-await createPackagePurchase(packageId).unwrap();
-
-// Poll status berdasarkan reference dari API.
-// UI menampilkan status dari backend, bukan setTimeout jadi success.
-if (purchase.status === &#x27;success&#x27;) {
-  // Invalidate query setelah server mengonfirmasi transaksi.
-  dispatch(baseApi.util.invalidateTags([
-    &#x27;Balance&#x27;, &#x27;Quota&#x27;, &#x27;Transactions&#x27;, &#x27;Packages&#x27;, &#x27;Profile&#x27;
-  ]));
+// Di UI: tangani juga network error, loading, dan empty state.
+// Tampilkan pesan sesuai kontrak; jangan render HTML dari error.</code></pre></div></section>
+<section class="lesson" id="lab1"><div class="eyebrow">Hari 1 · Praktik ±60 menit</div><h2>Optional → ErrorResponse → UI</h2><p>Bahan trainer: proyek DTO portal dengan data dummy dan UI portal (atau prompt AI untuk membuatnya).</p><ol><li><strong>20 menit:</strong> implementasikan cariCustomer yang mengembalikan Optional. Pemanggil memilih data sukses atau ErrorResponse.</li><li><strong>15 menit:</strong> buat enum kode error beserta pesan; uji hasil pencarian ditemukan/tidak ditemukan.</li><li><strong>25 menit:</strong> hubungkan UI ke JSON sukses/error dari fixture atau backend latihan; uji pesan pada portal.</li></ol><h3>Prompt AI untuk peserta</h3><div class="code"><div class="codehead"><strong>Prompt</strong><button class="copy" type="button">Salin kode</button></div><pre><code>Gunakan UI Portal Pelanggan Telco (katalog paket, dompet pulsa,
+redeem voucher, customer profile) yang sudah ada. Buat tampilan
+modern dan responsif. Ikuti kontrak JSON dari trainer.
+Error berbentuk {kode, pesan}; jangan ciptakan field atau endpoint.
+Tampilkan loading, sukses, daftar kosong dan error dengan aman.
+Harga/saldo adalah number, format Rupiah hanya di UI.
+Gunakan data dummy; laporkan asumsi dan file yang diubah.</code></pre></div><h3>Output dan kriteria lulus</h3><ul><li>Enum kode error dan ErrorResponse.</li><li>Customer ditemukan dan tidak ditemukan diuji.</li><li>UI menampilkan pesan error dari kontrak tanpa bocoran teknis.</li></ul></section><section class="lesson" id="day2"><div class="eyebrow">Hari 2 · Prasyarat ±10 menit</div><h2>Interface, constructor injection, record</h2><p>Interface menentukan kontrak; class memakai <code>implements</code> untuk memenuhi kontrak. Constructor menerima kebutuhan (dependency), bukan membuatnya sendiri. Record untuk DTO request/response.</p><div class="code"><div class="codehead"><strong>Java biasa — sebelum Spring</strong><button class="copy" type="button">Salin kode</button></div><pre><code>interface PaymentGateway {
+    void bayar(long nominal);
 }
-// Demo backend dapat auto-settle ketika dipoll; produksi gunakan
-// konfirmasi payment gateway/webhook yang diverifikasi server.</code></pre></div><h3>Jangan optimistic update untuk uang</h3><p>Favorit adalah aksi yang relatif mudah dibatalkan. Saldo, kuota, pemakaian voucher dan transaksi harus mengikuti konfirmasi server; frontend dapat menampilkan pending, bukan menambah saldo secara lokal. Production: server kalkulasi harga dari catalog, validasi ownership, cek status gateway, transaksi atomik, idempotency key sesuai kontrak, dan mencegah replay/double charge. Tidak perlu menambahkan endpoint/idempotency yang fiktif ke demo.</p><div class="compare"><div class="good"><strong>✓ Lakukan</strong><ul><li>Pisahkan status HTTP dari status pembayaran (200 dapat berisi pending).</li><li>Disable submit ganda untuk UX; server perlu idempotency dan transaksi konsisten untuk benar-benar mencegah duplikasi.</li><li>Setelah response sukses invalidate cache dan gunakan saldo/kuota dari server.</li></ul></div><div class="bad"><strong>✕ Hindari</strong><ul><li>POST harga Rp1 dari browser lalu server percaya input client; mengubah saldo Redux sebagai transaksi final.</li><li>Redirect dari QR dianggap sukses tanpa verifikasi server.</li><li>Retry pembayaran secara buta, atau simpan nomor kartu/CVV dalam state global.</li></ul></div></div><div class="checkpoint"><strong>Checkpoint</strong><p>Mulai pembelian paket QRIS demo, tampilkan pending, poll sampai server success/expired, lalu periksa apakah Dashboard dan Wallet terbarui. Uji voucher yang sudah dipakai.</p></div></section><section class="lesson" id="security"><div class="eyebrow">Hari 2 · Section 4</div><h2>Security review, AI dan kualitas frontend</h2><p class="lead">Topik 1: data sensitif, CSRF/XSS, konfigurasi. Topik 2: prompt engineering dan acceptance test.</p><div class="tablewrap"><table><thead><tr><th scope="col">Data/kontrol</th><th scope="col">Best practice</th><th scope="col">Jangan</th></tr></thead><tbody><tr><td>Password &amp; OTP</td><td>Transient form, HTTPS, reset; BE hash/verifikasi/rate limit</td><td>Persistent storage, logs, commit, prompt AI</td></tr><tr><td>Session ID/token</td><td>Cookie HttpOnly/Secure/SameSite yang sesuai atau desain bearer sesuai kontrak; expiry/logout</td><td>LocalStorage/sessionStorage/Redux Persist untuk credential; hardcode</td></tr><tr><td>NIK/KK/kartu</td><td>Minimalkan, mask dari server; gateway payment SDK untuk kartu</td><td>Data riil pada demo/prompt/screenshot; simpan CVV atau NIK mentah</td></tr><tr><td>XSS</td><td>Render string React normal, hindari raw HTML; sanitasi jika benar-benar perlu, CSP sebagai defense in depth</td><td>dangerouslySetInnerHTML dari API tanpa sanitasi</td></tr><tr><td>CSRF</td><td>Cookie auto dikirim; backend token CSRF atau skema yang sesuai, origin validation, SameSite sebagai tambahan</td><td>Menganggap cookie HttpOnly atau CORS sendirian cukup</td></tr><tr><td>Environment &amp; logging</td><td>VITE_* hanya publik; audit git diff, logs tanpa data pribadi</td><td>Masukkan secret backend, NIK, header Authorization atau cookie ke repo</td></tr></tbody></table></div><div class="code"><div class="codehead"><span>Prompt AI untuk membuat UI berdasarkan kontrak</span><button type="button" class="copy">Salin kode</button></div><pre><code>Buat komponen React TypeScript Portal Telco sesuai JSON/endpoint terlampir.
-Jangan ubah field, unit, enum, atau menciptakan endpoint.
-Backend adalah sumber kebenaran harga, saldo, akses, dan status transaksi.
-Format price di UI dengan Intl.NumberFormat; pertahankan tipe number.
-Gunakan loading, empty, error, success; blok submit ganda.
-Gunakan session check sesuai kontrak (tidak membuat /auth/refresh fiktif).
-Route guard hanya UX; tandai backend authorization yang belum tersedia.
-Jangan simpan credential/OTP/NIK/KK atau log payload sensitif.
-Gunakan data dummy; responsive mobile, label dan focus yang jelas.
-Sertakan kriteria penerimaan, test negative case, list asumsi dan gap.
-Jangan klaim aplikasi production-ready jika kontrol server belum diverifikasi.</code></pre></div><h3>Review hasil AI sebelum merge</h3><ol><li>Cek kode: imported library memang terpasang, semua endpoint ada, field cocok, tidak ada nilai palsu.</li><li>Cek Network: status HTTP, body mentah, cookie/session, query key, request yang salah.</li><li>Cek Security: uji akses dengan data dummy pada lingkungan sendiri; jangan menaruh token, OTP atau NIK ke prompt.</li><li>Cek UX: reload, error, empty, pending, tab/keyboard, mobile; jumlah uang tetap number.</li><li>Jalankan lint bila tersedia, <code>npm run build</code>, commit hanya file yang perlu.</li></ol><div class="checkpoint"><strong>Checkpoint</strong><p>Ambil satu kode dari AI, tunjukkan satu asumsi salah, perbaiki berdasarkan kontrak, dan tulis bukti pengujian. Jadikan kekurangan server demo sebagai temuan, bukan menyembunyikannya.</p></div></section><section class="lesson" id="labs2"><div class="eyebrow">Hari 2 · Guided labs</div><h2>Praktik fitur dan audit</h2><div class="grid"><article class="mini"><h3>Lab 1 · Wallet dan Checkout</h3><ol><li>Ambil raw saldo, histori, harga paket.</li><li>Gunakan formatRupiah; uji 0 dan null.</li><li>Checkout dari ID paket, status pending dan poll server.</li><li>Invalidate cache jika sukses, handling failed/expired.</li></ol><p><b>Acceptance:</b> angka tetap raw, status dan saldo sesuai API, tidak ada fake success/double submit.</p></article><article class="mini"><h3>Lab 2 · Voucher dan Profile</h3><ol><li>Validasi form voucher dan profil dengan Zod.</li><li>Redeem valid, expired, invalid, sudah dipakai.</li><li>Profile loading/error, masked identity, update kemudian refetch.</li><li>Audit akses dan storage; uji ownership jika API peserta mendukung.</li></ol><p><b>Acceptance:</b> pesan aman, data setelah mutasi benar, tidak ada credential atau NIK mentah di storage.</p></article></div><h3>Security point + build</h3><p>Lengkapi satu tugas inti: revisi modul paling berisiko. Demo minimal katalog → login → dashboard → wallet/voucher → profile → logout; wizard SIM pengayaan apabila waktu tersedia. UI harus bisa dipakai lewat keyboard dan mobile, tetapi audit data contract dan behavior menjadi prioritas.</p>
-<div id="auditList" class="checklist"></div><p id="auditProgress" aria-live="polite"></p><p>Worklog: apa yang dibuat, test positif dan negatif, evidence Network tanpa data sensitif, asumsi/gap backend dan tindakan selanjutnya. Commit perbaikan, jalankan <code>npm run build</code>.</p></section><section class="lesson" id="quiz"><h2>Quiz menjelang penutupan</h2><p>Pilih jawaban untuk menguji pemahaman, bukan menghafal tampilan UI. Tidak ada quiz review materi kemarin di pembukaan.</p><div id="quizList"></div><div class="actions"><button id="quizCheck" type="button">Periksa jawaban</button><button id="quizReset" type="button" class="secondary">Ulangi</button><output id="quizScore" aria-live="polite"></output></div><h3>Refleksi singkat</h3><ol><li>Mengapa frontend guard tidak cukup untuk melindungi saldo pelanggan?</li><li>Bagaimana menangani UI ketika API mengirim balance 0, null, atau HTTP 404?</li><li>Jika AI membuat endpoint refresh yang tidak ada dan menampilkan QRIS sukses otomatis, apa yang kamu perbaiki dan bagaimana membuktikannya?</li></ol></section>
-<section class="lesson" id="resources"><h2>Referensi dan pengayaan</h2><div class="links"><a href="materi-setup-library.html">Panduan instalasi library</a><a href="referensi-ui.html#wireframe">Wireframe dan referensi komponen UI</a><a href="https://github.com/HilmanShinichi/be_portal_telco_java">REST API Java trainer (demo)</a><a href="https://github.com/HilmanShinichi/ui_portal_telco_trainer">Source UI trainer (demo)</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP Authentication</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">OWASP Session Management</a><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP CSRF Prevention</a><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN HTTP status</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat">MDN Intl.NumberFormat</a><a href="https://redux-toolkit.js.org/rtk-query/overview">RTK Query</a><a href="https://reactrouter.com/">React Router</a></div></section></main></div><footer>Portal Telco Self-Care · Materi peserta</footer><script>
+
+class BankPaymentGateway implements PaymentGateway {
+    public void bayar(long nominal) {
+        // Simulasi latihan, tidak menghubungi bank.
+    }
+}
+
+class TopupService {
+    private final PaymentGateway gateway;
+
+    TopupService(PaymentGateway gateway) {
+        this.gateway = gateway;
+    }
+
+    void topup(long nominal) {
+        if (nominal &lt;= 0) {
+            throw new IllegalArgumentException("Nominal harus positif");
+        }
+        gateway.bayar(nominal);
+    }
+}
+
+// Di main / composition root:
+TopupService service = new TopupService(new BankPaymentGateway());</code></pre></div><p>Padanan TS/NestJS: interface sebagai kontrak, constructor menerima dependency; Spring menyediakan bean seperti dependency injection container NestJS. Berbeda dari TypeScript, interface Java tersedia dalam sistem tipe runtime.</p></section>
+<section class="lesson" id="spring"><div class="eyebrow">Hari 2 · Materi ±50 menit</div><h2>Java di balik Spring Boot</h2><h3>1. Aplikasi dimulai dari main</h3><div class="code"><div class="codehead"><strong>TelcoApplication.java</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class TelcoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(TelcoApplication.class, args);
+    }
+}</code></pre></div><h3>2–3. Anotasi dan Controller–Service–Repository</h3><div class="flow"><div><strong>UI</strong><small>HTTP / JSON</small></div><span>→</span><div><strong>Controller</strong><small>@RestController</small></div><span>→</span><div><strong>Service</strong><small>@Service</small></div><span>→</span><div><strong>Repository</strong><small>@Repository</small></div></div><div class="tablewrap"><table><thead><tr><th>Layer</th><th>Tugas</th><th>Jangan</th></tr></thead><tbody><tr><td>Controller</td><td>Menerima request, validasi DTO, memanggil service dan menentukan response.</td><td>Menaruh semua aturan bisnis dan query database.</td></tr><tr><td>Service</td><td>Aturan bisnis registrasi dan topup; delegasi akses data atau gateway.</td><td>Membuat dependency dengan new sendiri.</td></tr><tr><td>Repository</td><td>Mengambil dan menyimpan data; boleh in-memory pada latihan.</td><td>Mengatur tampilan UI atau HTTP status.</td></tr></tbody></table></div><h3>4. IoC dan Dependency Injection</h3><div class="compare"><div class="mini"><h3>Sebelum Spring</h3><p>Main membuat <code>BankPaymentGateway</code>, lalu membuat <code>TopupService(gateway)</code>. Main mengatur urutan penciptaan object.</p></div><div class="mini"><h3>Sesudah Spring</h3><p>Spring container menemukan bean, membuat gateway, lalu mengisi constructor service dan controller. Class mendeklarasikan kebutuhannya.</p></div></div><div class="code"><div class="codehead"><strong>Spring — gateway dan service (file terpisah)</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
+// PaymentGateway tetap interface Java biasa.
+// Simpan dua class berikut di file terpisah sesuai namanya.
+
+@Component
+class BankPaymentGateway implements PaymentGateway {
+    public void bayar(long nominal) {
+        // Simulasi, bukan transaksi uang sungguhan.
+    }
+}
+
+@Service
+class TopupService {
+    private final PaymentGateway gateway;
+
+    TopupService(PaymentGateway gateway) {
+        this.gateway = gateway; // diisi Spring
+    }
+
+    void topup(long nominal) {
+        if (nominal &lt;= 0) {
+            throw new IllegalArgumentException("Nominal harus positif");
+        }
+        gateway.bayar(nominal);
+    }
+}</code></pre></div><p>Pastikan class berada di package yang dipindai Spring. Satu constructor tidak perlu @Autowired. Jika ada beberapa implementasi PaymentGateway, tentukan bean yang digunakan (misalnya @Qualifier).</p><h3>5. Validasi input ketat dengan record</h3><div class="code"><div class="codehead"><strong>DTO — Jakarta Bean Validation (Spring Boot 3+)</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import jakarta.validation.constraints.*;
+
+record RegistrasiRequest(
+    @NotBlank(message = "Nama wajib diisi")
+    String nama,
+
+    @NotBlank(message = "Nomor wajib diisi")
+    @Pattern(regexp = "^08\\d{8,11}$",
+             message = "Format nomor tidak valid")
+    String msisdn
+) {}
+
+record TopupRequest(
+    @NotBlank(message = "Nomor wajib diisi")
+    @Pattern(regexp = "^08\\d{8,11}$",
+             message = "Format nomor tidak valid")
+    String msisdn,
+
+    @NotNull(message = "Nominal wajib diisi")
+    @Positive(message = "Nominal harus positif")
+    Long nominal
+) {}</code></pre></div><p><code>@Positive</code> sendiri tidak menolak null; gunakan <code>@NotNull</code> untuk nominal wajib. Nomor telepon disimpan sebagai String agar nol di depan tidak hilang. Rule nomor ini hanya contoh kelas.</p><div class="code"><div class="codehead"><strong>Controller — @Valid pada request body</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+class TelcoController {
+    private final RegistrasiService registrasiService;
+    private final TopupService topupService;
+
+    TelcoController(RegistrasiService registrasiService,
+                    TopupService topupService) {
+        this.registrasiService = registrasiService;
+        this.topupService = topupService;
+    }
+
+    @PostMapping("/registrasi")
+    Map&lt;String, String&gt; registrasi(
+        @Valid @RequestBody RegistrasiRequest request) {
+        registrasiService.registrasi(request);
+        return Map.of("pesan", "Registrasi berhasil");
+    }
+
+    @PostMapping("/topup")
+    Map&lt;String, String&gt; topup(
+        @Valid @RequestBody TopupRequest request) {
+        topupService.topup(request.nominal());
+        return Map.of("pesan", "Simulasi topup diterima");
+    }
+}</code></pre></div><p>Latihan gateway tidak mengubah saldo riil. Untuk aplikasi nyata, identitas pelanggan, kepemilikan dan transaksi harus diverifikasi server; jangan anggap contoh ini siap produksi.</p><div class="code"><div class="codehead"><strong>Repository & service — registrasi in-memory</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+
+@Repository
+class CustomerRepository {
+    private final Map&lt;String, Customer&gt; data =
+        new ConcurrentHashMap&lt;&gt;();
+
+    boolean simpanJikaBaru(Customer customer) {
+        return data.putIfAbsent(customer.msisdn(), customer) == null;
+    }
+}
+
+@Service
+class RegistrasiService {
+    private final CustomerRepository repository;
+
+    RegistrasiService(CustomerRepository repository) {
+        this.repository = repository;
+    }
+
+    void registrasi(RegistrasiRequest request) {
+        boolean baru = repository.simpanJikaBaru(
+            new Customer(request.msisdn(), request.nama())
+        );
+        if (!baru) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Nomor sudah terdaftar"
+            );
+        }
+    }
+}
+// Gunakan record Customer dari hari 1.
+// Data latihan hilang saat aplikasi restart.</code></pre></div><div class="code"><div class="codehead"><strong>Error handler — status 400 dan pesan konsisten</strong><button class="copy" type="button">Salin kode</button></div><pre><code>import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestControllerAdvice
+class ApiErrorHandler {
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity&lt;ErrorResponse&gt; validasi(
+        MethodArgumentNotValidException ex) {
+        var field = ex.getBindingResult().getFieldError();
+        String pesan = field == null
+            ? "Input tidak valid" : field.getDefaultMessage();
+        return ResponseEntity.badRequest().body(
+            new ErrorResponse(KodeError.INPUT_TIDAK_VALID.name(), pesan)
+        );
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity&lt;ErrorResponse&gt; jsonSalah() {
+        return ResponseEntity.badRequest().body(
+            KodeError.JSON_TIDAK_VALID.toResponse()
+        );
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    ResponseEntity&lt;ErrorResponse&gt; konflik(ResponseStatusException ex) {
+        // Untuk konflik registrasi contoh ini saja.
+        return ResponseEntity.status(ex.getStatusCode()).body(
+            KodeError.REGISTRASI_GAGAL.toResponse()
+        );
+    }
+}</code></pre></div><p>Handler memakai enum hari 1 untuk kode validasi, JSON tidak valid, dan registrasi gagal. Handler hanya mencakup kasus yang didemokan, bukan seluruh exception produksi.</p><h3>6. Membaca pom.xml</h3><p>Buat proyek via Spring Initializr dengan Maven, Java, Spring Web dan Validation. Starter mengelola dependency yang diperlukan; analogi package.json, tetapi Maven juga mengatur proses build Java.</p><div class="code"><div class="codehead"><strong>pom.xml — di dalam dependencies</strong><button class="copy" type="button">Salin kode</button></div><pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre></div><div class="code"><div class="codehead"><strong>Terminal — dari folder proyek</strong><button class="copy" type="button">Salin kode</button></div><pre><code>java -version
+./mvnw spring-boot:run
+# Windows PowerShell: .\mvnw.cmd spring-boot:run
+# Jika Maven terinstal global: mvn spring-boot:run</code></pre></div><p>Gunakan JDK yang sesuai dengan versi proyek. Maven Wrapper memungkinkan menjalankan Maven tanpa instalasi global (tetap memerlukan JDK dan akses untuk mengunduh dependency awal).</p><h3>7. Lombok (kenali kode AI)</h3><p><code>@RequiredArgsConstructor</code> menghasilkan constructor untuk field yang wajib diisi, seperti final; <code>@Slf4j</code> menyediakan logger. Keduanya memerlukan konfigurasi dependency/annotation processing Lombok. Mulai dari constructor eksplisit agar IoC mudah dipahami; Lombok bukan syarat lab.</p><div class="checkpoint"><strong>Cek pemahaman</strong><p>Siapa yang memanggil constructor TopupService di Spring? Apa tugas Controller, Service, dan Repository?</p></div></section>
+<section class="lesson" id="lab2"><div class="eyebrow">Hari 2 · Praktik ±60 menit</div><h2>Spring Boot berlapis dan validasi DTO</h2><p>Bahan trainer: proyek Spring Initializr kosong, TopupService Java biasa, dan interface PaymentGateway.</p><ol><li><strong>15 menit:</strong> pindahkan TopupService ke Spring, tambahkan anotasi, hilangkan new untuk membuat dependency manual.</li><li><strong>25 menit:</strong> buat Controller Registrasi dan Topup, Service, Repository in-memory, DTO record dan @Valid.</li><li><strong>15 menit:</strong> uji input salah dengan curl atau Postman; pastikan HTTP 400 dan pesan jelas.</li><li><strong>5 menit:</strong> gambar siapa yang membuat object sebelum/sesudah Spring.</li></ol><div class="code"><div class="codehead"><strong>curl — request invalid, target 400</strong><button class="copy" type="button">Salin kode</button></div><pre><code>curl -i -X POST http://localhost:8080/api/registrasi \
+  -H 'Content-Type: application/json' \
+  -d '{"nama":"","msisdn":"123"}'
+
+curl -i -X POST http://localhost:8080/api/topup \
+  -H 'Content-Type: application/json' \
+  -d '{"msisdn":"081234567890","nominal":-10000}'</code></pre></div><div class="code"><div class="codehead"><strong>curl — request valid, simulasi</strong><button class="copy" type="button">Salin kode</button></div><pre><code>curl -i -X POST http://localhost:8080/api/registrasi \
+  -H 'Content-Type: application/json' \
+  -d '{"nama":"Pelanggan Demo","msisdn":"081234567890"}'
+
+curl -i -X POST http://localhost:8080/api/topup \
+  -H 'Content-Type: application/json' \
+  -d '{"msisdn":"081234567890","nominal":10000}'</code></pre></div><p>URL dan port mengikuti contoh controller. Gunakan terminal yang mendukung sintaks curl ini atau Postman; Windows PowerShell bisa memakai curl.exe dengan sintaks quoting yang sesuai.</p><div class="code"><div class="codehead"><strong>Prompt AI — pendamping praktik</strong><button class="copy" type="button">Salin kode</button></div><pre><code>Bantu saya memindahkan TopupService Java biasa ke Spring Boot
+dengan constructor injection. Buat Controller-Service-Repository
+untuk latihan registrasi dan topup in-memory, DTO record,
+Jakarta Bean Validation dan @Valid. Gunakan ErrorResponse {kode,pesan}
+untuk input invalid. Jelaskan setiap anotasi dan file.
+Jangan menambah autentikasi, database, Lombok atau fitur lain
+di luar instruksi. Buat contoh curl sukses dan HTTP 400.</code></pre></div><h3>Output dan kriteria lulus</h3><ul><li>Aplikasi berlapis berjalan dan DTO tervalidasi.</li><li>Request invalid menghasilkan HTTP 400 serta pesan jelas.</li><li>Diagram penciptaan object sebelum dan sesudah Spring.</li></ul></section><section class="lesson" id="quiz"><div class="eyebrow">Menjelang penutupan hari 2</div><h2>Quiz akhir</h2><p>15 pilihan ganda dan 3 refleksi; tidak ada Kahoot atau quiz pembuka.</p><div id="quizList"></div><div class="actions"><button type="button" id="quizCheck">Periksa jawaban</button><button type="button" class="secondary" id="quizReset">Ulangi</button><strong id="quizScore" aria-live="polite"></strong></div><h3>Refleksi</h3><ol><li>Jelaskan alur Optional sampai pesan error muncul pada UI.</li><li>Gambar siapa yang membuat gateway, service, controller dan repository sebelum/sesudah Spring; jelaskan tiap layer.</li><li>Jelaskan bagaimana validasi DTO mencegah input invalid; sertakan satu contoh request salah dan responsnya.</li></ol></section><section class="lesson" id="resources"><h2>Bahan dan referensi tambahan</h2><p>Gunakan bahan trainer yang sesuai dengan kontrak latihan. UI dan library frontend adalah pendukung, bukan target wajib silabus. Authentication dan authorization tidak menjadi topik wajib.</p><div class="links"><a href="https://github.com/HilmanShinichi/ui_portal_telco_trainer">Repo UI trainer</a><a href="https://github.com/HilmanShinichi/be_portal_telco_java">Repo backend Java</a><a href="https://start.spring.io/">Spring Initializr</a><a href="referensi-ui.html#wireframe">Referensi desain UI (opsional)</a><a href="materi-setup-library.html">Setup library UI (opsional)</a></div></section></main></div><footer>Portal Pelanggan Telco · Materi Java Basic</footer><script>
 const root=document.documentElement;
 if(location.hash === '#wireframe') location.replace('referensi-ui.html#wireframe');
-else if (['#stack','#folder','#code','#atomic'].includes(location.hash)) location.hash='#integration';
+else if (['#stack','#folder','#code','#atomic','#integration'].includes(location.hash)) location.hash='#overview';
 let theme;try{theme=localStorage.getItem('telco-engineering-theme')}catch{}
 root.classList.toggle('dark',theme?theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
 document.getElementById('theme').onclick=()=>{root.classList.toggle('dark');try{localStorage.setItem('telco-engineering-theme',root.classList.contains('dark')?'dark':'light')}catch{}};
 document.getElementById('print').onclick=()=>window.print();
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const s=b.closest('.code').querySelector('code').textContent;try{await navigator.clipboard.writeText(s);b.textContent='Tersalin';setTimeout(()=>b.textContent='Salin kode',1100)}catch{b.textContent='Pilih dan salin kode'}}));
 const raw=document.getElementById('rawPrice');const format=new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0,minimumFractionDigits:0});
-function renderNumber(){const a=raw.valueAsNumber;const v=raw.value===''||!Number.isFinite(a)||a<0||!Number.isInteger(a)||a>1000000000?null:a;document.getElementById('rawJSON').textContent=JSON.stringify({price:v},null,2);document.getElementById('priceUI').textContent=v===null?'—':format.format(v).replace(/\s/g,'')}
+function renderNumber(){const a=raw.valueAsNumber;const v=raw.value===''||!Number.isFinite(a)||a<0||!Number.isInteger(a)||!Number.isSafeInteger(a)?null:a;document.getElementById('rawJSON').textContent=JSON.stringify({saldo:v},null,2);document.getElementById('priceUI').textContent=v===null?'—':format.format(v).replace(/\s/g,'')}
 raw.addEventListener('input',renderNumber);renderNumber();
-const states={loading:['Request berjalan','Memuat data…','Belum ada response'],success:['HTTP 200','Saldo Rp10.000',{status:'successfully',message:'OK',data:{balance:10000}}],empty:['HTTP 200','Belum ada paket',{status:'successfully',message:'OK',data:[]}],401:['HTTP 401','Sesi berakhir. Silakan masuk kembali.',{status:'failed',message:'Unauthorized',data:null}],403:['HTTP 403','Anda tidak memiliki izin.',{status:'failed',message:'Forbidden',data:null}],409:['HTTP 409','Voucher kedaluwarsa.',{status:'failed',message:'Voucher expired',data:null}],500:['HTTP 500','Terjadi kendala. Coba lagi nanti.',{status:'failed',message:'Internal error',data:null}],network:['Tidak ada HTTP status','Tidak dapat terhubung. Periksa jaringan.','Network error']};
+const states={success:["HTTP 200","Pelanggan Demo",{msisdn:"081234567890",nama:"Pelanggan Demo"}],empty:["HTTP 200","Belum ada paket",[]],customer:["HTTP 404","Pelanggan tidak ditemukan",{kode:"CUSTOMER_TIDAK_DITEMUKAN",pesan:"Pelanggan tidak ditemukan"}],saldo:["HTTP 409","Saldo pulsa tidak mencukupi",{kode:"SALDO_KURANG",pesan:"Saldo pulsa tidak mencukupi"}],voucher:["HTTP 409","Voucher sudah kedaluwarsa",{kode:"VOUCHER_KEDALUWARSA",pesan:"Voucher sudah kedaluwarsa"}],server:["HTTP 500","Terjadi kendala. Coba lagi.",{kode:"SERVER_ERROR",pesan:"Terjadi kendala. Coba lagi."}]};
 const sel=document.getElementById('scenario');function state(){const [status,label,body]=states[sel.value];document.getElementById('responsePreview').textContent=typeof body==='string'?body:JSON.stringify(body,null,2);const p=document.getElementById('statePreview');p.replaceChildren();const h=document.createElement('strong');h.textContent=status;const d=document.createElement('p');d.textContent=label;p.append(h,d)}sel.addEventListener('change',state);state();
-const checks=['Kontrak DTO dan enum cocok dengan backend','Harga/kuota tetap angka dan 0 berbeda dari null','Login/reload/logout diuji dengan sesi backend','401/403 dibedakan dan ownership diuji atau gap demo dicatat','Tidak ada token, password, OTP, NIK/KK atau CVV di storage/log/prompt','Loading, empty, error, success terlihat; keyboard dan mobile dicek','Transaksi menunggu konfirmasi server; tidak ada fake success','Build dan worklog selesai'];
-let done=[];try{done=JSON.parse(localStorage.getItem('telco-engineering-checks')||'[]')}catch{}if(!Array.isArray(done))done=[];
-const audit=document.getElementById('auditList');checks.forEach((x,i)=>{const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=Boolean(done[i]);c.addEventListener('change',()=>{done[i]=c.checked;try{localStorage.setItem('telco-engineering-checks',JSON.stringify(done))}catch{}progress()});l.append(c,document.createTextNode(' '+x));audit.append(l)});function progress(){document.getElementById('auditProgress').textContent=checks.filter((_,i)=>done[i]).length+' / '+checks.length+' selesai'}progress();
-const questions=[
-['Apa bedanya authentication dan authorization?',['Keduanya sama','Authentication identitas; authorization izin','Authorization mengganti password','Authentication hanya CSS'],1,'Sesi membuktikan identitas, policy memeriksa izin.'],
-['Backend seharusnya mengirim harga 10 ribu sebagai?',['"Rp10.000"','"10000 rupiah"','10000','"10K"'],2,'Angka mentah untuk perhitungan; UI yang format.'],
-['Jika balance = 0, bagaimana UI menampilkan?',['Tidak tersedia','Rp0','Rp1','Loading'],1,'0 adalah nilai valid, berbeda dengan null.'],
-['ProtectedRoute menyembunyikan dashboard. Apakah API sudah aman?',['Ya','Ya jika CSS','Tidak, server harus enforce akses','Ya jika URL sulit ditebak'],2,'Route guard hanya untuk UX.'],
-['Sesi pengguna kedaluwarsa: status yang lazim?',['201','401','403','500'],1,'401 menandai kredensial tidak sah; 403 izin tidak cukup.'],
-['Kapan boleh refresh token?',['Semua error','Ketika kontrak refresh memang tersedia dan kondisi sesuai','Ketika voucher invalid','Selalu pada 403'],1,'Backend Java demo tidak punya endpoint refresh.'],
-['Cookie HttpOnly berarti?',['JavaScript tidak dapat membacanya melalui document.cookie','Akses semua endpoint otomatis diizinkan','CSRF otomatis hilang','Boleh log password'],0,'HttpOnly membantu mengurangi pencurian cookie via JS, tidak mencegah semua XSS/CSRF.'],
-['Setelah QRIS berstatus pending, UI seharusnya?',['Tampilkan sukses','Tambah saldo sendiri','Tunggu/poll status server sesuai kontrak','Hapus histori transaksi'],2,'Server adalah sumber kebenaran transaksi.'],
-['Voucher gagal karena sudah dipakai. Yang benar?',['Tambah saldo dulu','Tampilkan pesan error dan jangan klaim sukses','Retry tanpa batas','Ubah kode response di UI'],1,'Jangan melakukan optimistic update untuk transaksi uang.'],
-['Mana data yang boleh disimpan sebagai preferensi non-sensitif?',['OTP','Password','NIK','Tema tampilan'],3,'Tema bukan credential.'],
-['Daftar paket [] dengan HTTP 200 berarti?',['Error pasti','Empty state','401','Reload login'],1,'Daftar kosong adalah response sukses yang valid.'],
-['Setelah redeem sukses, apa tindakan tepat?',['Invalidate/refetch cache yang relevan','Hardcode saldo 50000','Simpan seluruh response di localStorage','Reload halaman tanpa cek'],0,'Saldo/kuota/riwayat mengikuti server.'],
-['Kenapa frontend perlu validasi input tetapi backend tetap validasi?',['FE tidak bisa menampilkan error','Client bisa dilewati; server menentukan aturan bisnis','Backend hanya CSS','Supaya tidak perlu API'],1,'Kredensial, hak akses, harga dan voucher harus diverifikasi server.'],
-['Jika AI membuat field/endpoint yang tidak ada, apa tindakan?',['Ikuti AI','Ubah UI agar sesuai kontrak aktual dan catat asumsi','Ubah data jadi hardcode','Abaikan error'],1,'Kontrak API menjadi acuan.'],
-['Yang benar untuk error teknis adalah?',['Tampilkan stack trace dan SQL','Kirim password pada log','Pesan aman untuk user dan detail secukupnya di log server terlindungi','Selalu 200'],2,'Hindari membocorkan implementasi atau data sensitif.']
-];
+
+const questions=[["Apa yang memicu NullPointerException?",["Mengakses member pada referensi null","List kosong","Nilai angka nol","HTTP 404"],0,"Null berbeda dari list kosong atau nol."],["Apa yang terjadi saat Optional kosong dipanggil get()?",["Mengembalikan 0","NoSuchElementException","HTTP 200 otomatis","String kosong"],1,"Gunakan map/orElse atau periksa keberadaan nilai."],["Format pesan error untuk UI yang disepakati?",["Stack trace","Query SQL","Record ErrorResponse(kode, pesan)","Password"],2,"Kode stabil dan pesan aman."],["Status yang sesuai untuk input invalid?",["200","201","400","500"],2,"Request invalid adalah kesalahan client."],["Fungsi enum kode error?",["Mengganti JSON","Mengumpulkan kode dan pesan yang konsisten","Mengganti database","Menyembunyikan HTTP status"],1,"Gunakan katalog terpusat."],["Siapa yang memanggil constructor TopupService setelah memakai Spring?",["UI","Spring container","Repository selalu","Postman"],1,"Container mengelola bean dan mengisi dependency."],["Layer mana yang menjalankan aturan bisnis?",["Controller","Service","Repository","CSS"],1,"Controller menerima request; repository akses data."],["Apa peran @Repository?",["Mengatur warna UI","Menerima HTTP request","Akses dan penyimpanan data","Membuat semua DTO"],2,"Repository memisahkan akses data."],["Apa yang memicu validasi constraint pada request body?",["@Valid","@Slf4j","@Repository","@RequiredArgsConstructor"],0,"@Valid dengan constraint DTO dan starter validation."],["Bagaimana menolak nominal null dan negatif?",["@Positive saja","@NotBlank saja","@NotNull dan @Positive","Tidak perlu validasi"],2,"@Positive saja mengizinkan null."],["Apa fungsi @RequiredArgsConstructor?",["Menghasilkan constructor field yang wajib","Membuat database","Membuat endpoint","Melakukan validasi HTTP"],0,"Lombok mengurangi boilerplate bila dikonfigurasi."],["Dependency untuk Bean Validation pada contoh?",["starter-web saja","starter-validation","Recharts","Vite"],1,"Starter validation menyediakan dukungan validasi."],["Cara backend mengirim harga sepuluh ribu?",["\"Rp10.000\"","10000","\"10K\"","\"sepuluh ribu\""],1,"Number mentah; UI memformat."],["Apa perbedaan saldo 0 dan null?",["Sama","0 valid; null berarti nilai tidak ada","0 adalah 500","null berarti berhasil topup"],1,"Jangan gunakan pemeriksaan truthy yang menyamakan keduanya."],["Setelah AI menghasilkan kode, apa langkah yang tepat?",["Langsung anggap benar","Uji kontrak JSON, validasi dan error","Tambahkan endpoint sendiri tanpa cek","Hapus validasi"],1,"AI mempercepat, peserta tetap memverifikasi."]];
 const quiz=document.getElementById('quizList');questions.forEach(([q,opts],i)=>{const f=document.createElement('fieldset');f.className='quiz-question';const l=document.createElement('legend');l.textContent=(i+1)+'. '+q;f.append(l);opts.forEach((o,j)=>{const a=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='q'+i;r.value=j;a.append(r,document.createTextNode(' '+o));f.append(a)});const out=document.createElement('p');out.className='feedback';f.append(out);quiz.append(f)});
 document.getElementById('quizCheck').onclick=()=>{let score=0,answered=0;[...quiz.children].forEach((f,i)=>{const val=f.querySelector('input:checked');const out=f.querySelector('.feedback');if(val)answered++;const correct=val&&Number(val.value)===questions[i][2];if(correct)score++;out.textContent=(correct?'Benar. ':val?'Belum tepat. ':'Belum dijawab. ')+questions[i][3]});document.getElementById('quizScore').textContent=score+'/'+questions.length+' benar · '+answered+' terjawab'};
 document.getElementById('quizReset').onclick=()=>{quiz.querySelectorAll('input').forEach(r=>r.checked=false);quiz.querySelectorAll('.feedback').forEach(o=>o.textContent='');document.getElementById('quizScore').textContent=''};

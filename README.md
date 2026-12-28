@@ -1,30 +1,28 @@
-# Materi Bootcamp Frontend Engineering — Portal Telco Self-Care
+# Materi Bootcamp — Java Basic & Spring Boot Portal Pelanggan Telco
 
-Fokus pembelajaran: **integrasi frontend–backend yang benar**, bukan hanya generate UI. AI dan desain UI dipakai untuk mempercepat praktik dan meningkatkan UX, bukan menggantikan kontrak data dan security review.
+Membangun WEB UI modern Portal Pelanggan Telco (katalog paket, dompet pulsa, redeem voucher, customer profile) secara cepat via AI prompt engineering. Fokus utama mengikuti silabus Java Basic; UI sebagai media praktik integrasi JSON dan error.
 
-## Materi
+## Materi dan rundown
 
 - [Materi utama peserta](index.html)
-- [Setup library](materi-setup-library.html)
-- [Referensi desain & wireframe UI](referensi-ui.html#wireframe) — referensi visual dari materi sebelumnya, bukan acuan security atau kontrak terbaru.
+- [Rundown trainer](rundown-trainer-bootcamp-frontend.html)
+- [Setup library UI (opsional)](materi-setup-library.html)
+- [Referensi desain UI dan wireframe (opsional)](referensi-ui.html#wireframe)
 
-| Hari | Empat section | Guided lab |
-|---|---|---|
-| 1 | HTTP/JSON/DTO; authentication; authorization; integrasi API/state | Katalog & kontrak data; login/session/logout |
-| 2 | Formatting/null; validation/error; mutasi/transaksi; security/AI review | Wallet/checkout; voucher/profile |
+| Hari | Prasyarat (10 mnt) & materi (50 mnt) | Praktik (60 mnt) | Output |
+|---|---|---|---|
+| 1 | record, try/catch, JSON, HTTP; NullPointerException, Optional, ErrorResponse, enum, pesan error aman | cariCustomer → Optional → response sukses/error → UI | Enum kode error, ErrorResponse, UI menampilkan pesan error |
+| 2 | interface, constructor, record; Spring Boot main, anotasi, Controller-Service-Repository, IoC/DI, validasi DTO, pom.xml, Lombok | Migrasi TopupService, controller registrasi/topup, uji HTTP 400, diagram IoC | Aplikasi Spring Boot berlapis, diagram sebelum/sesudah |
 
-Alur: materi pagi → guided lab siang → security point + build → quiz menjelang penutupan → worklog. Tidak ada quiz review materi kemarin di pembukaan. Materi utama memuat 15 pertanyaan dengan feedback dan tiga refleksi, simulasi formatting dan response state, serta checklist acceptance.
+Sesi inti resmi 120 menit per hari. Rundown mempertahankan kerangka 09.00–18.00 WIB untuk kelas penuh; demo dan pendampingan di luar 120 menit fleksibel. Tidak ada Kahoot pembuka. Quiz akhir sekali menjelang penutupan hari 2 (15 PG, 3 refleksi). Authentication dan authorization bukan materi atau evaluasi wajib silabus ini.
 
-## Cara membuka
-
-Buka index.html di browser. HTML statis, tanpa build. Gunakan link ke setup atau referensi UI. Simulasi di halaman tidak melakukan request sungguhan.
-
-## Source latihan
+## Bahan latihan
 
 - [UI trainer](https://github.com/HilmanShinichi/ui_portal_telco_trainer)
 - [Backend Java trainer](https://github.com/HilmanShinichi/be_portal_telco_java)
-- Backend NestJS sebelumnya masih tersedia sebagai alternatif: [be_portal_telco_trainer](https://github.com/HilmanShinichi/be_portal_telco_trainer)
+- [Spring Initializr](https://start.spring.io/): proyek Java Maven dengan Spring Web dan Validation.
+- [Backend NestJS sebelumnya](https://github.com/HilmanShinichi/be_portal_telco_trainer) (referensi, bukan bahan utama Java).
 
-Konfirmasi endpoint dengan backend masing-masing. Backend Java demo memakai session cookie dengan login/logout/session, belum memiliki refresh endpoint dan enforcement authorization/isolasi pelanggan di seluruh endpoint. Ini **bukan sistem produksi**. Gunakan data dummy, jangan memasukkan identitas pelanggan asli atau credential ke repo/AI. Materi membedakan praktik produksi yang harus diverifikasi dari perilaku backend demo.
+Buka index.html di browser, tanpa build. Simulasi HTML bersifat lokal. Potongan Java dan endpoint contoh merupakan bahan ajar, bukan klaim sudah diimplementasikan dalam repo backend trainer; sesuaikan dengan proyek aktual dan uji via curl/Postman. Gateway dan repository in-memory hanya simulasi, bukan produksi. Gunakan data dummy.
 
-Materi setup tetap menjelaskan Vite, Tailwind, Redux Toolkit, RTK Query, React Router, React Hook Form + Zod dan Recharts. Kode integrasi disesuaikan dengan struktur envelope dan sesi backend trainer; blueprint desain lama tetap tersedia sebagai referensi tambahan. Rundown trainer bukan bagian materi peserta dan tidak diedit dalam perubahan ini.
+Referensi UI dan setup library dipertahankan sebagai bahan tambahan dari materi sebelumnya; bagian login, route guard dan sesi di sana bukan target wajib dan tidak masuk quiz.
